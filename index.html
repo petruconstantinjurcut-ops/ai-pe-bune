@@ -73,14 +73,19 @@ header{position:sticky;top:0;z-index:5;background:var(--bluf);color:#fff}
 .logo b{background:var(--yel);color:#11132b;padding:0 6px;border-radius:6px}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;scroll-behavior:smooth}nav::-webkit-scrollbar{display:none}
 nav a{flex:none;transition:background .25s,color .25s,transform .15s;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:flex;align-items:center}
-nav a[aria-current=page]{background:var(--yel);color:#11132b}@media(hover:hover){nav a:not([aria-current]):hover{background:rgba(255,255,255,.16)}}nav a:active{transform:scale(.95)}.logo{display:flex;align-items:center;min-height:44px}.lg{display:block;height:36px;width:auto;transition:transform .3s cubic-bezier(.3,1.6,.5,1);transform-origin:20% 60%}.logo:hover .lg{transform:rotate(-3deg) scale(1.05)}
+nav a[aria-current=page]{background:var(--yel);color:#11132b}
+.pbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:800;font-size:15px;flex:none;transition:background .2s,transform .15s}
+.pbtn svg{width:20px;height:20px;color:var(--yel)}.pbtn:active{transform:scale(.94)}
+@media(hover:hover){.pbtn:hover{background:rgba(255,255,255,.26)}}
+.pbtn.bump{animation:pop .5s}
+@media(max-width:760px){.logo{order:1}.pbtn{order:2;margin-left:auto}nav{order:3}}@media(hover:hover){nav a:not([aria-current]):hover{background:rgba(255,255,255,.16)}}nav a:active{transform:scale(.95)}.logo{display:flex;align-items:center;min-height:44px}.lg{display:block;height:36px;width:auto;transition:transform .3s cubic-bezier(.3,1.6,.5,1);transform-origin:20% 60%}.logo:hover .lg{transform:rotate(-3deg) scale(1.05)}
 @media(max-width:760px){.bar{flex-wrap:wrap;gap:4px;padding-block:8px}nav{margin:0 -8px;width:calc(100% + 16px);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}nav a:last-child{margin-right:24px}}
 </style>
 <header><div class="bar">
 <a class="logo" href="#acasa"><svg class="lg" viewBox="0 0 136 40" width="136" height="40" role="img" aria-label="AI, pe bune"><rect x="2.8" y="3.1" width="34.4" height="26.6" rx="9.7" fill="#ffd43b"/><path d="M10.3 25.8 C11.7 32.0 10.0 35.3 6.2 37.8 C13.9 37.7 19.2 34.1 20.5 25.8 Z" fill="#ffd43b"/><path d="M9.935035705566406 23.846640625H14.482536315917969L15.212135314941406 21.39798645019531H20.18939971923828L20.899009704589844 23.846640625H25.576438903808594L20.529212951660156 8.954825439453124H14.932289123535156ZM16.171607971191406 18.19974426269531 16.211585998535156 18.069815673828124C16.75128936767578 16.270804443359374 17.251014709472656 14.53176025390625 17.740745544433594 12.722754516601562C18.220481872558594 14.53176025390625 18.71021270751953 16.270804443359374 19.22992706298828 18.069815673828124L19.26990509033203 18.19974426269531Z" fill="#11132b"/><path d="M30.064964294433594 8.954825439453124H25.907249450683594V23.846640625H30.064964294433594Z" fill="#11132b"/><path d="M36.4375 33.384375H39.4453125L41.1515625 26.7125H37.1046875Z" fill="#ffd43b"/><path d="M47.003125 34.259375H51.378125V27.98125H51.421875C51.946875 29.25 53.040625 29.95 54.571875 29.95C57.6015625 29.95 59.559375 27.565625 59.559375 23.890625C59.559375 20.3578125 57.5140625 17.875 54.615625 17.875C53.1171875 17.875 52.0671875 18.4546875 51.3890625 19.581249999999997H51.334375V18.1375H47.003125ZM53.2703125 26.515625C52.078125 26.515625 51.225 25.4875 51.225 23.890625C51.225 22.3046875 52.078125 21.2875 53.2703125 21.2875C54.4625 21.2875 55.140625 22.3046875 55.140625 23.890625C55.140625 25.4875 54.4625 26.515625 53.2703125 26.515625Z" fill="currentColor"/><path d="M66.7015625 29.95C69.7421875 29.95 72.1921875 28.2765625 72.61875 25.9140625H68.746875C68.50625 26.5375 67.80625 26.909375 66.8765625 26.909375C65.6078125 26.909375 64.8421875 26.1875 64.809375 24.9625H72.6625V23.7921875C72.6625 20.325 70.1578125 17.875 66.6140625 17.875C63.0703125 17.875 60.565625 20.3796875 60.565625 23.9125C60.565625 27.4453125 63.103125 29.95 66.7015625 29.95ZM64.8421875 22.5125C64.9953125 21.5609375 65.6734375 21.003124999999997 66.734375 21.003124999999997C67.7953125 21.003124999999997 68.4734375 21.5609375 68.6265625 22.5125Z" fill="currentColor"/><path d="M85.74375 29.95C88.7734375 29.95 90.73125 27.565625 90.73125 23.890625C90.73125 20.3578125 88.6859375 17.875 85.7875 17.875C84.2890625 17.875 83.29375 18.432812499999997 82.5609375 19.646875H82.55V13.390625H78.175V29.6875H82.50625V27.89375H82.5171875C83.0421875 29.25 84.2125 29.95 85.74375 29.95ZM84.4421875 26.515625C83.25 26.515625 82.396875 25.4875 82.396875 23.890625C82.396875 22.3046875 83.25 21.2875 84.4421875 21.2875C85.634375 21.2875 86.3125 22.3046875 86.3125 23.890625C86.3125 25.4875 85.634375 26.515625 84.4421875 26.515625Z" fill="currentColor"/><path d="M96.06875 29.95C97.884375 29.95 99.0546875 29.0859375 99.8203125 27.7625V29.6875H104.140625V18.1375H99.765625V24.2625C99.765625 25.596875 99.1859375 26.253125 98.1578125 26.253125C97.1296875 26.253125 96.55 25.596875 96.55 24.4375V18.1375H92.175V25.421875C92.175 28.2 93.4984375 29.95 96.06875 29.95Z" fill="currentColor"/><path d="M110.396875 23.5625C110.396875 22.228125 110.9765625 21.571875 112.0046875 21.571875C113.03281249999999 21.571875 113.6125 22.228125 113.6125 23.3875V29.6875H117.9875V22.403125C117.9875 19.625 116.6640625 17.875 114.09375 17.875C112.278125 17.875 111.1078125 18.7390625 110.3421875 20.0625V18.1375H106.021875V29.6875H110.396875Z" fill="currentColor"/><path d="M125.56718749999999 29.95C128.6078125 29.95 131.05781249999998 28.2765625 131.484375 25.9140625H127.6125C127.37187499999999 26.5375 126.671875 26.909375 125.7421875 26.909375C124.47343749999999 26.909375 123.70781249999999 26.1875 123.675 24.9625H131.528125V23.7921875C131.528125 20.325 129.0234375 17.875 125.4796875 17.875C121.9359375 17.875 119.43124999999999 20.3796875 119.43124999999999 23.9125C119.43124999999999 27.4453125 121.96875 29.95 125.56718749999999 29.95ZM123.70781249999999 22.5125C123.86093749999999 21.5609375 124.5390625 21.003124999999997 125.6 21.003124999999997C126.66093749999999 21.003124999999997 127.3390625 21.5609375 127.4921875 22.5125Z" fill="currentColor"/></svg></a>
 <nav aria-label="Pagini">
 <a href="#acasa">Ce e AI</a><a href="#cum-functioneaza">Cum funcționează</a><a href="#inteligent">Folosește-l inteligent</a><a href="#siguranta">Siguranță</a><a href="#cariere">Cariere</a>
-</nav></div></header>
+</nav><a class="pbtn" href="#progres" aria-label="Progresul tău și insignele"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span id="pcount">0</span></a></div></header>
 
 <style>
 .page{display:none}.page.on{display:block}
@@ -204,7 +209,7 @@ svg text{font:600 14px Manrope,sans-serif;fill:var(--ink)}
 <h2>2. O rețea neuronală e un teanc de filtre</h2>
 <p>Imaginează-ți că pui o poză printr-o serie de site. Primul strat observă lucruri simple: margini, pete de culoare. Următorul le combină în forme: urechi, ochi, mustăți. Ultimul spune: „90% pisică”.</p>
 <p>Nimeni nu îi spune rețelei ce să caute în fiecare strat. Le descoperă singură în timpul antrenării. De aici vine și problema: uneori nici cei care au construit-o nu știu exact de ce a decis ceva.</p>
-<a class="btn fill" href="#ghid-retele">Pe larg: rețele neuronale <span class="arr">→</span></a>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn fill" href="#ghid-retele">Pe larg: rețele neuronale <span class="arr">→</span></a><a class="btn" href="#ghid-python">Vezi codul în Python <span class="arr">→</span></a></div>
 </div>
 <div class="fig"><svg id="f-net" role="img" aria-label="Straturi: pixeli, margini, forme, răspuns"></svg></div>
 </div>
@@ -394,6 +399,22 @@ footer{background:#11132b;color:#cfd2f0;font-size:15px}
 </section>
 
 <section class="page" id="p-detaliu"></section>
+<style>
+.pst{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:8px 0 28px}
+.pst div{background:var(--card);border-radius:18px;padding:16px}.pst b{display:block;font:800 clamp(28px,4vw,38px)/1.1 Unbounded,sans-serif;font-variant-numeric:tabular-nums}.pst span{font-size:15px;color:var(--mut)}
+.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.bdg li{display:flex;gap:14px;align-items:center;border-radius:18px;padding:14px;background:var(--card)}
+.bdg i{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--yel);color:#11132b}
+.bdg i svg{width:28px;height:28px}.bdg b{display:block;font-size:16px}.bdg span{font-size:14px;color:var(--mut);line-height:1.35}
+.bdg li.off{background:none;border:2px dashed var(--line)}.bdg li.off i{background:var(--card);color:var(--mut)}
+.rst{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:12px;background:#11132b;color:#fff;border-radius:18px;padding:10px 16px 10px 10px;box-shadow:0 0 0 2px var(--yel);max-width:calc(100% - 32px);text-decoration:none}
+#toast[hidden]{display:none}#toast i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--yel);color:#11132b}#toast i svg{width:24px;height:24px}
+#toast b{display:block;font-size:15px}#toast span{font-size:13px;color:#cfd2f0}
+#toast.in{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}#toast.in i{animation:pop .6s .2s}
+</style>
+<section class="page" id="p-progres"></section>
+<a id="toast" href="#progres" hidden aria-live="polite"></a>
 </main>
 
 <footer class="band"><div class="wrap">
@@ -438,8 +459,25 @@ footer{background:#11132b;color:#cfd2f0;font-size:15px}
 .pyr div b{display:block;font-family:Unbounded,sans-serif;font-size:16px}
 .temp{background:var(--card);border-radius:20px;padding:18px}
 .temp input[type=range]{width:100%;height:44px;accent-color:var(--blu)}
-.temp .pr i{transition:width .25s}.temp .out{font-weight:700;font-size:18px;min-height:2.6em;margin-top:8px}
-@media(max-width:760px){.dh .wrap,.sec{grid-template-columns:minmax(0,1fr)}}
+.temp .pr i{transition:width .25s}
+.code{background:#11132b;color:#e8eaff;border-radius:16px;overflow:hidden;margin:8px 0}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 6px 16px;background:rgba(255,255,255,.07);font:700 14px Manrope,sans-serif;min-height:56px}
+.ch .btn{border-color:#fff;color:#fff;--ink:#fff;min-height:44px;font-size:14px;padding:0 16px}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.6 ui-monospace,Consolas,"DejaVu Sans Mono",monospace}
+.code .cm{color:#a7aefc;font-style:normal}
+.outp{border-top:1px solid rgba(255,255,255,.14);padding:10px 16px 0}.outp b{font-size:13px;color:#ffd43b}.outp pre{padding:4px 0 14px;color:#ffd43b}
+.sec p code{background:var(--card);border-radius:6px;padding:1px 6px;font-size:.92em}
+.nrn{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:center;background:var(--card);border-radius:20px;padding:20px;margin-top:10px}
+.nviz{text-align:center}.nball{width:clamp(96px,18vw,130px);aspect-ratio:1;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font:800 clamp(34px,6vw,46px) Unbounded,sans-serif;background:var(--bg);border:4px solid var(--line);color:var(--mut);transition:background .3s,border-color .3s,color .3s,box-shadow .3s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.nball.on{background:var(--yel);border-color:#11132b;color:#11132b;box-shadow:0 0 0 10px color-mix(in srgb,var(--yel) 30%,transparent);transform:scale(1.06)}
+.nsum{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.nctl label{display:block;font-weight:600;font-size:15px;margin-top:8px}.nctl input[type=range]{width:100%;height:40px;accent-color:var(--blu)}
+.nrow{display:flex;flex-wrap:wrap;gap:8px}
+.tg{display:inline-flex!important;align-items:center;gap:8px;min-height:44px;margin:0!important;padding:0 14px;border-radius:999px;border:2px solid var(--line);cursor:pointer;background:var(--bg)}
+.tg input{width:20px;height:20px;accent-color:var(--blu)}
+.deeps .lk.feat{grid-column:1/-1;background:var(--yel);color:#11132b}.deeps .lk.feat span{color:#11132b}.deeps .lk.feat .go{color:#11132b}
+@media(max-width:600px){.nrn{grid-template-columns:minmax(0,1fr)}}.temp .out{font-weight:700;font-size:18px;min-height:2.6em;margin-top:8px}
+@media(max-width:760px){.dh .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:960px){.sec{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <script>
@@ -570,16 +608,17 @@ secs:[["Piramida riscului",`<div class="pyr"><div style="width:44%;background:#b
 ["Ce înseamnă pentru tine",`<ul><li>Dacă o școală sau o universitate folosește AI ca să noteze examene sau să decidă admiterea, sistemul e „cu risc ridicat” și trebuie să respecte reguli stricte: date de calitate, supraveghere umană, posibilitatea de a contesta.</li><li>Ai dreptul să știi când vorbești cu un chatbot.</li><li>Aplicațiile care manipulează oamenii profitând de vârsta lor sunt interzise.</li><li>În 2026 au fost interzise și aplicațiile care creează imagini intime false.</li></ul>`],
 ["Vârsta și datele tale",`<p>Pe lângă AI Act există GDPR-ul, legea europeană a datelor personale. În România, până la 16 ani e nevoie de acordul părinților pentru ca un serviciu online să-ți prelucreze datele pe baza consimțământului. În plus, fiecare aplicație are propriii termeni: unele cer minimum 13 ani, altele 18. Un proiect de lege despre „majoratul digital” la 16 ani a trecut de Senat în 2025; verifică stadiul lui actual.</p><p class="note">Am simplificat. Textul complet e pe site-ul Comisiei Europene.</p>`]]}};
 
-window.AIPB={C,G,ico,
+const G2={"ghid-python":{"p": "cum-functioneaza", "t": "Python și AI: codul din spate", "sh": "Neuronul, antrenarea și un model de limbaj, în cod Python adevărat.", "h": "h-yel", "lead": "Tot ce ai citit pe site, de la neuron la „ghicește următorul cuvânt”, se poate scrie în câteva rânduri de Python. Uite cum.", "facts": [["5 rânduri", "atât are un neuron în Python"], ["4 programe", "pe care le poți rula azi"], ["Gratuit", "în Google Colab, fără instalare"]], "secs": [["De ce tocmai Python", "<p>Aproape tot AI-ul modern se scrie în Python. Se citește ușor, iar părțile grele sunt deja făcute în biblioteci gratuite: <b>NumPy</b> pentru calcule cu multe numere, <b>scikit-learn</b> pentru modele clasice, <b>PyTorch</b> pentru rețele neuronale. Python dă comenzile; calculele rapide se fac dedesubt, în C/C++ și pe plăci video.</p><p>Mai jos sunt patru programe adevărate, fiecare legat de o idee de pe site. Rezultatele afișate sunt chiar cele pe care le scot programele când le rulezi.</p>"], ["Un neuron în cinci rânduri", "<p>Asta e piesa de bază din „Rețele neuronale, pe bune”: înmulțește, adună, decide.</p><div class=\"code\"><div class=\"ch\"><span>neuron.py</span><button class=\"btn cp\" type=\"button\">Copiază</button></div><pre><code><i class=\"cm\"># Un neuron: înmulțește, adună, decide</i>\ndef neuron(x1, x2, w1, w2, b):\n    s = x1 * w1 + x2 * w2 + b      <i class=\"cm\"># suma ponderată</i>\n    return 1 if s &gt; 0 else 0       <i class=\"cm\"># se „aprinde” sau nu</i>\n\n<i class=\"cm\"># Merg la film? x1 = am timp, x2 = am bani</i>\nprint(neuron(1, 0, 0.6, 0.6, -1))  <i class=\"cm\"># am doar timp</i>\nprint(neuron(1, 1, 0.6, 0.6, -1))  <i class=\"cm\"># am și timp, și bani</i></code></pre><div class=\"outp\"><b>Rezultat</b><pre>0\n1</pre></div></div><p style=\"margin-top:18px\"><b>Joacă-te cu el.</b> Schimbă intrările și ponderile; codul de dedesubt se rescrie cu valorile tale.</p><div class=\"nrn\"><div class=\"nviz\"><div class=\"nball\" id=\"n-ball\">0</div><div class=\"nsum\" id=\"n-sum\"></div></div>\n<div class=\"nctl\">\n<div class=\"nrow\"><label class=\"tg\"><input type=\"checkbox\" id=\"n-x1\" checked><span>x1: am timp</span></label><label class=\"tg\"><input type=\"checkbox\" id=\"n-x2\"><span>x2: am bani</span></label></div>\n<label for=\"n-w1\">w1, cât contează timpul: <b id=\"n-w1v\">0.6</b></label><input type=\"range\" id=\"n-w1\" min=\"-1\" max=\"1\" step=\"0.1\" value=\"0.6\">\n<label for=\"n-w2\">w2, cât contează banii: <b id=\"n-w2v\">0.6</b></label><input type=\"range\" id=\"n-w2\" min=\"-1\" max=\"1\" step=\"0.1\" value=\"0.6\">\n<label for=\"n-b\">b, pragul: <b id=\"n-bv\">-1.0</b></label><input type=\"range\" id=\"n-b\" min=\"-2\" max=\"1\" step=\"0.1\" value=\"-1\">\n</div></div><div class=\"code\"><div class=\"ch\"><span>codul, cu valorile tale</span></div><pre><code id=\"n-code\"></code></pre></div>"], ["Cum învață: coborârea pe deal, în cod", "<p>Îi dăm modelului niște perechi de numere, fără să-i spunem regula. La fiecare pas vede cât a greșit și își ajustează puțin <code>w</code> și <code>b</code>. După câteva sute de pași a „descoperit” singur că regula e y = 2x + 1.</p><div class=\"code\"><div class=\"ch\"><span>antrenare.py</span><button class=\"btn cp\" type=\"button\">Copiază</button></div><pre><code><i class=\"cm\"># Datele: modelul trebuie să descopere singur regula y = 2x + 1</i>\nxs = [0, 1, 2, 3, 4]\nys = [1, 3, 5, 7, 9]\nw, b = 0.0, 0.0      <i class=\"cm\"># pornește fără să știe nimic</i>\nlr = 0.02            <i class=\"cm\"># cât de mari sunt pașii (rata de învățare)</i>\n\nfor epoca in range(501):\n    gw = gb = 0\n    for x, y in zip(xs, ys):\n        eroare = (w * x + b) - y          <i class=\"cm\"># cât a greșit</i>\n        gw += 2 * eroare * x / len(xs)    <i class=\"cm\"># încotro „urcă dealul” pentru w</i>\n        gb += 2 * eroare / len(xs)        <i class=\"cm\"># ... și pentru b</i>\n    w -= lr * gw                          <i class=\"cm\"># un pas mic la vale</i>\n    b -= lr * gb\n    if epoca in (0, 10, 50, 200, 500):\n        print(f\"epoca {epoca:3}: w = {w:.2f}, b = {b:.2f}\")</code></pre><div class=\"outp\"><b>Rezultat</b><pre>epoca   0: w = 0.56, b = 0.20\nepoca  10: w = 2.01, b = 0.74\nepoca  50: w = 2.05, b = 0.86\nepoca 200: w = 2.01, b = 0.98\nepoca 500: w = 2.00, b = 1.00</pre></div></div><p style=\"margin-top:14px\">Un model mare face exact asta, doar că are miliarde de <code>w</code>, nu unul singur.</p>"], ["Un model de limbaj de jucărie", "<p>Varianta cea mai simplă a jocului „Ghicește următorul cuvânt”: numără ce cuvânt vine după fiecare cuvânt și transformă numărătoarea în procente.</p><div class=\"code\"><div class=\"ch\"><span>model_limbaj.py</span><button class=\"btn cp\" type=\"button\">Copiază</button></div><pre><code>from collections import Counter, defaultdict\n\ntext = \"\"\"azi plouă așa că îmi iau umbrela\nmâine plouă așa că îmi iau umbrela\nazi e frig așa că îmi iau geaca\nazi e soare așa că îmi iau ochelarii\"\"\"\n\n<i class=\"cm\"># numărăm ce cuvânt urmează după fiecare cuvânt</i>\nurm = defaultdict(Counter)\nfor rand in text.split(\"\\n\"):\n    cuv = rand.split()\n    for a, b in zip(cuv, cuv[1:]):\n        urm[a][b] += 1\n\ndef prezice(cuvant):\n    c = urm[cuvant]\n    total = sum(c.values())\n    for w, n in c.most_common():\n        print(f\"{w:10} {n / total:.0%}\")\n\nprezice(\"iau\")</code></pre><div class=\"outp\"><b>Rezultat</b><pre>umbrela    50%\ngeaca      25%\nochelarii  25%</pre></div></div><p style=\"margin-top:14px\">Modelele de azi fac același lucru, dar se uită la tot textul de dinainte, nu doar la ultimul cuvânt, și au citit aproape tot internetul. <a href=\"#acasa\">Joacă jocul</a> și compară.</p>"], ["Primul tău filtru de spam", "<p>Cu <b>scikit-learn</b>, un model care învață din exemple are câteva rânduri. Îi dăm șase mesaje etichetate și îl punem să ghicească două noi.</p><div class=\"code\"><div class=\"ch\"><span>filtru_spam.py</span><button class=\"btn cp\" type=\"button\">Copiază</button></div><pre><code>from sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\n\nmesaje = [\"ai câștigat un iphone gratis\", \"trimite codul primit prin sms\",\n          \"click aici pentru bani rapid\", \"ne vedem mâine la școală\",\n          \"ai făcut tema la mate\", \"mergem la film diseară\"]\netichete = [\"spam\", \"spam\", \"spam\", \"normal\", \"normal\", \"normal\"]\n\nv = CountVectorizer()\nmodel = MultinomialNB().fit(v.fit_transform(mesaje), etichete)\n\nnoi = [\"câștigă bani gratis acum\", \"ce avem ca temă la mate\"]\nprint(model.predict(v.transform(noi)))</code></pre><div class=\"outp\"><b>Rezultat</b><pre>[&#x27;spam&#x27; &#x27;normal&#x27;]</pre></div></div><p style=\"margin-top:14px\"><b>Rulează-l chiar acum, fără să instalezi nimic:</b> intră pe <a href=\"https://colab.research.google.com/\">Google Colab</a>, apasă „New notebook”, lipește codul și apasă Shift + Enter. scikit-learn e deja instalat acolo. Apoi adaugă mesaje noi și vezi când greșește.</p>"], ["Drumul tău în Python, pas cu pas", "<ol class=\"tl\"><li><b>Bazele</b>Variabile, liste, bucle, funcții. Exact ce folosesc programele de mai sus.</li><li><b>NumPy</b>Calcule cu tablouri întregi de numere deodată.</li><li><b>pandas</b>Tabele de date: citești, cureți, numeri.</li><li><b>scikit-learn</b>Primele modele: clasificare, regresie, grupare.</li><li><b>PyTorch</b>Rețele neuronale adevărate, ca cele din chatboți.</li></ol><p style=\"margin-top:14px\">Mini-cursurile gratuite de pe <a href=\"https://www.kaggle.com/learn\">Kaggle Learn</a> („Python”, apoi „Intro to Machine Learning”) urmează exact ordinea asta.</p>"]]},...G};
+window.AIPB={C,G:G2,ico,
 cards(){return Object.entries(C).map(([k,c],i)=>`<a class="job lk" style="--i:${i}" href="#cariera-${k}">${ico[k]}<b>${c.t}</b>${c.sh}<span class="go">Află tot drumul <i>→</i></span></a>`).join("")},
-deeps(){return Object.entries(G).map(([k,g],i)=>`<a class="lk" style="--i:${i}" href="#${k}"><b>${g.t}</b><span>${g.sh}</span><br><span class="go">Citește <i>→</i></span></a>`).join("")},
-get(h){if(h.startsWith("cariera-")&&C[h.slice(8)])return{...C[h.slice(8)],p:"cariere",kind:"c",id:h.slice(8)};if(G[h])return{...G[h],kind:"g",id:h};return null},
+deeps(){return Object.entries(G2).map(([k,g],i)=>`<a class="lk${k==="ghid-python"?" feat":""}" style="--i:${i}" href="#${k}"><b>${g.t}</b><span>${g.sh}</span><br><span class="go">Citește <i>→</i></span></a>`).join("")},
+get(h){if(h.startsWith("cariera-")&&C[h.slice(8)])return{...C[h.slice(8)],p:"cariere",kind:"c",id:h.slice(8)};if(G2[h])return{...G2[h],kind:"g",id:h};return null},
 render(d){
 const back=d.kind==="c"?["#cariere","Toate carierele"]:["#"+d.p,"Înapoi"];
 const sec=d.secs.map(x=>`<div class="sec"><h2>${x[0]}</h2><div>${x[1]}</div></div>`).join("");
 const path=d.path?`<div class="sec"><h2>Drumul până acolo, pas cu pas</h2><ol class="tl">${d.path.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join("")}</ol></div>`:"";
 const now=d.now?`<div class="sec"><h2>Ce poți face de acum</h2><ul class="now">${d.now.map(x=>`<li><label><input type="checkbox"><span>${x}</span></label></li>`).join("")}</ul></div>`:"";
-const others=d.kind==="c"?Object.entries(C).filter(([k])=>k!==d.id).map(([k,c])=>`<a class="btn" href="#cariera-${k}">${c.t}</a>`).join(""):Object.entries(G).filter(([k])=>k!==d.id).map(([k,g])=>`<a class="btn" href="#${k}">${g.t}</a>`).join("");
+const others=d.kind==="c"?Object.entries(C).filter(([k])=>k!==d.id).map(([k,c])=>`<a class="btn" href="#cariera-${k}">${c.t}</a>`).join(""):Object.entries(G2).filter(([k])=>k!==d.id).map(([k,g])=>`<a class="btn" href="#${k}">${g.t}</a>`).join("");
 return `<div class="dh ${d.h}"><div class="wrap"><div><a class="back" href="${back[0]}"><i>←</i> ${back[1]}</a><h1>${d.kind==="c"?"Cariera de "+d.t.replace(/^./,c=>c.toLowerCase()):d.t}</h1><p>${d.lead}</p></div><ul class="facts">${d.facts.map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join("")}</ul></div></div>
 <div class="band"><div class="wrap">${sec}${path}${now}</div></div>
 <div class="band" style="background:var(--card)"><div class="wrap"><h2>${d.kind==="c"?"Alte cariere":"Alte ghiduri"}</h2><div class="more">${others}</div></div></div>`}};
@@ -588,37 +627,85 @@ return `<div class="dh ${d.h}"><div class="wrap"><div><a class="back" href="${ba
 
 <script>
 {
-const pages=["acasa","cum-functioneaza","inteligent","siguranta","cariere"];
+const pages=["acasa","cum-functioneaza","inteligent","siguranta","cariere","progres"];
 const A=window.AIPB;
+
+/* progres și insigne (salvate doar în acest browser) */
+const P=(()=>{const K="aipb-progres",el=id=>document.getElementById(id);
+const ic={joc:"M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z",perfect:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",teapa:"M12 3l8 3v6c0 5-3.5 8.5-8 9.5C7.5 20.5 4 17 4 12V6zM8.5 12l2.5 2.5 4.5-5",vigilent:"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",cititor:"M4 19V6a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0-2 2zM8 8h7",expert:"M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6",cariere:"M3 8h18v12H3zM9 8V5h6v3M3 13h18",python:"M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16",temp:"M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0zM12 9v8",prompt:"M3 5h18v14H3zM7 10l3 2-3 2M12 15h5"};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${ic[k]}"/></svg>`;
+const B=[["joc","Gândești ca un model","Termină un joc de 6 propoziții."],["perfect","Predicție perfectă","Nimerește 6 din 6 la joc."],["teapa","Detector de țepe","4 din 4 la „Real sau suspect?”."],["vigilent","Mereu atent","Termină 3 seturi de „Real sau suspect?”."],["cititor","Cititor","Citește 3 ghiduri pe larg."],["expert","Expert","Citește toate ghidurile pe larg."],["cariere","Explorator","Deschide 3 pagini de carieră."],["python","Pythonist","Joacă-te cu neuronul din ghidul Python."],["temp","Experimentator","Generează un cuvânt cu temperatura."],["prompt","Prompter","Copiază un șablon de prompt."]];
+const fresh=()=>({g:[],c:[],b:{},games:0,quizzes:0,f:{}});
+let s=fresh();try{const o=JSON.parse(localStorage.getItem(K)||"{}");if(o&&typeof o==="object"&&!Array.isArray(o)){
+s.g=Array.isArray(o.g)?o.g.filter(x=>typeof x==="string"&&A.G[x]):[];s.c=Array.isArray(o.c)?o.c.filter(x=>typeof x==="string"&&A.C[x]):[];
+s.games=Math.max(0,parseInt(o.games)||0);s.quizzes=Math.max(0,parseInt(o.quizzes)||0);
+if(o.f&&typeof o.f==="object")for(const k of["perfect","qperfect","neuron","temp","prompt"])if(o.f[k])s.f[k]=1;
+if(o.b&&typeof o.b==="object")for(const b of B)if(o.b[b[0]])s.b[b[0]]=1;}}catch(_){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(_){}};
+const n=()=>B.filter(b=>s.b[b[0]]).length;
+const count=(bump)=>{const c=el("pcount");c.textContent=n();if(bump){const b=c.parentElement;b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}};
+const q=[];let busy=false;
+const next=()=>{if(busy||!q.length)return;busy=true;const id=q.shift(),b=B.find(x=>x[0]===id),t=el("toast");if(!b){busy=false;next();return}
+t.innerHTML=`<i>${svg(b[0])}</i><div><b>Insignă nouă: ${b[1]}</b><span>Vezi toate insignele</span></div>`;t.hidden=false;t.classList.remove("in");void t.offsetWidth;t.classList.add("in");
+setTimeout(()=>{t.hidden=true;busy=false;next()},3800)};
+const award=id=>{if(s.b[id])return;s.b[id]=1;save();count(true);q.push(id);next();if(location.hash==="#progres")el("p-progres").innerHTML=page()};
+const check=()=>{const G=Object.keys(A.G).length;
+if(s.games>=1)award("joc");if(s.f.perfect)award("perfect");if(s.f.qperfect)award("teapa");if(s.quizzes>=3)award("vigilent");
+if(s.g.length>=3)award("cititor");if(s.g.length>=G)award("expert");if(s.c.length>=3)award("cariere");
+if(s.f.neuron)award("python");if(s.f.temp)award("temp");if(s.f.prompt)award("prompt")};
+const page=()=>{const G=Object.keys(A.G).length,C=Object.keys(A.C).length;
+return `<div class="band"><div class="wrap"><h1>Progresul tău</h1><p class="lead">Joacă, citește și explorează ca să strângi insigne. Progresul se salvează în acest browser; când vor apărea conturile, îl vei putea lua cu tine pe orice dispozitiv.</p>
+<div class="pst"><div><b>${n()}/${B.length}</b><span>insigne</span></div><div><b>${s.games}</b><span>jocuri terminate</span></div><div><b>${s.quizzes}</b><span>seturi „Real sau suspect?”</span></div><div><b>${s.g.length}/${G}</b><span>ghiduri citite</span></div><div><b>${s.c.length}/${C}</b><span>cariere explorate</span></div></div>
+<h2>Insignele tale</h2><ul class="bdg st">${B.map((b,i)=>`<li class="${s.b[b[0]]?"":"off"}" style="--i:${i}"><i>${svg(b[0])}</i><div><b>${b[1]}</b><span>${s.b[b[0]]?"Obținută. ":"Blocată. "}${b[2]}</span></div></li>`).join("")}</ul>
+<div class="rst" id="p-rst"><button class="btn" type="button" id="p-reset">Șterge progresul</button></div></div></div>`};
+document.addEventListener("click",e=>{const t=e.target.closest("#p-reset,#p-yes,#p-no");if(!t)return;
+if(t.id==="p-reset")el("p-rst").innerHTML='<span>Sigur? Se șterg toate insignele și scorurile.</span><button class="btn fill" type="button" id="p-yes">Da, șterge</button><button class="btn" type="button" id="p-no">Anulează</button>';
+else{if(t.id==="p-yes"){s=fresh();save();count(false)}el("p-progres").innerHTML=page()}});
+return{visit(d){const a=d.kind==="c"?s.c:s.g;if(!a.includes(d.id)){a.push(d.id);save()}check()},
+game(sc,nn){s.games++;if(sc===nn)s.f.perfect=1;save();check()},quiz(ok,nn){s.quizzes++;if(ok===nn)s.f.qperfect=1;save();check()},
+flag(k){if(!s.f[k]){s.f[k]=1;save()}check()},page,init(){count(false)}}})();
+P.init();
 document.getElementById("jobs").innerHTML=A.cards();
 document.getElementById("deeps").innerHTML=A.deeps();
 const det=document.getElementById("p-detaliu");
 let first=true;
 const swap=()=>{let h=location.hash.slice(1);const d=A.get(h);if(!d&&!pages.includes(h))h="acasa";
-if(d){det.innerHTML=A.render(d);initDetail();}
+if(d){det.innerHTML=A.render(d);initDetail();P.visit(d);}
+if(h==="progres")document.getElementById("p-progres").innerHTML=P.page();
 const on=d?"detaliu":h;
 for(const pg of document.querySelectorAll(".page")){pg.classList.remove("on");}
 void det.offsetWidth;document.getElementById("p-"+on).classList.add("on");
 if(d)h=d.p;
+if(![...document.querySelectorAll("nav a")].some(a=>a.getAttribute("href")==="#"+h))document.querySelector("nav").scrollLeft=0;
 for(const a of document.querySelectorAll("nav a")){if(a.getAttribute("href")==="#"+h){a.setAttribute("aria-current","page");const n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2);}else a.removeAttribute("aria-current");}
 window.scrollTo(0,0);drawAll();};
 const show=()=>{if(!first&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(swap);else swap();first=false;};
 window.addEventListener("hashchange",show);
 
 /* copiere șabloane */
-document.addEventListener("click",e=>{const b=e.target.closest(".cp");if(!b)return;const t=b.parentElement.querySelector("pre").textContent;
-const done=ok=>{b.textContent=ok?"Copiat ✓":"Selectează și copiază manual";setTimeout(()=>b.textContent="Copiază",1800)};
+document.addEventListener("click",e=>{const b=e.target.closest(".cp");if(!b)return;const box=b.closest(".tpl,.code"),t=box.querySelector("pre").textContent;
+const done=ok=>{b.textContent=ok?"Copiat ✓":"Selectează și copiază manual";if(ok&&box.classList.contains("tpl"))P.flag("prompt");setTimeout(()=>b.textContent="Copiază",1800)};
 try{navigator.clipboard.writeText(t).then(()=>done(true),()=>done(false))}catch(_){done(false)}});
 
 /* temperatura (ghidul despre modele de limbaj) */
-const initDetail=()=>{const T=document.getElementById("tT");if(!T)return;
+/* neuronul interactiv (ghidul Python) */
+const initNeuron=()=>{const g=id=>document.getElementById(id);if(!g("n-w1"))return;let touched=false;
+const f=v=>{const r=Math.round(v*10)/10;return(r===0?0:r).toFixed(1)};
+const run=()=>{const x1=g("n-x1").checked?1:0,x2=g("n-x2").checked?1:0,w1=+g("n-w1").value,w2=+g("n-w2").value,b=+g("n-b").value;
+const sm=Math.round((x1*w1+x2*w2+b)*10)/10,out=sm>0?1:0;
+g("n-w1v").textContent=f(w1);g("n-w2v").textContent=f(w2);g("n-bv").textContent=f(b);
+const ball=g("n-ball");ball.textContent=out;ball.classList.toggle("on",!!out);
+g("n-sum").textContent=`${x1}×${f(w1)} + ${x2}×${f(w2)} + (${f(b)}) = ${f(sm)} → ${out?"se aprinde":"nu se aprinde"}`;
+g("n-code").innerHTML=`def neuron(x1, x2, w1, w2, b):\n    s = x1 * w1 + x2 * w2 + b\n    return 1 if s > 0 else 0\n\nprint(neuron(${x1}, ${x2}, ${f(w1)}, ${f(w2)}, ${f(b)}))  <i class="cm"># afișează ${out}</i>`};
+for(const id of["n-x1","n-x2","n-w1","n-w2","n-b"])g(id).addEventListener("input",()=>{run();if(!touched){touched=true;P.flag("neuron")}});run()};
+const initDetail=()=>{initNeuron();const T=document.getElementById("tT");if(!T)return;
 const W=[["învăț",48],["repet",22],["dorm",9],["mă joc",6],["gătesc",3],["zbor",1],["înot",0.5]];
 const dist=()=>{const t=+T.value,w=W.map(x=>Math.pow(x[1],1/t)),s=w.reduce((a,b)=>a+b,0);return W.map((x,i)=>[x[0],w[i]/s*100])};
 const draw=()=>{document.getElementById("tV").textContent=(+T.value).toFixed(1);
 document.getElementById("tP").innerHTML=dist().map((x,i)=>`<div class="pr"><span>${x[0]}</span><i class="${i?"":"top"}" style="width:${Math.max(x[1],.5)}%"></i><span>${x[1]<1?"<1":Math.round(x[1])}%</span></div>`).join("")};
 T.addEventListener("input",draw);draw();
 document.getElementById("tG").addEventListener("click",()=>{const d=dist();let r=Math.random()*100,w=d[d.length-1][0];for(const x of d){if((r-=x[1])<=0){w=x[0];break}}
-const o=document.getElementById("tO");o.textContent="Mâine am test la mate, deci diseară "+w+".";o.style.animation="none";void o.offsetWidth;o.style.animation="pop .35s"});};
+P.flag("temp");const o=document.getElementById("tO");o.textContent="Mâine am test la mate, deci diseară "+w+".";o.style.animation="none";void o.offsetWidth;o.style.animation="pop .35s"});};
 
 /* Joc: ghicește următorul cuvânt (probabilități ilustrative), banca de propoziții */
 const R=[
@@ -677,7 +764,7 @@ const unsure=o[0][1]<30?" Aici nici modelul nu e prea sigur: mai multe variante 
 $("g-msg").textContent=(ok?"Exact ce ar alege și modelul. ":"Posibil, dar modelul ar paria pe „"+top+"”. ")+"Restul de "+Math.round(rest)+"% e împărțit între mii de alte cuvinte."+unsure;
 $("g-q").querySelector(".gap").textContent=w;
 const last=i===N-1;
-if(last)$("g-msg").textContent+=" Final: "+score+" din "+N+" la fel ca modelul.";
+if(last){$("g-msg").textContent+=" Final: "+score+" din "+N+" la fel ca modelul.";P.game(score,N);}
 $("g-next").hidden=false;$("g-next").textContent=last?"Alte 6 propoziții":"Următoarea";});
 $("g-next").addEventListener("click",()=>{if(i===N-1){set=drawR(N);i=0;score=0;$("g-s").textContent=0;}else i++;round();});
 round();
@@ -706,14 +793,14 @@ const Q=[
 ["Dirigintele trimite pe grupul oficial lista de teme, ca în fiecare săptămână.","Real","Sursă cunoscută, canal obișnuit, nimic neobișnuit cerut."],
 ["Un influencer anunță un giveaway: trimite 50 de lei și primești un iPhone.","Suspect","Un giveaway real nu-ți cere bani."],
 ["Catalogul electronic al școlii îți arată o notă nouă după testul pe care l-ai dat ieri.","Real","Aplicația oficială, o informație așteptată: e normal."]];
-const drawQ=deck("aipb-quiz",Q.length),M=4;let qs=[],qok=0,qdone=0;
-const renderQ=()=>{qs=drawQ(M);qok=0;qdone=0;
+const drawQ=deck("aipb-quiz",Q.length),M=4;let qs=[],qok=0,qdone=0,qfin=0;
+const renderQ=()=>{qs=drawQ(M);qok=0;qdone=0;qfin=0;
 $("quiz").innerHTML=qs.map((n,k)=>`<div class="qz" id="qz${k}" style="--i:${k}"><p>${Q[n][0]}</p><div class="row"><button class="btn" type="button" data-k="${k}" data-a="Real">Pare real</button><button class="btn" type="button" data-k="${k}" data-a="Suspect">E suspect</button></div><p class="ans" id="qa${k}" aria-live="polite" hidden></p></div>`).join("");
 $("q-sc").textContent="Răspunde la toate patru.";};
 $("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.k,q=Q[qs[k]],ok=b.dataset.a===q[1];
 const box=$("qz"+k);if(!box.dataset.done){box.dataset.done=1;qdone++;if(ok)qok++;}
 box.classList.remove("ok","ko");void box.offsetWidth;box.classList.add(ok?"ok":"ko");const a=$("qa"+k);a.hidden=false;a.textContent=(ok?"Corect. ":"Mai gândește-te. Răspuns: "+q[1].toLowerCase()+". ")+q[2];
-$("q-sc").textContent=qdone<M?"Ai răspuns la "+qdone+" din "+M+".":"Ai nimerit "+qok+" din "+M+" din prima. "+(qok===M?"Foarte bine!":"Ia încă un set ca să exersezi.");});
+if(qdone===M&&!qfin){qfin=1;P.quiz(qok,M)}$("q-sc").textContent=qdone<M?"Ai răspuns la "+qdone+" din "+M+".":"Ai nimerit "+qok+" din "+M+" din prima. "+(qok===M?"Foarte bine!":"Ia încă un set ca să exersezi.");});
 $("q-new").addEventListener("click",()=>{renderQ();$("quiz").scrollIntoView({block:"nearest"});});
 renderQ();
 
