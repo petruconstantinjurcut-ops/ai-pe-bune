@@ -408,19 +408,39 @@ footer{background:#11132b;color:#cfd2f0;font-size:15px}
 .bdg i svg{width:28px;height:28px}.bdg b{display:block;font-size:16px}.bdg span{font-size:14px;color:var(--mut);line-height:1.35}
 .bdg li.off{background:none;border:2px dashed var(--line)}.bdg li.off i{background:var(--card);color:var(--mut)}
 .rst{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cont{margin:0 0 28px}.cbox{background:var(--bluf);color:#fff;border-radius:22px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.cbox h2{margin-bottom:.3em}.cbox p{color:#fff;opacity:.92}.cbox a{color:var(--yel)}
+.cbox .btn{border-color:#fff;color:#fff;--ink:#fff}.cbox .btn.fill{background:var(--yel);color:#11132b;border-color:var(--yel)}
+.ctabs{display:flex;gap:6px;margin-bottom:12px}.ctabs button{flex:1;min-height:44px;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:none;color:#fff;font:700 15px Manrope,sans-serif;cursor:pointer}.ctabs button[aria-pressed=true]{background:#fff;color:#11132b;border-color:#fff}
+.cform{display:grid;gap:10px}.cform label{font-weight:700;font-size:14px;display:grid;gap:4px}
+.cform input[type=email],.cform input[type=password],.cform input[type=text]{min-height:48px;border-radius:12px;border:2px solid transparent;padding:0 14px;font:16px Manrope,sans-serif;background:#fff;color:#11132b;width:100%}
+.cform input:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+.ck{display:flex!important;grid-template-columns:none!important;gap:10px!important;align-items:flex-start;font-weight:600!important}.ck input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--yel)}
+.cmsg{min-height:1.4em;font-weight:700;font-size:15px;margin:0}.cmsg.err{color:#ffd0cb}.cmsg.ok{color:var(--yel)}
+.linkbtn{background:none;border:0;color:var(--yel);font:700 15px Manrope,sans-serif;text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px;text-align:left}
+@media(max-width:760px){.cbox{grid-template-columns:minmax(0,1fr)}}
 #toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:12px;background:#11132b;color:#fff;border-radius:18px;padding:10px 16px 10px 10px;box-shadow:0 0 0 2px var(--yel);max-width:calc(100% - 32px);text-decoration:none}
 #toast[hidden]{display:none}#toast i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--yel);color:#11132b}#toast i svg{width:24px;height:24px}
 #toast b{display:block;font-size:15px}#toast span{font-size:13px;color:#cfd2f0}
 #toast.in{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}#toast.in i{animation:pop .6s .2s}
 </style>
 <section class="page" id="p-progres"></section>
+<section class="page" id="p-confidentialitate"><div class="band"><div class="wrap" style="max-width:820px">
+<h1>Cum folosim datele tale</h1>
+<p class="lead">Pe scurt: păstrăm doar ce trebuie ca să-ți salvăm progresul. Fără reclame, fără urmărire, fără vânzare de date.</p>
+<div class="sec"><h2>Fără cont</h2><div><p>Poți folosi tot site-ul fără cont. Progresul și insignele se salvează atunci doar în browserul tău și nu ajung la noi.</p></div></div>
+<div class="sec"><h2>Cu cont: ce păstrăm</h2><div><ul><li>adresa de email, ca să te poți conecta și să-ți poți reseta parola;</li><li>porecla pe care o alegi (nu trebuie să fie numele tău real);</li><li>progresul: insignele, scorurile, ghidurile citite și carierele explorate;</li><li>data la care ți-ai făcut contul și data ultimei salvări.</li></ul><p>Nimic altceva: fără poze, fără locație, fără numărul de telefon.</p></div></div>
+<div class="sec"><h2>Unde stau datele</h2><div><p>Conturile și progresul sunt păstrate cu Firebase, un serviciu Google, în centre de date din Uniunea Europeană. Nu folosim Google Analytics și nu afișăm reclame.</p></div></div>
+<div class="sec"><h2>Dacă ai sub 16 ani</h2><div><p>În România, pentru un cont online sub 16 ani e nevoie de acordul unui părinte. La crearea contului îți cerem să confirmi că ai peste 16 ani sau că ai acordul unui părinte.</p></div></div>
+<div class="sec"><h2>Ce poți face oricând</h2><div><ul><li>să-ți vezi progresul salvat, pe pagina „Progresul tău”;</li><li>să-ți ștergi contul de acolo: se șterg imediat emailul, porecla și tot progresul;</li><li>să ne scrii cu orice întrebare, pe Instagram, la <b>@ai.pe.bune</b>.</li></ul><p class="note">Ultima actualizare: 5 decembrie 2026.</p></div></div>
+</div></div></section>
 <a id="toast" href="#progres" hidden aria-live="polite"></a>
 </main>
 
 <footer class="band"><div class="wrap">
 <p style="color:#fff;font-weight:800;margin-bottom:4px">AI, pe bune</p>
 <p style="margin:0">Scris de un tânăr, pentru tineri. Versiunea 0.1, în lucru: urmează mituri, istoric, interviuri și mai multe jocuri.</p>
-<p style="margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);font-size:14px">© 2026 AI, pe bune. Toate drepturile rezervate. Textele, codul, jocurile și logo-ul nu pot fi copiate sau republicate fără acord.</p>
+<p style="margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);font-size:14px"><a href="#confidentialitate" style="color:#fff;font-weight:700">Confidențialitate</a> · © 2026 AI, pe bune. Toate drepturile rezervate. Textele, codul, jocurile și logo-ul nu pot fi copiate sau republicate fără acord.</p>
 </div></footer>
 
 <style>
@@ -627,7 +647,7 @@ return `<div class="dh ${d.h}"><div class="wrap"><div><a class="back" href="${ba
 
 <script>
 {
-const pages=["acasa","cum-functioneaza","inteligent","siguranta","cariere","progres"];
+const pages=["acasa","cum-functioneaza","inteligent","siguranta","cariere","progres","confidentialitate"];
 const A=window.AIPB;
 
 /* progres și insigne (salvate doar în acest browser) */
@@ -641,29 +661,37 @@ s.g=Array.isArray(o.g)?o.g.filter(x=>typeof x==="string"&&A.G[x]):[];s.c=Array.i
 s.games=Math.max(0,parseInt(o.games)||0);s.quizzes=Math.max(0,parseInt(o.quizzes)||0);
 if(o.f&&typeof o.f==="object")for(const k of["perfect","qperfect","neuron","temp","prompt"])if(o.f[k])s.f[k]=1;
 if(o.b&&typeof o.b==="object")for(const b of B)if(o.b[b[0]])s.b[b[0]]=1;}}catch(_){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(_){}};
+let hook=null;const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(_){}if(hook)hook()};
 const n=()=>B.filter(b=>s.b[b[0]]).length;
 const count=(bump)=>{const c=el("pcount");c.textContent=n();if(bump){const b=c.parentElement;b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}};
 const q=[];let busy=false;
 const next=()=>{if(busy||!q.length)return;busy=true;const id=q.shift(),b=B.find(x=>x[0]===id),t=el("toast");if(!b){busy=false;next();return}
 t.innerHTML=`<i>${svg(b[0])}</i><div><b>Insignă nouă: ${b[1]}</b><span>Vezi toate insignele</span></div>`;t.hidden=false;t.classList.remove("in");void t.offsetWidth;t.classList.add("in");
 setTimeout(()=>{t.hidden=true;busy=false;next()},3800)};
-const award=id=>{if(s.b[id])return;s.b[id]=1;save();count(true);q.push(id);next();if(location.hash==="#progres")el("p-progres").innerHTML=page()};
+const award=id=>{if(s.b[id])return;s.b[id]=1;save();count(true);q.push(id);next();if(location.hash==="#progres")render()};
 const check=()=>{const G=Object.keys(A.G).length;
 if(s.games>=1)award("joc");if(s.f.perfect)award("perfect");if(s.f.qperfect)award("teapa");if(s.quizzes>=3)award("vigilent");
 if(s.g.length>=3)award("cititor");if(s.g.length>=G)award("expert");if(s.c.length>=3)award("cariere");
 if(s.f.neuron)award("python");if(s.f.temp)award("temp");if(s.f.prompt)award("prompt")};
 const page=()=>{const G=Object.keys(A.G).length,C=Object.keys(A.C).length;
-return `<div class="band"><div class="wrap"><h1>Progresul tău</h1><p class="lead">Joacă, citește și explorează ca să strângi insigne. Progresul se salvează în acest browser; când vor apărea conturile, îl vei putea lua cu tine pe orice dispozitiv.</p>
+return `<div class="band"><div class="wrap"><h1>Progresul tău</h1><p class="lead">Joacă, citește și explorează ca să strângi insigne. Fără cont, progresul stă doar în acest browser. Cu un cont gratuit îl iei cu tine pe orice telefon sau calculator.</p>
+<div id="cont" class="cont"></div>
 <div class="pst"><div><b>${n()}/${B.length}</b><span>insigne</span></div><div><b>${s.games}</b><span>jocuri terminate</span></div><div><b>${s.quizzes}</b><span>seturi „Real sau suspect?”</span></div><div><b>${s.g.length}/${G}</b><span>ghiduri citite</span></div><div><b>${s.c.length}/${C}</b><span>cariere explorate</span></div></div>
 <h2>Insignele tale</h2><ul class="bdg st">${B.map((b,i)=>`<li class="${s.b[b[0]]?"":"off"}" style="--i:${i}"><i>${svg(b[0])}</i><div><b>${b[1]}</b><span>${s.b[b[0]]?"Obținută. ":"Blocată. "}${b[2]}</span></div></li>`).join("")}</ul>
 <div class="rst" id="p-rst"><button class="btn" type="button" id="p-reset">Șterge progresul</button></div></div></div>`};
 document.addEventListener("click",e=>{const t=e.target.closest("#p-reset,#p-yes,#p-no");if(!t)return;
 if(t.id==="p-reset")el("p-rst").innerHTML='<span>Sigur? Se șterg toate insignele și scorurile.</span><button class="btn fill" type="button" id="p-yes">Da, șterge</button><button class="btn" type="button" id="p-no">Anulează</button>';
-else{if(t.id==="p-yes"){s=fresh();save();count(false)}el("p-progres").innerHTML=page()}});
+else{if(t.id==="p-yes"){s=fresh();save();count(false)}render()}});
+const render=()=>{el("p-progres").innerHTML=page();document.dispatchEvent(new Event("aipb-progres"))};
+const clean=o=>{const r=fresh();if(!o||typeof o!=="object"||Array.isArray(o))return r;r.g=Array.isArray(o.g)?o.g.filter(x=>typeof x==="string"&&A.G[x]):[];r.c=Array.isArray(o.c)?o.c.filter(x=>typeof x==="string"&&A.C[x]):[];r.games=Math.max(0,parseInt(o.games)||0);r.quizzes=Math.max(0,parseInt(o.quizzes)||0);if(o.f&&typeof o.f==="object")for(const k of["perfect","qperfect","neuron","temp","prompt"])if(o.f[k])r.f[k]=1;if(o.b&&typeof o.b==="object")for(const b of B)if(o.b[b[0]])r.b[b[0]]=1;return r};
 return{visit(d){const a=d.kind==="c"?s.c:s.g;if(!a.includes(d.id)){a.push(d.id);save()}check()},
 game(sc,nn){s.games++;if(sc===nn)s.f.perfect=1;save();check()},quiz(ok,nn){s.quizzes++;if(ok===nn)s.f.qperfect=1;save();check()},
-flag(k){if(!s.f[k]){s.f[k]=1;save()}check()},page,init(){count(false)}}})();
+flag(k){if(!s.f[k]){s.f[k]=1;save()}check()},page,render,init(){count(false)},
+data(){return JSON.parse(JSON.stringify(s))},
+setHook(f){hook=f},
+merge(o){const r=clean(o);const u=(a,b)=>[...new Set([...a,...b])];s.g=u(s.g,r.g);s.c=u(s.c,r.c);s.games=Math.max(s.games,r.games);s.quizzes=Math.max(s.quizzes,r.quizzes);Object.assign(s.f,r.f);for(const k in r.b)s.b[k]=1;save();count(false);check();if(location.hash==="#progres")render()},
+clear(){s=fresh();try{localStorage.setItem(K,JSON.stringify(s))}catch(_){}count(false);if(location.hash==="#progres")render()}}})();
+window.AIPB_P=P;
 P.init();
 document.getElementById("jobs").innerHTML=A.cards();
 document.getElementById("deeps").innerHTML=A.deeps();
@@ -671,7 +699,7 @@ const det=document.getElementById("p-detaliu");
 let first=true;
 const swap=()=>{let h=location.hash.slice(1);const d=A.get(h);if(!d&&!pages.includes(h))h="acasa";
 if(d){det.innerHTML=A.render(d);initDetail();P.visit(d);}
-if(h==="progres")document.getElementById("p-progres").innerHTML=P.page();
+if(h==="progres")P.render();
 const on=d?"detaliu":h;
 for(const pg of document.querySelectorAll(".page")){pg.classList.remove("on");}
 void det.offsetWidth;document.getElementById("p-"+on).classList.add("on");
@@ -821,5 +849,81 @@ const ro=new ResizeObserver(drawAll);for(const id of ["f-train","f-net","f-lm"])
 show();
 }
 </script>
+<script type="module">
+/* Conturi: Firebase Authentication (email + parolă) și Firestore pentru progres */
+const V="13.2.0",BASE=`https://www.gstatic.com/firebasejs/${V}/`;
+const cfg={apiKey:"AIzaSyCIlkTkTllyvreXE1UjyLujBNXYLeGNlhE",authDomain:"ai-pe-bune.firebaseapp.com",projectId:"ai-pe-bune",storageBucket:"ai-pe-bune.firebasestorage.app",messagingSenderId:"68439669949",appId:"1:68439669949:web:8c83871a2feae0f4a1cbd4"};
+const P=window.AIPB_P;
+const st={ready:false,fail:false,user:null,nume:"",mode:"login",msg:"",ok:false,busy:false,del:false,pending:""};
+let F={},auth,db,timer=null;
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const box=()=>document.getElementById("cont");
+const ERR={"auth/email-already-in-use":"Există deja un cont cu adresa asta. Încearcă să te conectezi.","auth/invalid-email":"Adresa de email nu pare corectă.","auth/weak-password":"Parola e prea slabă. Folosește cel puțin 8 caractere.","auth/invalid-credential":"Email sau parolă greșită.","auth/wrong-password":"Email sau parolă greșită.","auth/user-not-found":"Email sau parolă greșită.","auth/too-many-requests":"Prea multe încercări. Mai încearcă peste câteva minute.","auth/network-request-failed":"Nu există conexiune la internet.","auth/requires-recent-login":"Din motive de siguranță, conectează-te din nou și reîncearcă.","permission-denied":"Serverul a refuzat salvarea. Încearcă din nou mai târziu."};
+const msgOf=e=>ERR[e?.code]||"Ceva n-a mers. Încearcă din nou.";
+const say=(m,ok=false)=>{st.msg=m;st.ok=ok;mount()};
+
+const view=()=>{
+ if(st.fail)return `<div class="cbox"><div><h2>Salvează-ți progresul</h2><p>Conturile nu se pot încărca acum. Verifică conexiunea la internet și reîncarcă pagina. Progresul tău rămâne salvat în acest browser.</p></div></div>`;
+ if(!st.ready)return `<div class="cbox"><div><h2>Salvează-ți progresul</h2><p>Se încarcă…</p></div></div>`;
+ const m=st.msg?`<p class="cmsg ${st.ok?"ok":"err"}" role="status">${esc(st.msg)}</p>`:`<p class="cmsg" role="status"></p>`;
+ if(st.user){const u=st.user;
+  const ver=u.emailVerified?"":`<p>Ți-am trimis un email de confirmare la <b>${esc(u.email)}</b>. Nu l-ai primit? Uită-te și la „Spam”.</p><button class="linkbtn" type="button" id="c-resend">Trimite din nou emailul de confirmare</button>`;
+  const del=st.del?`<form class="cform" id="c-delform"><p><b>Sigur vrei să-ți ștergi contul?</b> Se șterg definitiv emailul, porecla și tot progresul salvat în cont.</p><label>Parola, ca să confirmi<input type="password" id="c-delpw" autocomplete="current-password" required></label><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn fill" type="submit">Da, șterge contul</button><button class="btn" type="button" id="c-delno">Anulează</button></div></form>`:`<button class="linkbtn" type="button" id="c-del">Șterge contul</button>`;
+  return `<div class="cbox"><div><h2>Salut, ${esc(st.nume||u.displayName||"prietene")}!</h2><p>Ești conectat ca <b>${esc(u.email)}</b>. Progresul tău se salvează în cont, deci îl găsești pe orice dispozitiv.</p>${ver}</div><div class="cform">${m}<button class="btn" type="button" id="c-out">Deconectează-te</button>${del}</div></div>`}
+ const login=st.mode==="login",reset=st.mode==="reset";
+ const tabs=`<div class="ctabs" role="group" aria-label="Alege"><button type="button" data-mode="login" aria-pressed="${login||reset}">Am cont</button><button type="button" data-mode="signup" aria-pressed="${st.mode==="signup"}">Cont nou</button></div>`;
+ let f;
+ if(reset)f=`<form class="cform" id="c-reset"><p>Scrie adresa contului și îți trimitem un link pentru o parolă nouă.</p><label>Email<input type="email" id="c-email" autocomplete="email" required></label>${m}<button class="btn fill" type="submit" ${st.busy?"disabled":""}>Trimite linkul</button><button class="linkbtn" type="button" data-mode="login">Înapoi la conectare</button></form>`;
+ else if(login)f=`<form class="cform" id="c-login"><label>Email<input type="email" id="c-email" autocomplete="email" required></label><label>Parolă<input type="password" id="c-pw" autocomplete="current-password" required></label>${m}<button class="btn fill" type="submit" ${st.busy?"disabled":""}>Conectează-te</button><button class="linkbtn" type="button" data-mode="reset">Am uitat parola</button></form>`;
+ else f=`<form class="cform" id="c-signup"><label>Poreclă (o văd doar tu)<input type="text" id="c-name" maxlength="30" autocomplete="nickname" required></label><label>Email<input type="email" id="c-email" autocomplete="email" required></label><label>Parolă (minimum 8 caractere)<input type="password" id="c-pw" minlength="8" autocomplete="new-password" required></label><label class="ck"><input type="checkbox" id="c-age" required><span>Am peste 16 ani sau am acordul unui părinte.</span></label><label class="ck"><input type="checkbox" id="c-priv" required><span>Am citit <a href="#confidentialitate">cum sunt folosite datele</a>.</span></label>${m}<button class="btn fill" type="submit" ${st.busy?"disabled":""}>Creează contul</button></form>`;
+ return `<div class="cbox"><div><h2>Salvează-ți progresul</h2><p>Cu un cont gratuit, insignele și scorurile tale nu se pierd și le vezi pe orice telefon sau calculator. Progresul pe care îl ai deja aici se adaugă automat în cont.</p></div><div>${tabs}${f}</div></div>`};
+const mount=()=>{const b=box();if(!b)return;const a=document.activeElement,keep=a&&b.contains(a)&&a.id?{id:a.id,v:a.value}:null;
+ const vals={};for(const i of b.querySelectorAll("input[id]"))vals[i.id]=i.type==="checkbox"?i.checked:i.value;
+ b.innerHTML=view();for(const [id,v] of Object.entries(vals)){const i=document.getElementById(id);if(!i)continue;if(i.type==="checkbox")i.checked=v;else i.value=v}
+ if(keep){const i=document.getElementById(keep.id);if(i)i.focus()}};
+document.addEventListener("aipb-progres",mount);
+
+const ref=uid=>F.fs.doc(db,"utilizatori",uid);
+const push=async()=>{if(!st.user)return;try{await F.fs.setDoc(ref(st.user.uid),{nume:st.nume||"Utilizator",progres:P.data(),actualizat:F.fs.serverTimestamp()},{merge:true})}catch(_){}};
+const later=()=>{clearTimeout(timer);timer=setTimeout(push,1500)};
+const pull=async u=>{const r=ref(u.uid);const d=await F.fs.getDoc(r);
+ if(d.exists()){const x=d.data();st.nume=typeof x.nume==="string"?x.nume.slice(0,30):"";P.merge(x.progres);await push()}
+ else{st.nume=(st.pending||u.displayName||"Utilizator").slice(0,30);await F.fs.setDoc(r,{nume:st.nume,acord:true,progres:P.data(),creat:F.fs.serverTimestamp(),actualizat:F.fs.serverTimestamp()})}};
+
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-mode],#c-out,#c-del,#c-delno,#c-resend");if(!t||!box()?.contains(t))return;
+ if(t.dataset.mode){st.mode=t.dataset.mode;st.msg="";mount();return}
+ if(t.id==="c-out"){clearTimeout(timer);await push();await F.au.signOut(auth);P.clear();st.msg="";st.del=false;st.mode="login";return}
+ if(t.id==="c-del"){st.del=true;st.msg="";mount();return}
+ if(t.id==="c-delno"){st.del=false;st.msg="";mount();return}
+ if(t.id==="c-resend"){try{await F.au.sendEmailVerification(st.user);say("Email trimis din nou.",true)}catch(err){say(msgOf(err))}}});
+
+document.addEventListener("submit",async e=>{const f=e.target;if(!box()?.contains(f))return;e.preventDefault();if(st.busy)return;
+ const g=id=>document.getElementById(id),val=id=>g(id)?g(id).value:"",chk=id=>!!g(id)?.checked;
+ const D={email:val("c-email").trim(),pw:val("c-pw"),name:val("c-name").trim(),age:chk("c-age"),priv:chk("c-priv"),delpw:val("c-delpw")};
+ st.busy=true;st.msg="";const sb=f.querySelector("[type=submit]");if(sb)sb.disabled=true;
+ try{
+  if(f.id==="c-login"){await F.au.signInWithEmailAndPassword(auth,D.email,D.pw)}
+  else if(f.id==="c-signup"){const nume=D.name;if(!nume)throw{code:"x",m:"Alege o poreclă."};
+   if(!D.age||!D.priv)throw{code:"x",m:"Bifează cele două confirmări."};
+   if(D.pw.length<8)throw{code:"auth/weak-password"};
+   st.pending=nume;const c=await F.au.createUserWithEmailAndPassword(auth,D.email,D.pw);
+   try{await F.au.updateProfile(c.user,{displayName:nume})}catch(_){}
+   try{await F.au.sendEmailVerification(c.user)}catch(_){}
+   st.busy=false;say("Cont creat! Ți-am trimis un email de confirmare.",true);return}
+  else if(f.id==="c-reset"){try{await F.au.sendPasswordResetEmail(auth,D.email)}catch(err){if(err?.code==="auth/invalid-email"||err?.code==="auth/network-request-failed")throw err}
+   st.busy=false;say("Dacă există un cont cu adresa asta, ți-am trimis un email cu linkul.",true);return}
+  else if(f.id==="c-delform"){const u=st.user;await F.au.reauthenticateWithCredential(u,F.au.EmailAuthProvider.credential(u.email,D.delpw));
+   clearTimeout(timer);await F.fs.deleteDoc(ref(u.uid));await F.au.deleteUser(u);P.clear();st.del=false;st.busy=false;st.mode="login";say("Contul tău a fost șters.",true);return}
+  st.busy=false;mount();
+ }catch(err){st.busy=false;say(err?.m||msgOf(err))}});
+
+try{
+ const [a,au,fs]=await Promise.all([import(BASE+"firebase-app.js"),import(BASE+"firebase-auth.js"),import(BASE+"firebase-firestore.js")]);
+ F={au,fs};const app=a.initializeApp(cfg);auth=au.getAuth(app);auth.languageCode="ro";db=fs.getFirestore(app);
+ P.setHook(later);
+ au.onAuthStateChanged(auth,async u=>{st.user=u;st.ready=true;if(u){try{await pull(u)}catch(err){st.msg=msgOf(err)}}else{st.nume=""}mount()});
+}catch(_){st.fail=true;mount()}
+</script>
+
 </body>
 </html>
