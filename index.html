@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI, pe bune</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%232b3cff%22/%3E%3Cg%20transform%3D%22translate%2856%2064%29%20scale%28.78%29%22%3E%3Crect%20x%3D%2236.0%22%20y%3D%2240.0%22%20width%3D%22440.0%22%20height%3D%22340.0%22%20rx%3D%22124.0%22%20fill%3D%22%23ffd43b%22/%3E%3Cpath%20d%3D%22M132.0%20330.0%20C150.0%20410.0%20128.0%20452.0%2080.0%20484.0%20C178.0%20482.0%20246.0%20436.0%20262.0%20330.0%20Z%22%20fill%3D%22%23ffd43b%22/%3E%3Cpath%20d%3D%22M127.16845703125%20305.23699999999997H185.37646484375L194.71533203125%20273.89422656249997H258.42431640625L267.50732421875%20305.23699999999997H327.37841796875L262.77392578125%20114.62176562499997H191.13330078125ZM206.99658203125%20232.95672656249997%20207.50830078125%20231.29364062499997C214.41650390625%20208.26629687499997%20220.81298828125%20186.00653124999997%20227.08154296875%20162.85125781249997C233.22216796875%20186.00653124999997%20239.49072265625%20208.26629687499997%20246.14306640625%20231.29364062499997L246.65478515625%20232.95672656249997Z%22%20fill%3D%22%2311132b%22/%3E%3Cpath%20d%3D%22M384.83154296875%20114.62176562499997H331.61279296875V305.23699999999997H384.83154296875Z%22%20fill%3D%22%2311132b%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#2b3cff">
+<meta name="description" content="Inteligența artificială explicată pe bune, pentru tinerii din România: cum funcționează, cum o folosești inteligent, cum te protejezi și ce cariere există.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+/* VOICE everyday, direct, prietenos: un tânăr explică altor tineri, fără ton de manual
+   IDEA bara de sugestii a tastaturii de pe telefon: AI-ul pe care îl folosesc zilnic fără să știe
+   PICTURE pe Acasă, un telefon cu jocul „Ghicește următorul cuvânt” și barele de probabilitate
+   COLOUR alb / noapte #0d0f2a, cobalt #2b3cff dominant, galben #ffd43b suport, roșu-tomată #ff4d3d accent
+   TYPE Unbounded 800 pentru titluri + Manrope pentru text
+   LAYOUT laptop: titlu și text în stânga, telefonul în dreapta; telefon: titlu, demo, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f2a);--ink:light-dark(#11132b,#eef0ff);--mut:light-dark(#4a4e6e,#b4b8dc);--blu:light-dark(#2b3cff,#7f8cff);--bluf:light-dark(#2b3cff,#1a2190);--yel:#ffd43b;--red:light-dark(#e8392a,#ff6a5c);--card:light-dark(#f3f4ff,#171a3f);--line:light-dark(#d9dcf5,#2c3068)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,6vw,52px);font-weight:800}h2{font-size:clamp(24px,3.6vw,34px);font-weight:800}h3{font-size:19px;font-weight:600}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--blu)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:none;color:var(--ink);font:800 15px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.note{font-size:13px;color:var(--mut)}
+[hidden]{display:none!important}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.btn{position:relative;gap:8px;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s,background .2s,color .2s}
+.btn .arr{display:inline-block;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.btn.fill{background:var(--ink);color:var(--bg)}
+@media(hover:hover){.btn:hover{transform:translateY(-3px);box-shadow:0 4px 0 var(--ink)}.btn:hover .arr{transform:translateX(5px)}}
+.btn:active{transform:translateY(1px) scale(.97);box-shadow:0 0 0 var(--ink)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.page.on>.band,.page.on>.dh{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.page.on>:nth-child(2){animation-delay:.07s}.page.on>:nth-child(3){animation-delay:.14s}.page.on>:nth-child(n+4){animation-delay:.2s}
+.st>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*60ms + .15s)}
+.lk{display:block;text-decoration:none;color:inherit;border:2px solid transparent;transition:transform .22s cubic-bezier(.3,1.4,.5,1),box-shadow .22s,border-color .2s}
+.lk .go{display:flex;width:max-content;gap:6px;margin-top:10px;font-weight:800;color:var(--blu)}.lk .go i{font-style:normal;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover){.lk:hover{transform:translateY(-5px);border-color:var(--blu);box-shadow:0 6px 0 var(--blu)}.lk:hover .go i{transform:translateX(6px)}}
+.lk:active{transform:translateY(0) scale(.98)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bluf);color:#fff}
+.bar{display:flex;align-items:center;gap:18px;max-width:1180px;margin:0 auto;padding:10px max(5vw,16px)}
+.logo{font:800 19px Unbounded,sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.logo b{background:var(--yel);color:#11132b;padding:0 6px;border-radius:6px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;scroll-behavior:smooth}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;transition:background .25s,color .25s,transform .15s;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--yel);color:#11132b}@media(hover:hover){nav a:not([aria-current]):hover{background:rgba(255,255,255,.16)}}nav a:active{transform:scale(.95)}.logo{display:flex;align-items:center;min-height:44px}.lg{display:block;height:36px;width:auto;transition:transform .3s cubic-bezier(.3,1.6,.5,1);transform-origin:20% 60%}.logo:hover .lg{transform:rotate(-3deg) scale(1.05)}
+@media(max-width:760px){.bar{flex-wrap:wrap;gap:4px;padding-block:8px}nav{margin:0 -8px;width:calc(100% + 16px);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}nav a:last-child{margin-right:24px}}
+</style>
+<header><div class="bar">
+<a class="logo" href="#acasa"><svg class="lg" viewBox="0 0 136 40" width="136" height="40" role="img" aria-label="AI, pe bune"><rect x="2.8" y="3.1" width="34.4" height="26.6" rx="9.7" fill="#ffd43b"/><path d="M10.3 25.8 C11.7 32.0 10.0 35.3 6.2 37.8 C13.9 37.7 19.2 34.1 20.5 25.8 Z" fill="#ffd43b"/><path d="M9.935035705566406 23.846640625H14.482536315917969L15.212135314941406 21.39798645019531H20.18939971923828L20.899009704589844 23.846640625H25.576438903808594L20.529212951660156 8.954825439453124H14.932289123535156ZM16.171607971191406 18.19974426269531 16.211585998535156 18.069815673828124C16.75128936767578 16.270804443359374 17.251014709472656 14.53176025390625 17.740745544433594 12.722754516601562C18.220481872558594 14.53176025390625 18.71021270751953 16.270804443359374 19.22992706298828 18.069815673828124L19.26990509033203 18.19974426269531Z" fill="#11132b"/><path d="M30.064964294433594 8.954825439453124H25.907249450683594V23.846640625H30.064964294433594Z" fill="#11132b"/><path d="M36.4375 33.384375H39.4453125L41.1515625 26.7125H37.1046875Z" fill="#ffd43b"/><path d="M47.003125 34.259375H51.378125V27.98125H51.421875C51.946875 29.25 53.040625 29.95 54.571875 29.95C57.6015625 29.95 59.559375 27.565625 59.559375 23.890625C59.559375 20.3578125 57.5140625 17.875 54.615625 17.875C53.1171875 17.875 52.0671875 18.4546875 51.3890625 19.581249999999997H51.334375V18.1375H47.003125ZM53.2703125 26.515625C52.078125 26.515625 51.225 25.4875 51.225 23.890625C51.225 22.3046875 52.078125 21.2875 53.2703125 21.2875C54.4625 21.2875 55.140625 22.3046875 55.140625 23.890625C55.140625 25.4875 54.4625 26.515625 53.2703125 26.515625Z" fill="currentColor"/><path d="M66.7015625 29.95C69.7421875 29.95 72.1921875 28.2765625 72.61875 25.9140625H68.746875C68.50625 26.5375 67.80625 26.909375 66.8765625 26.909375C65.6078125 26.909375 64.8421875 26.1875 64.809375 24.9625H72.6625V23.7921875C72.6625 20.325 70.1578125 17.875 66.6140625 17.875C63.0703125 17.875 60.565625 20.3796875 60.565625 23.9125C60.565625 27.4453125 63.103125 29.95 66.7015625 29.95ZM64.8421875 22.5125C64.9953125 21.5609375 65.6734375 21.003124999999997 66.734375 21.003124999999997C67.7953125 21.003124999999997 68.4734375 21.5609375 68.6265625 22.5125Z" fill="currentColor"/><path d="M85.74375 29.95C88.7734375 29.95 90.73125 27.565625 90.73125 23.890625C90.73125 20.3578125 88.6859375 17.875 85.7875 17.875C84.2890625 17.875 83.29375 18.432812499999997 82.5609375 19.646875H82.55V13.390625H78.175V29.6875H82.50625V27.89375H82.5171875C83.0421875 29.25 84.2125 29.95 85.74375 29.95ZM84.4421875 26.515625C83.25 26.515625 82.396875 25.4875 82.396875 23.890625C82.396875 22.3046875 83.25 21.2875 84.4421875 21.2875C85.634375 21.2875 86.3125 22.3046875 86.3125 23.890625C86.3125 25.4875 85.634375 26.515625 84.4421875 26.515625Z" fill="currentColor"/><path d="M96.06875 29.95C97.884375 29.95 99.0546875 29.0859375 99.8203125 27.7625V29.6875H104.140625V18.1375H99.765625V24.2625C99.765625 25.596875 99.1859375 26.253125 98.1578125 26.253125C97.1296875 26.253125 96.55 25.596875 96.55 24.4375V18.1375H92.175V25.421875C92.175 28.2 93.4984375 29.95 96.06875 29.95Z" fill="currentColor"/><path d="M110.396875 23.5625C110.396875 22.228125 110.9765625 21.571875 112.0046875 21.571875C113.03281249999999 21.571875 113.6125 22.228125 113.6125 23.3875V29.6875H117.9875V22.403125C117.9875 19.625 116.6640625 17.875 114.09375 17.875C112.278125 17.875 111.1078125 18.7390625 110.3421875 20.0625V18.1375H106.021875V29.6875H110.396875Z" fill="currentColor"/><path d="M125.56718749999999 29.95C128.6078125 29.95 131.05781249999998 28.2765625 131.484375 25.9140625H127.6125C127.37187499999999 26.5375 126.671875 26.909375 125.7421875 26.909375C124.47343749999999 26.909375 123.70781249999999 26.1875 123.675 24.9625H131.528125V23.7921875C131.528125 20.325 129.0234375 17.875 125.4796875 17.875C121.9359375 17.875 119.43124999999999 20.3796875 119.43124999999999 23.9125C119.43124999999999 27.4453125 121.96875 29.95 125.56718749999999 29.95ZM123.70781249999999 22.5125C123.86093749999999 21.5609375 124.5390625 21.003124999999997 125.6 21.003124999999997C126.66093749999999 21.003124999999997 127.3390625 21.5609375 127.4921875 22.5125Z" fill="currentColor"/></svg></a>
+<nav aria-label="Pagini">
+<a href="#acasa">Ce e AI</a><a href="#cum-functioneaza">Cum funcționează</a><a href="#inteligent">Folosește-l inteligent</a><a href="#siguranta">Siguranță</a><a href="#cariere">Cariere</a>
+</nav></div></header>
+
+<style>
+.page{display:none}.page.on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mut)}
+.phone{background:#11132b;border-radius:38px;padding:14px;box-shadow:0 0 0 2px var(--line);max-width:420px;width:100%;justify-self:center}
+.scr{background:var(--bg);border-radius:28px;padding:20px 18px 16px;min-height:430px;display:flex;flex-direction:column}
+.chat{background:var(--card);border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:19px;font-weight:600;line-height:1.4}
+.chat .gap{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--red);color:var(--red)}
+.sug{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 10px}
+.sug button{transition:transform .15s,border-color .2s,background .2s;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Manrope,sans-serif;cursor:pointer}
+@media(hover:hover){.sug button:hover{border-color:var(--blu);transform:translateY(-2px)}}.sug button:active{transform:scale(.96)}
+.sug button.pick{animation:pop .35s;border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
+.probs{display:grid;gap:7px;margin-top:4px}
+.pr{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.pr i{display:block;height:14px;border-radius:7px;background:var(--blu);width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.pr i.top{background:var(--yel)}.pr span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.msg{font-size:15px;margin:12px 0 0;min-height:3em}
+.ctl{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;gap:8px;font-size:14px;color:var(--mut)}
+.ctl .btn{min-height:40px;font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.scr{min-height:400px}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:var(--card);border-radius:20px;padding:22px}
+.box ul{margin:0;padding-left:1.1em}.box li{margin:.35em 0}
+.yes h3{color:var(--blu)}.no h3{color:var(--red)}
+.daily{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5em,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.daily li{border-top:3px solid var(--blu);padding-top:10px}
+.daily b{display:block;font-size:17px}
+.deeps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:860px){.deeps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.deeps{grid-template-columns:minmax(0,1fr)}}
+.deeps .lk{background:var(--card);border-radius:20px;padding:20px}
+.deeps b{display:block;font:600 18px/1.2 Unbounded,sans-serif;margin-bottom:6px}
+.deeps span{color:var(--mut);font-size:15px}
+.yband{background:var(--yel);color:#11132b}.yband p{color:#11132b}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<main>
+<!-- ACASĂ -->
+<section class="page" id="p-acasa">
+<div class="band"><div class="wrap hero">
+<div>
+<h1>AI în 3 minute, fără jargon</h1>
+<p class="lead">Inteligența artificială nu e un creier digital și nici magie. E un program care a văzut foarte multe exemple și a învățat din ele tipare, ca să poată ghici ce urmează.</p>
+<p>Cel mai bun exemplu e chiar pe telefonul tău: tastatura care îți propune următorul cuvânt. Un chatbot ca ChatGPT, Gemini sau Claude face, în mare, același lucru, doar la o scară uriașă și mult mai bine. Încearcă jocul de pe telefonul desenat aici: tu ești modelul.</p>
+<a class="btn fill" href="#cum-functioneaza">Vezi cum funcționează <span class="arr">→</span></a>
+</div>
+<div class="phone" aria-label="Joc: ghicește următorul cuvânt"><div class="scr">
+<div class="note" style="margin-bottom:8px">Ghicește următorul cuvânt · <span id="g-n">1/6</span></div>
+<div class="chat" id="g-q" aria-live="polite"></div>
+<div class="sug" id="g-opts"></div>
+<div class="probs" id="g-probs"></div>
+<p class="msg" id="g-msg">Alege cuvântul care crezi că urmează.</p>
+<div class="ctl"><span>Scor: <b id="g-s">0</b></span><button class="btn" id="g-next" type="button" hidden>Următoarea</button></div>
+</div></div>
+</div>
+<p class="note wrap" style="margin-top:14px">La fiecare joc primești 6 propoziții la întâmplare din 30. Procentele sunt exemple ilustrative, alese de noi ca să arate ideea, nu scoase dintr-un model real.</p>
+</div>
+
+<div class="band"><div class="wrap">
+<h2>Ce este AI și ce nu este</h2>
+<div class="duo">
+<div class="box yes"><h3>Este</h3><ul>
+<li>Un program care învață din exemple, nu din reguli scrise una câte una.</li>
+<li>Foarte bun la tipare: limbaj, imagini, sunete, recomandări.</li>
+<li>Un instrument care poate greși, uneori cu foarte multă siguranță.</li>
+<li>Ceva ce depinde enorm de datele pe care a fost antrenat.</li></ul></div>
+<div class="box no"><h3>Nu este</h3><ul>
+<li>O minte care înțelege lumea așa cum o înțelegi tu.</li>
+<li>O sursă de adevăr: nu „știe”, ci estimează ce sună plauzibil.</li>
+<li>Un robot din filme care are dorințe sau planuri proprii.</li>
+<li>Neutru automat: preia și greșelile și prejudecățile din date.</li></ul></div>
+</div></div></div>
+
+<div class="band yband"><div class="wrap">
+<h2>Îl folosești deja, zilnic</h2>
+<ul class="daily">
+<li><b>TikTok și YouTube</b>Algoritmul învață din ce urmărești până la capăt și îți alege următorul clip.</li>
+<li><b>Filtrele foto</b>Găsesc fața în imagine și îi urmăresc punctele în timp real.</li>
+<li><b>Traducerea automată</b>A învățat din milioane de texte traduse deja de oameni.</li>
+<li><b>Filtrul de spam</b>A văzut destule mailuri-capcană ca să le recunoască pe cele noi.</li>
+<li><b>Tastatura telefonului</b>Corectează și propune cuvinte pe baza a ce scrii de obicei.</li>
+</ul></div></div>
+
+<div class="band"><div class="wrap">
+<h2>Pentru curioși: ghidurile pe larg</h2>
+<p>Fiecare ghid ia un singur subiect și îl explică până la capăt.</p>
+<div class="deeps st" id="deeps"></div>
+</div></div>
+</section>
+
+<style>
+.steps{display:grid;gap:clamp(28px,4vw,48px)}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.step .fig{min-height:clamp(240px,30vw,320px);background:var(--card);border-radius:20px}
+.loop{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 1em}
+.loop li{background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.tok{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 1em}
+.tok span{background:color-mix(in srgb,var(--blu) 14%,var(--bg));border:1px solid var(--blu);border-radius:8px;padding:2px 8px;font-weight:700;font-size:15px}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}}
+svg text{font:600 14px Manrope,sans-serif;fill:var(--ink)}
+</style>
+<!-- CUM FUNCȚIONEAZĂ -->
+<section class="page" id="p-cum-functioneaza">
+<div class="band"><div class="wrap">
+<h1>Cum funcționează, pe înțelesul tuturor</h1>
+<p class="lead">Trei idei și ai înțeles 80% din ce se întâmplă în spatele unui chatbot.</p>
+<div class="steps">
+
+<div class="step">
+<div>
+<h2>1. Învață din exemple</h2>
+<p>Un program clasic primește reguli: „dacă mailul conține «câștigător», e spam”. Un model AI primește exemple: mii de mailuri, fiecare cu eticheta „spam” sau „normal”. Apoi încearcă singur, vede cât a greșit și își ajustează puțin setările interne. Repetă asta de milioane de ori.</p>
+<ul class="loop"><li>ghicește</li><li>compară cu răspunsul corect</li><li>ajustează</li><li>din nou</li></ul>
+<p>Asta se numește <b>antrenare</b>. La final, modelul se descurcă și cu exemple pe care nu le-a văzut niciodată, dacă seamănă cu cele din antrenare.</p>
+</div>
+<div class="fig"><svg id="f-train" role="img" aria-label="Eroarea modelului scade pe măsură ce vede mai multe exemple"></svg></div>
+</div>
+
+<div class="step">
+<div>
+<h2>2. O rețea neuronală e un teanc de filtre</h2>
+<p>Imaginează-ți că pui o poză printr-o serie de site. Primul strat observă lucruri simple: margini, pete de culoare. Următorul le combină în forme: urechi, ochi, mustăți. Ultimul spune: „90% pisică”.</p>
+<p>Nimeni nu îi spune rețelei ce să caute în fiecare strat. Le descoperă singură în timpul antrenării. De aici vine și problema: uneori nici cei care au construit-o nu știu exact de ce a decis ceva.</p>
+<a class="btn fill" href="#ghid-retele">Pe larg: rețele neuronale <span class="arr">→</span></a>
+</div>
+<div class="fig"><svg id="f-net" role="img" aria-label="Straturi: pixeli, margini, forme, răspuns"></svg></div>
+</div>
+
+<div class="step">
+<div>
+<h2>3. Un model de limbaj prezice următorul cuvânt</h2>
+<p>Textul e tăiat în bucăți numite <b>tokeni</b> (cuvinte sau părți de cuvinte):</p>
+<div class="tok"><span>Mâine</span><span>am</span><span>test</span><span>la</span><span>mate</span><span>,</span><span>deci</span><span>…</span></div>
+<p>Modelul calculează, pentru fiecare token posibil, cât de probabil e să urmeze. Alege unul, îl adaugă și repetă. Așa se scrie un răspuns întreg, token cu token. A citit atât de mult text încât predicțiile lui par gândire, dar mecanismul de bază rămâne „ce cuvânt se potrivește aici?”.</p>
+<p>De aceea poate scrie ceva care sună perfect și e totuși fals: optimizează pentru <i>plauzibil</i>, nu pentru <i>adevărat</i>.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn fill" href="#ghid-model">Pe larg: modele de limbaj <span class="arr">→</span></a><a class="btn" href="#acasa">Joacă „Ghicește următorul cuvânt”</a></div>
+</div>
+<div class="fig"><svg id="f-lm" role="img" aria-label="Probabilitățile pentru următorul cuvânt"></svg></div>
+</div>
+
+</div></div></div>
+</section>
+
+<style>
+.pairs{display:grid;gap:14px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:20px;overflow:hidden;border:2px solid var(--line)}
+.pair>div{padding:18px 20px}
+.pair .bad{background:var(--card)}.pair .good{background:color-mix(in srgb,var(--yel) 30%,var(--bg))}
+.pair .lab{font-size:13px;font-weight:800;margin-bottom:4px;display:block}
+.pair .bad .lab{color:var(--red)}.pair .good .lab{color:var(--ink)}
+.pair q{font-weight:700;quotes:"„" "”"}
+.pair small{display:block;margin-top:8px;font-size:14px;color:var(--mut)}
+.tools{width:100%;border-collapse:collapse}
+.tools th,.tools td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tools th{font-size:14px;color:var(--mut)}
+.tools td:first-child{font-weight:800;white-space:nowrap}
+.tut{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.tut q{display:block;background:var(--bluf);color:#fff;border-radius:16px 16px 16px 4px;padding:14px 16px;font-weight:700;quotes:none}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l)": ";color:var(--mut);font-weight:600}.stack td:first-child::before{content:none}}
+</style>
+<!-- FOLOSEȘTE-L INTELIGENT -->
+<section class="page" id="p-inteligent">
+<div class="band"><div class="wrap">
+<h1>Folosește-l ca tutore, nu ca să copiezi</h1>
+<p class="lead">Dacă AI-ul îți face tema, ai o temă făcută. Dacă te ajută să o înțelegi, ai ceva ce rămâne la test. Iată replici care transformă un chatbot într-un profesor răbdător.</p>
+<div class="tut">
+<q>Explică-mi pas cu pas, dar oprește-te după fiecare pas și întreabă-mă dacă am înțeles.</q>
+<q>Dă-mi un exercițiu ca acesta, eu îl rezolv, iar tu îmi corectezi rezolvarea.</q>
+<q>Uite raționamentul meu. Unde greșesc? Nu-mi da răspunsul, dă-mi un indiciu.</q>
+<q>Explică-mi asta ca pentru un copil de 12 ani, apoi ca pentru un student.</q>
+</div></div></div>
+
+<div class="band" style="background:var(--card)"><div class="wrap">
+<h2>Întrebare slabă, întrebare bună</h2>
+<p>Un prompt bun spune cine ești, ce vrei și în ce formă. Diferența de rezultat e uriașă.</p>
+<div class="pairs">
+<div class="pair"><div class="bad"><span class="lab">Slab</span><q>fă-mi un eseu despre Eminescu</q><small>Primești un text generic, pe care profesorul îl recunoaște imediat și din care nu înveți nimic.</small></div>
+<div class="good"><span class="lab">Bun</span><q>Sunt în clasa a X-a și scriu un eseu despre „Floare albastră”. Am ideea că iubirea e văzută ca imposibilă. Pune-mi 3 întrebări care să mă ajute să găsesc argumente în text.</q><small>Gândești tu, AI-ul te împinge mai departe.</small></div></div>
+<div class="pair"><div class="bad"><span class="lab">Slab</span><q>rezolvă ex 5</q><small>Primești un rezultat, poate greșit, fără să știi de ce.</small></div>
+<div class="good"><span class="lab">Bun</span><q>Am de rezolvat ecuația 2x² − 8 = 0. Eu am obținut x = 2. E complet? Dacă nu, explică-mi ce am ratat.</q><small>Afli că lipsește x = −2 și de ce.</small></div></div>
+<div class="pair"><div class="bad"><span class="lab">Slab</span><q>ce e fotosinteza</q><small>Primești o definiție de manual.</small></div>
+<div class="good"><span class="lab">Bun</span><q>Explică-mi fotosinteza cu o comparație din bucătărie, apoi fă-mi un quiz de 5 întrebări ca să verific dacă am prins ideea.</q><small>Ai o explicație care se ține minte și un test pe loc.</small></div></div>
+</div><p style="margin-top:20px"><a class="btn fill" href="#ghid-prompting">Ghidul complet de prompting, cu șabloane <span class="arr">→</span></a></p></div></div>
+
+<div class="band"><div class="wrap">
+<h2>Instrumente pe categorii</h2>
+<p>Numele se schimbă des; contează categoria și ce poate fiecare.</p>
+<div class="scroll"><table class="tools stack">
+<thead><tr><th>Categorie</th><th>Bun la</th><th>Atenție la</th></tr></thead>
+<tbody>
+<tr><td>Învățat</td><td data-l="Bun la">explicații pe nivelul tău, exerciții, quiz-uri, rezumate de lecții</td><td data-l="Atenție la">poate inventa date, citate și surse; verifică în manual</td></tr>
+<tr><td>Scris</td><td data-l="Bun la">idei, structură, corectură, feedback pe un text scris de tine</td><td data-l="Atenție la">textul generat sună la fel la toată lumea; nu-l preda ca al tău</td></tr>
+<tr><td>Cod</td><td data-l="Bun la">explicarea erorilor, exemple, idei de rezolvare</td><td data-l="Atenție la">cod care pare corect dar nu e; rulează și testează tot</td></tr>
+<tr><td>Limbi străine</td><td data-l="Bun la">conversație de exersat, traduceri, explicații de gramatică</td><td data-l="Atenție la">nuanțe și expresii; nu e mereu natural</td></tr>
+<tr><td>Creativitate</td><td data-l="Bun la">imagini, muzică, schițe rapide de idei</td><td data-l="Atenție la">drepturi de autor și conținut care imită oameni reali</td></tr>
+</tbody></table></div>
+<p style="margin-top:1em"><b>Regula de aur:</b> tot ce contează (o notă, o decizie, sănătatea ta) se verifică într-o sursă de încredere.</p>
+</div></div>
+</section>
+
+<style>
+.redband{background:#b8261a;color:#fff}.redband p,.redband li{color:#fff}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.chk li{background:var(--card);border-radius:16px;padding:16px 18px}
+.chk b{display:block;margin-bottom:4px}
+.quiz{display:grid;gap:12px}
+.qz{border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.qz p{font-weight:600;margin-bottom:10px}
+.qz .row{display:flex;flex-wrap:wrap;gap:8px}
+.qz .ans{margin:10px 0 0;font-size:15px}
+.qz{transition:border-color .2s}.qz.ok{border-color:var(--blu);animation:pop .35s}.qz.ko{border-color:var(--red);animation:shake .4s}.qz .ans{animation:rise .35s both}.qbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-weight:700}
+.nogo{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.nogo li{border:2px solid #fff;border-radius:999px;padding:6px 14px;font-weight:800}
+</style>
+<!-- SIGURANȚĂ -->
+<section class="page" id="p-siguranta">
+<div class="band"><div class="wrap">
+<h1>Siguranță, halucinații și deepfake-uri</h1>
+<p class="lead">AI-ul poate fi folosit și împotriva ta. Nu trebuie să te sperii, trebuie doar să știi câteva semne.</p>
+<h2>Halucinații: când AI-ul inventează</h2>
+<p>Pentru că prezice ce sună plauzibil, un chatbot poate inventa o carte care nu există, un an greșit sau un citat pe care nu l-a spus nimeni, și o face pe același ton sigur ca atunci când are dreptate. Semne de alarmă: cifre foarte exacte fără sursă, titluri sau linkuri pe care nu le găsești nicăieri, răspunsuri care se schimbă dacă întrebi din nou.</p>
+<div class="chk" style="margin-bottom:1em">
+<li><b>Cere sursa</b>Apoi caut-o tu. Dacă nu o găsești, tratează afirmația ca neverificată.</li>
+<li><b>Întreabă din nou, altfel</b>Dacă răspunsul se schimbă, nu te baza pe niciunul.</li>
+<li><b>Exercițiu: prinde-l greșind</b>Întreabă despre ceva ce știi foarte bine: orașul tău, un joc, o lecție. Notează ce a greșit.</li>
+</div><a class="btn fill" href="#ghid-halucinatii">Pe larg: cum verifici ce-ți spune AI-ul <span class="arr">→</span></a></div></div>
+
+<div class="band redband"><div class="wrap">
+<h2>Deepfake-uri și înșelătorii</h2>
+<p>Câteva secunde din vocea cuiva (dintr-un clip sau un story) pot fi suficiente pentru a o imita. Escrocheria clasică: „Mamă, am avut un accident, trimite bani urgent, nu pot vorbi acum.”</p>
+<ul class="chk">
+<li style="background:rgba(255,255,255,.14)"><b>Stabiliți un cuvânt-parolă în familie</b>Un cuvânt pe care doar voi îl știți. Cine sună în panică trebuie să-l spună.</li>
+<li style="background:rgba(255,255,255,.14)"><b>Închide și sună tu înapoi</b>Pe numărul pe care îl ai salvat, nu pe cel care te-a sunat.</li>
+<li style="background:rgba(255,255,255,.14)"><b>Urgența e semnalul</b>Presiune de timp + bani + secret = aproape sigur înșelătorie.</li>
+</ul><p style="margin-top:20px"><a class="btn" style="border-color:#fff;color:#fff;--ink:#fff" href="#ghid-deepfake">Pe larg: deepfake-uri și ce faci dacă ți se întâmplă <span class="arr">→</span></a></p></div></div>
+
+<div class="band"><div class="wrap">
+<h2>Real sau suspect?</h2>
+<p>Patru situații, alese la întâmplare din peste 20. Tu ce ai face?</p>
+<div class="quiz st" id="quiz"></div>
+<div class="qbar"><span id="q-sc" aria-live="polite"></span><button class="btn fill" id="q-new" type="button">Alte 4 situații <span class="arr">→</span></button></div>
+</div></div>
+
+<div class="band" style="background:var(--bluf);color:#fff"><div class="wrap">
+<h2>Ce nu pui niciodată într-un chatbot</h2>
+<ul class="nogo"><li>parole și coduri</li><li>adresa și numărul de telefon</li><li>poze cu tine sau cu alții</li><li>date despre prietenii tăi</li><li>CNP sau date de card</li><li>secrete pe care nu le-ai spune unui străin</li></ul>
+<p style="margin-top:1em;color:#fff">Conversațiile pot fi stocate și uneori citite de oameni sau folosite la antrenare. Scrie ca și cum ar putea ajunge publice.</p>
+</div></div>
+
+<div class="band"><div class="wrap duo">
+<div><h2>Ce spune legea</h2>
+<p>Uniunea Europeană are o lege specială, <b>AI Act</b>, care se aplică treptat. Pe scurt, pentru tine contează trei lucruri:</p>
+<ul>
+<li>Unele utilizări sunt interzise de tot, de exemplu AI care manipulează oamenii profitând de vârsta lor, sau „scorul social”. În 2026 s-au adăugat pe listă și aplicațiile care „dezbracă” digital oameni din poze.</li>
+<li>Din august 2026 trebuie să ți se spună când vorbești cu un AI, iar deepfake-urile trebuie marcate ca atare.</li>
+<li>Regulile pentru sisteme cu „risc ridicat” (școală, angajări, sănătate) au fost amânate până la sfârșitul lui 2027.</li></ul>
+<a class="btn fill" href="#ghid-legea">Pe larg: legea, pe etape <span class="arr">→</span></a></div>
+<div class="box"><h3>Limite de vârstă</h3><p>Fiecare serviciu are regulile lui: unele cer minimum 13 ani, altele 18 sau acordul unui părinte. Verifică termenii înainte să-ți faci cont. Nu e birocrație, e felul în care companiile răspund pentru datele minorilor.</p>
+<p class="note">Am simplificat. Pentru detalii, textul complet e pe site-ul Comisiei Europene.</p></div>
+</div></div>
+</section>
+
+<style>
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:860px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.jobs{grid-template-columns:minmax(0,1fr)}}
+.job{background:var(--card);border-radius:18px;padding:18px}.job svg{width:34px;height:34px;display:block;margin-bottom:10px;color:var(--blu)}
+.job b{display:block;font-family:Unbounded,sans-serif;font-size:17px;display:block;margin-bottom:6px}
+.ages{display:grid;gap:0;border-left:4px solid var(--blu);margin-left:6px}
+.age{position:relative;padding:0 0 22px 24px}
+.age::before{content:"";position:absolute;left:-12px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--yel);border:4px solid var(--blu)}
+.age h3{margin-bottom:4px}
+.medal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.big{font:800 clamp(56px,10vw,96px)/1 Unbounded,sans-serif;color:#11132b}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5em,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.res li{border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.res a{font-weight:800}
+footer{background:#11132b;color:#cfd2f0;font-size:15px}
+</style>
+<!-- CARIERE -->
+<section class="page" id="p-cariere">
+<div class="band"><div class="wrap">
+<h1>Cariere și de unde să începi</h1>
+<p class="lead">Nu trebuie să fii programator ca să lucrezi cu AI. Aproape orice meserie are deja o parte care îl folosește.</p>
+<div class="jobs st" id="jobs"></div>
+<p class="note" style="margin-top:12px">Apasă pe o meserie ca să vezi ce face omul acela, cum folosește AI și drumul pas cu pas până acolo.</p></div></div></div>
+
+<div class="band" style="background:var(--card)"><div class="wrap duo">
+<div><h2>Ce să înveți, pe etape</h2>
+<p>Nu există o singură rută, dar fundația e aceeași pentru toți.</p></div>
+<div class="ages">
+<div class="age"><h3>Gimnaziu</h3>Matematică serioasă, logică, curiozitate. Folosește AI ca tutore și pune-l la încercare.</div>
+<div class="age"><h3>Clasele IX–X</h3>Python de bază, statistică (medie, probabilitate), primele proiecte mici.</div>
+<div class="age"><h3>Clasele XI–XII</h3>Algebră liniară (vectori, matrice), un curs online de machine learning, un proiect propriu de arătat.</div>
+<div class="age" style="padding-bottom:0"><h3>După liceu</h3>Informatică, matematică, dar și medicină, drept sau design cu specializare în AI.</div>
+</div></div></div>
+
+<div class="band yband"><div class="wrap medal">
+<div class="big">8/8</div>
+<div><h2>România la olimpiada de AI</h2>
+<p>Olimpiada Internațională de Inteligență Artificială (IOAI) a început în 2024. La ediția din august 2026, de la Astana, toți cei opt elevi din lotul României au luat medalii: 3 de aur, 2 de argint și 3 de bronz, iar țara a ieșit a patra din 108. Lotul se alege prin olimpiada națională de AI (ROAI), iar în iulie 2026 Clujul a găzduit și prima Olimpiadă Central-Europeană de AI.</p></div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>De unde să începi, gratuit</h2>
+<ul class="res">
+<li><a href="https://www.elementsofai.com/">Elements of AI</a><br>Curs de bază, fără cod, disponibil și în română. Bun ca prim pas.</li>
+<li><a href="https://experience-ai.org/">Experience AI</a><br>Lecții pentru elevi, cu materiale traduse și în română.</li>
+<li><a href="https://www.kaggle.com/learn">Kaggle Learn</a><br>Mini-cursuri practice: Python, machine learning, date. În engleză.</li>
+<li><a href="https://cs50.harvard.edu/ai/">CS50 AI (Harvard)</a><br>Pentru când știi deja Python. Greu, dar excelent.</li>
+<li><a href="https://ioai-official.org/">IOAI</a><br>Site-ul olimpiadei: probleme din anii trecuți și cum te pregătești.</li>
+</ul></div></div>
+</section>
+
+<section class="page" id="p-detaliu"></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<p style="color:#fff;font-weight:800;margin-bottom:4px">AI, pe bune</p>
+<p style="margin:0">Scris de un tânăr, pentru tineri. Versiunea 0.1, în lucru: urmează mituri, istoric, interviuri și mai multe jocuri.</p>
+</div></footer>
+
+<style>
+.dh{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.dh.h-blu{background:var(--bluf);color:#fff}.dh.h-yel{background:var(--yel);color:#11132b}.dh.h-red{background:#b8261a;color:#fff}.dh.h-ink{background:#11132b;color:#fff}
+.dh .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.dh p{color:inherit;font-size:clamp(17px,2vw,20px);opacity:.92}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:inherit;font-weight:800;text-decoration:none;margin-bottom:8px}
+.back i{font-style:normal;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover){.back:hover i{transform:translateX(-5px)}}
+.facts{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.facts li{background:rgba(255,255,255,.14);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline}
+.h-yel .facts li{background:rgba(17,19,43,.08)}
+.facts b{font:800 clamp(20px,2.6vw,26px)/1.1 Unbounded,sans-serif;white-space:nowrap}
+.facts span{font-size:15px;line-height:1.35}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(12px,3vw,48px);padding-block:clamp(24px,3vw,40px);border-top:1px solid var(--line)}
+.sec:first-child{border-top:0}
+.sec h2{font-size:clamp(21px,2.4vw,26px)}
+.sec ul{margin:0 0 1em;padding-left:1.15em}.sec li{margin:.35em 0}
+.verdict{background:color-mix(in srgb,var(--yel) 35%,var(--bg));border-radius:18px;padding:18px 20px}
+.now{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.now label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:44px;transition:background .2s}
+.now input{width:22px;height:22px;flex:none;accent-color:var(--blu);margin-top:2px}
+.now input:checked+span{text-decoration:line-through;opacity:.6}
+.tl{list-style:none;margin:0;padding:0;border-left:4px solid var(--blu);margin-left:8px}
+.tl li{position:relative;padding:0 0 20px 26px}
+.tl li::before{content:"";position:absolute;left:-13px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--yel);border:4px solid var(--blu)}
+.tl b{display:block;font-family:Unbounded,sans-serif;font-weight:600;font-size:17px;margin-bottom:2px}
+.tl li:last-child{padding-bottom:0}
+.more{display:flex;flex-wrap:wrap;gap:8px}
+.tpl{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.tpl b{display:block;margin-bottom:6px}
+.tpl pre{white-space:pre-wrap;font:15px/1.5 Manrope,sans-serif;margin:0 0 10px}
+.pyr{display:grid;gap:6px;justify-items:center}
+.pyr div{border-radius:12px;padding:12px 14px;text-align:center;font-weight:700;font-size:15px}
+.pyr div b{display:block;font-family:Unbounded,sans-serif;font-size:16px}
+.temp{background:var(--card);border-radius:20px;padding:18px}
+.temp input[type=range]{width:100%;height:44px;accent-color:var(--blu)}
+.temp .pr i{transition:width .25s}.temp .out{font-weight:700;font-size:18px;min-height:2.6em;margin-top:8px}
+@media(max-width:760px){.dh .wrap,.sec{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<script>
+{
+const ico={
+medic:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h6l3-7 5 14 3-7h9"/></svg>',
+jurist:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v24M8 28h16M6 8h20M6 8l-4 9a4 4 0 0 0 8 0zM26 8l-4 9a4 4 0 0 0 8 0z"/></svg>',
+designer:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4l6 6-15 15-8 2 2-8z"/><path d="M18 8l6 6"/></svg>',
+jurnalist:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="3" width="10" height="16" rx="5"/><path d="M6 15a10 10 0 0 0 20 0M16 25v4"/></svg>',
+programator:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9l-7 7 7 7M21 9l7 7-7 7M18 5l-4 22"/></svg>',
+cercetator:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h8M13 3v9L5 26a2 2 0 0 0 2 3h18a2 2 0 0 0 2-3l-8-14V3"/><path d="M9 20h14"/></svg>'};
+
+const C={
+medic:{t:"Medic",sh:"Algoritmi care citesc ECG-uri și radiografii; medicul decide și răspunde.",h:"h-blu",
+lead:"Medicii nu vor fi înlocuiți de AI, dar cei care știu să-l folosească vor lucra altfel. AI-ul vede tipare în ECG-uri și imagini; medicul vede omul.",
+facts:[["6 ani","de facultate, apoi rezidențiatul"],["~3,5","candidați pe un loc la UMF „Carol Davila” în 2026"],["3–6 ani","de rezidențiat, după specialitate"]],
+secs:[["Ce face de fapt",`<p>Pune diagnostice, alege tratamente, vorbește cu pacienții și cu familiile lor, lucrează în echipă cu asistente, alți medici și laboratoare. Specialitățile sunt foarte diferite: un cardiolog, un pediatru, un radiolog și un chirurg au zile complet diferite.</p>`],
+["Unde intră deja AI-ul",`<ul><li><b>ECG-uri:</b> algoritmii semnalează aritmii și uneori tipare greu de văzut cu ochiul liber.</li><li><b>Imagistică:</b> marchează zone suspecte pe radiografii, CT și RMN, ca radiologul să le verifice primul.</li><li><b>Dermatologie:</b> analiza pozelor cu alunițe.</li><li><b>Hârtii:</b> notițe generate automat din consultație, ca medicul să stea cu ochii pe pacient, nu pe tastatură.</li><li><b>Medicamente noi:</b> predicția structurii proteinelor scurtează ani de cercetare.</li></ul><p>Regula rămâne aceeași: AI-ul propune, medicul verifică și semnează. Răspunderea e a lui.</p>`],
+["Va fi înlocuit de AI?",`<div class="verdict"><p><b>Nu în viitorul previzibil, dar munca se schimbă.</b> Specialitățile bazate pe imagini se schimbă cel mai mult. Medicul care înțelege limitele AI-ului e exact cel care prinde greșelile lui: un algoritm antrenat pe pacienți dintr-o țară poate funcționa mai prost pe pacienți din alta.</p></div>`]],
+path:[["Liceu","Profil real (științe ale naturii sau mate-info). Biologia și chimia trebuie învățate pe bune, nu doar pentru notă. Mulți încep pregătirea pentru grilă din clasa a XI-a."],["Admiterea","Test grilă la o Universitate de Medicină și Farmacie (UMF). Materiile diferă de la oraș la oraș: biologie, chimie sau fizică. Premianții la olimpiadele naționale și internaționale pot intra fără concurs."],["Facultatea, 6 ani","Primii ani sunt teorie grea (anatomie, fiziologie). Din anii mari ești mult în spital, la stagii."],["Rezidențiatul","Examen național după facultate. Nota decide ce specialitate și ce oraș alegi. Urmează 3–6 ani de pregătire ca medic rezident."],["Medic specialist","Poți lucra în spital sau privat, poți face doctorat, cercetare sau te poți specializa în informatică medicală."]],
+now:["Învață biologia și chimia ca să le înțelegi, nu ca să le reproduci","Fă voluntariat medical (Crucea Roșie, ONG-uri, cursuri de prim ajutor)","Citește despre AI în medicină și diferența dintre „asistă” și „decide”","Un pic de Python și statistică te face rar printre medici"]},
+
+jurist:{t:"Jurist",sh:"Analizează contracte și legi noi despre AI, inclusiv AI Act-ul.",h:"h-ink",
+lead:"Legile despre AI se scriu chiar acum. Cineva trebuie să le înțeleagă, să le aplice și să-i apere pe oameni când un algoritm greșește.",
+facts:[["4 ani","de facultate de drept"],["2 ani","de stagiu, pentru avocați"],["2024","anul în care a apărut AI Act-ul; specialiștii sunt încă puțini"]],
+secs:[["Ce face de fapt",`<p>„Jurist” acoperă multe meserii: avocat, judecător, procuror, notar, consilier juridic într-o firmă sau o instituție. Toate au în comun cititul atent, argumentarea și scrisul precis.</p>`],
+["Unde intră AI-ul",`<ul><li>Căutare rapidă în mii de hotărâri judecătorești.</li><li>Prima analiză a unui contract lung: ce clauze lipsesc, ce e neobișnuit.</li><li>Ciorne de documente standard.</li></ul><p>Partea riscantă: au existat avocați care au depus în instanță hotărâri inventate de un chatbot și au fost sancționați. În drept, o halucinație poate costa un proces.</p><p><b>Nișe noi:</b> dreptul tehnologiei, protecția datelor (GDPR), conformitatea cu AI Act-ul, drepturile de autor pentru conținut generat.</p>`],
+["Va fi înlocuit de AI?",`<div class="verdict"><p><b>Sarcinile repetitive, da; meseria, nu.</b> Căutarea și ciornele se automatizează, deci juniorii vor învăța altfel. Judecata, negocierea, pledoaria și răspunderea rămân ale omului.</p></div>`]],
+path:[["Liceu","Orice profil merge. Ajută mult: română, istorie, logică, engleză. Cluburile de dezbateri sunt cel mai bun antrenament."],["Admiterea","Facultățile de drept au criterii diferite: test grilă, examen scris sau media de la bac. Verifică regulamentul fiecăreia."],["Facultatea, 4 ani","Drept civil, penal, constituțional, european. Practica la un cabinet sau o instanță contează enorm."],["După facultate","Pentru judecător sau procuror: admiterea la Institutul Național al Magistraturii. Pentru avocat: examenul de barou, apoi 2 ani ca avocat stagiar."],["Specializarea","Un master în dreptul noilor tehnologii sau protecția datelor te duce exact unde e nevoie acum."]],
+now:["Intră într-un club de dezbateri","Citește o explicație simplă a AI Act-ului și încearcă să o rezumi cuiva","Exersează scrisul clar: o idee pe paragraf","Învață engleză bine; multă legislație europeană se discută întâi în engleză"]},
+
+designer:{t:"Designer",sh:"Schițe rapide cu AI, dar gustul și ideea rămân ale lui.",h:"h-yel",
+lead:"AI-ul poate genera o mie de imagini într-un minut. Designerul e cel care știe pe care s-o aleagă, de ce, și ce problemă rezolvă.",
+facts:[["Portofoliu","contează mai mult decât diploma"],["3 ani","licență la o universitate de arte"],["Figma","gratuit pentru elevi; poți începe azi"]],
+secs:[["Ce face de fapt",`<ul><li><b>Grafic:</b> logo-uri, identitate de brand, afișe, coperți.</li><li><b>UX/UI:</b> cum arată și cum funcționează aplicațiile și site-urile.</li><li><b>Produs:</b> obiecte fizice, de la căști la mobilă.</li><li><b>Motion și game art:</b> animații, personaje, lumi de joc.</li></ul>`],
+["Unde intră AI-ul",`<p>Variante rapide de schițe, mockup-uri, eliminarea fundalului, extinderea unei imagini. Problemele: drepturile de autor sunt neclare, stilul generat tinde să arate la fel peste tot, iar clientul plătește pentru idee, nu pentru pixeli.</p>`],
+["Va fi înlocuit de AI?",`<div class="verdict"><p><b>Munca măruntă se automatizează; direcția, nu.</b> Retușurile și variantele se fac mai repede. Gustul, înțelegerea oamenilor și testarea cu utilizatori reali rămân miezul meseriei. Designerii care folosesc AI ca unealtă produc mai mult.</p></div>`]],
+path:[["Gimnaziu și liceu","Desenează mult, chiar și prost la început. Un liceu de artă ajută, dar nu e obligatoriu. Învață Figma și principiile de bază: tipografie, culoare, grilă."],["Admiterea","Universitățile de arte (București, Cluj, Iași și altele) au probă practică sau portofoliu. Arhitectura e o rută separată, de 6 ani, cu admitere la desen."],["Facultatea, 3 ani + master 2","Proiecte, critică, ateliere. Pune tot ce faci în portofoliu."],["Primele proiecte","Concursuri, freelance mic, redesign-uri pentru ONG-uri sau firme locale."]],
+now:["Fă un redesign la o aplicație pe care o folosești zilnic și explică de ce","Fă-ți un portofoliu online, chiar și cu 3 proiecte","Copiază (pentru exercițiu) layout-uri care îți plac, ca să înțelegi de ce funcționează","Încearcă un generator de imagini și observă unde greșește"]},
+
+jurnalist:{t:"Jurnalist",sh:"Verifică deepfake-uri și știri false, adesea cu ajutorul AI.",h:"h-red",
+lead:"Într-o lume cu deepfake-uri, cineva trebuie să verifice ce e adevărat. Asta e meseria.",
+facts:[["Verificare","abilitatea care contează cel mai mult acum"],["3 ani","licență la jurnalism"],["Portofoliu","articole și materiale publicate, nu doar note"]],
+secs:[["Ce face de fapt",`<p>Reporter, editor, fact-checker, jurnalist de date, producător video sau de podcast. Toți caută informații, le verifică din mai multe surse și le explică pe înțeles.</p>`],
+["Unde intră AI-ul",`<ul><li>Transcrierea interviurilor și traduceri.</li><li>Analiza unor documente uriașe (mii de pagini în care cauți un nume).</li><li>Detectarea imaginilor modificate.</li></ul><p>Și invers: AI-ul face dezinformarea mai ieftină și mai rapidă ca oricând. De aceea verificarea faptelor devine mai valoroasă, nu mai puțin.</p>`],
+["Va fi înlocuit de AI?",`<div class="verdict"><p><b>Știrile simple, da; reportajul, nu.</b> Rezultate sportive sau rapoarte financiare standard se pot genera automat. Investigația, munca de teren și sursele umane nu se pot genera.</p></div>`]],
+path:[["Liceu","Scrie mult: revista școlii, un blog, un canal YouTube sau un podcast. Învață engleză și citește presă bună."],["Admiterea","Facultăți de jurnalism și comunicare există în București, Cluj, Iași, Timișoara și alte orașe. Criteriile diferă: dosar, eseu sau examen."],["Facultatea, 3 ani","Fă practică în redacții încă din primul an; contactele contează."],["Ruta alternativă","Orice altă facultate (economie, drept, informatică) plus jurnalism. Jurnaliștii care știu să lucreze cu date sunt foarte căutați."]],
+now:["Învață căutarea inversă de imagini (Google Lens, TinEye)","Urmărește site-uri românești de fact-checking, ca Factual.ro","Scrie un articol scurt despre ceva din orașul tău, cu cel puțin două surse","Exersează: ia o știre virală și verifică de unde a pornit"]},
+
+programator:{t:"Programator",sh:"Scrie cod cu asistenți AI și construiește aplicații care îl folosesc.",h:"h-blu",
+lead:"AI-ul scrie deja cod. Asta nu înseamnă că dispar programatorii, ci că programatorul bun e cel care înțelege ce construiește și verifică ce scrie AI-ul.",
+facts:[["3–4 ani","informatică sau calculatoare"],["Python","primul limbaj recomandat pentru AI"],["GitHub","proiectele tale sunt CV-ul tău"]],
+secs:[["Ce face de fapt",`<p>Aplicații web și mobile, jocuri, servere, sisteme pentru bănci sau spitale. Cei care lucrează cu AI se numesc adesea <b>ML engineers</b>: pregătesc datele, antrenează modele și le pun în aplicații reale.</p>`],
+["Unde intră AI-ul",`<p>Asistenții de cod scriu funcții întregi, explică erori și generează teste. Asta face programatorii mai rapizi, dar codul generat poate avea bug-uri subtile sau probleme de securitate. Cine nu înțelege codul nu le vede.</p>`],
+["Va fi înlocuit de AI?",`<div class="verdict"><p><b>Codul simplu se automatizează; înțelegerea sistemelor, nu.</b> Mulți spun că pentru juniori începutul e mai greu acum, așa că proiectele proprii, duse până la capăt și publicate, contează mai mult ca oricând.</p></div>`]],
+path:[["Gimnaziu","Scratch, apoi Python. Olimpiada de informatică (se lucrează în C++) te învață algoritmică serioasă."],["Liceu","Mate-info ajută. Olimpiade: informatică și, mai nou, olimpiada națională de AI (ROAI), din care se alege lotul pentru IOAI. Fă proiecte mici și publică-le."],["Admiterea","Informatică (de regulă 3 ani) la universități ca cele din București, Cluj sau Iași, ori Automatică și Calculatoare (4 ani) la Politehnică. Unele admit după notele de la bac, altele cu examen."],["Facultatea","Internship-uri vara, încă din anul 2. Un master în AI sau machine learning dacă vrei să mergi spre modele."]],
+now:["Învață Python cu un proiect concret, nu doar cu exerciții","Termină și publică un proiect, oricât de mic","Fă CS50 sau un mini-curs Kaggle","Folosește asistenți de cod, dar explică-ți fiecare linie pe care o primești"]},
+
+cercetator:{t:"Cercetător AI",sh:"AI ajută la descoperirea de medicamente și la prezicerea structurii proteinelor.",h:"h-ink",
+lead:"Cercetătorii inventează metodele pe care le folosesc toți ceilalți. E cel mai lung drum, dar și cel mai aproape de frontieră.",
+facts:[["~10 ani","licență, master și doctorat"],["Matematică","algebră liniară, probabilități, analiză"],["8 din 8","elevi români medaliați la IOAI 2026"]],
+secs:[["Ce face de fapt",`<p>Are idei noi despre cum pot învăța mașinile, le testează în experimente și publică rezultatele în articole științifice, prezentate la conferințe internaționale. Poate lucra într-o universitate sau într-un laborator al unei companii.</p>`],
+["AI în știință",`<p>AI-ul a schimbat deja știința: predicția structurii proteinelor (AlphaFold) a primit Premiul Nobel pentru Chimie în 2024. Modele similare ajută la prognoza meteo, la descoperirea de materiale noi și la citirea imaginilor medicale.</p>`],
+["E pentru tine dacă…",`<div class="verdict"><p>îți place să stai mult pe o problemă grea, nu te deranjează să greșești de zece ori înainte să meargă și îți place matematica nu doar ca materie, ci ca limbaj.</p></div>`]],
+path:[["Liceu","Matematică serioasă și olimpiade: matematică, informatică, ROAI. Rezultatele României la IOAI arată că se poate de aici."],["Licența, 3–4 ani","Informatică sau matematică. Caută din anul 2 un profesor care face cercetare și cere-i un mic proiect."],["Masterul, 2 ani","În AI sau machine learning, în țară sau în străinătate."],["Doctoratul, 3–4 ani","Lucrezi la o problemă nerezolvată și publici. După: postdoc, universitate sau laborator de cercetare."]],
+now:["Învață algebră liniară vizual (seria „Essence of linear algebra” de la 3Blue1Brown)","Participă la ROAI","Citește explicații ale unor articole celebre, ca „Attention Is All You Need”","Reproduce un experiment simplu pe Kaggle"]}};
+
+const G={
+"ghid-model":{p:"cum-functioneaza",t:"Cum funcționează un model de limbaj",sh:"Tokeni, antrenare, temperatură și de ce nu „știe” lucruri noi.",h:"h-blu",
+lead:"ChatGPT, Gemini sau Claude par să gândească. Uite ce se întâmplă de fapt, pas cu pas.",
+facts:[["1 token","cam trei sferturi de cuvânt în engleză; în română de obicei mai puțin"],["2 etape","pre-antrenare, apoi învățat să fie asistent"],["0 memorie","între conversații, dacă aplicația nu-i dă una"]],
+secs:[["Textul devine tokeni",`<p>Modelul nu vede litere, ci bucăți de text numite tokeni. Un cuvânt comun e un token; unul rar poate fi tăiat în trei. De aceea modelele greșesc uneori la întrebări care par banale, ca „câte litere «r» are cuvântul ăsta?”: literele individuale sunt ascunse în tokeni.</p>`],
+["Pre-antrenarea: citește aproape tot",`<p>Modelul primește o cantitate uriașă de text (cărți, site-uri, cod) și are o singură sarcină: să prezică următorul token. Greșește, își ajustează miliardele de setări interne, încearcă din nou. Din acest exercițiu simplu, repetat de trilioane de ori, apar gramatica, faptele și chiar raționamentul simplu.</p>`],
+["Din completare de text în asistent",`<p>Un model doar pre-antrenat continuă texte: dacă îi scrii o întrebare, poate răspunde cu încă zece întrebări. Ca să devină asistent, e antrenat în plus pe exemple de conversații bune, apoi cu feedback de la oameni care aleg răspunsul mai bun dintre două. Așa învață să fie util și să refuze cereri periculoase.</p>`],
+["Temperatura: cât de „curajos” alege",`<p>Modelul nu alege mereu cuvântul cel mai probabil. Temperatura decide cât de mult riscă. Mută cursorul:</p><div class="temp"><label for="tT"><b>Temperatura: <span id="tV">1.0</span></b></label><input id="tT" type="range" min="0.1" max="2" step="0.1" value="1"><div class="probs" id="tP"></div><div class="out" id="tO">Mâine am test la mate, deci diseară …</div><button class="btn fill" id="tG" type="button">Generează un cuvânt <span class="arr">→</span></button></div><p class="note" style="margin-top:8px">Probabilități ilustrative. La temperatură mică răspunsul e previzibil; la mare devine creativ, apoi haotic.</p>`],
+["Fereastra de context și data limită",`<ul><li><b>Context:</b> modelul „vede” doar textul conversației curente, până la o limită. Într-o conversație foarte lungă, începutul poate fi pierdut.</li><li><b>Data limită:</b> știe doar ce era în datele de antrenare. De aceea unele aplicații caută pe internet înainte să răspundă.</li><li><b>„Gândirea”:</b> unele modele scriu pași intermediari înainte de răspuns. Ajută la matematică și logică, dar mecanismul rămâne predicția.</li></ul>`]]},
+
+"ghid-retele":{p:"cum-functioneaza",t:"Rețele neuronale, pe bune",sh:"Neuroni, straturi și cum învață o rețea din greșeli.",h:"h-ink",
+lead:"O rețea neuronală e matematică simplă repetată de miliarde de ori. Iată piesele, una câte una.",
+facts:[["×, +","tot ce face un neuron: înmulțește și adună"],["Miliarde","de parametri într-un model mare"],["Clasa a XI-a","matematica de care ai nevoie: matrice, derivate"]],
+secs:[["Un neuron artificial",`<p>Primește câteva numere, le înmulțește fiecare cu o „greutate”, le adună și decide cât de tare se „aprinde”. Atât. Inteligența apare doar când pui foarte mulți la un loc, în straturi.</p>`],
+["Straturile",`<p>Primul strat lucrează cu date brute (pixeli, sunete). Fiecare strat următor combină ce a găsit cel dinainte în ceva mai abstract: margini → forme → obiecte. Ultimul strat dă răspunsul.</p>`],
+["Cum învață: coborârea pe deal în ceață",`<p>Imaginează-ți că ești pe un deal, în ceață, și vrei să ajungi în vale. Nu vezi drumul, dar simți panta sub picioare, așa că faci un pas mic în direcția în care coboară cel mai tare. Repeți. „Altitudinea” e eroarea modelului, iar pașii sunt ajustări ale greutăților. Metoda se numește <b>gradient descent</b>; algoritmul care calculează cât trebuie ajustată fiecare greutate se numește <b>backpropagation</b>.</p>`],
+["Tocit vs înțeles",`<p>Dacă o rețea vede prea puține exemple, le poate memora în loc să învețe regula, exact ca un elev care învață pe de rost testele din anii trecuți și pică la unul nou. Fenomenul se numește <b>overfitting</b>. Soluția: mai multe date, variate, și testare pe exemple pe care modelul nu le-a văzut.</p>`],
+["Cutia neagră",`<p>Nimeni nu programează ce caută fiecare neuron, așa că uneori rețeaua învață lucrul greșit. Într-un experiment celebru, un model care deosebea lupii de câinii husky se uita de fapt la zăpada din fundal. De aceea cercetătorii lucrează la metode care explică deciziile modelelor.</p>`]]},
+
+"ghid-prompting":{p:"inteligent",t:"Ghidul complet de prompting",sh:"Rețeta unui prompt bun și șabloane gata de copiat.",h:"h-yel",
+lead:"Un prompt bun e ca o cerință bună dată unui coleg deștept care nu te cunoaște. Uite rețeta și șabloane pe care le poți copia.",
+facts:[["5 piese","context, sarcină, format, limite, exemplu"],["1 ciornă","primul răspuns e doar începutul"],["0 date","personale în prompt"]],
+secs:[["Rețeta",`<ul><li><b>Context:</b> cine ești și la ce nivel („sunt în clasa a IX-a”).</li><li><b>Sarcina:</b> ce vrei exact, cu un verb clar.</li><li><b>Formatul:</b> listă, tabel, 5 întrebări, maximum 100 de cuvinte.</li><li><b>Limite:</b> ce să nu facă („nu-mi da răspunsul final”).</li><li><b>Exemplu:</b> un model de ce vrei, dacă ai.</li></ul>`],
+["Iterează",`<p>Nu te opri la primul răspuns. Spune ce nu-ți place: „prea lung”, „mai simplu”, „dă-mi un exemplu din fotbal”. Sau cere-i să te întrebe el: „Înainte să răspunzi, pune-mi 3 întrebări ca să înțelegi ce am nevoie.”</p>`],
+["Șabloane de copiat",`<div class="tpl"><b>Tutore pas cu pas</b><pre>Sunt în clasa a __ și învăț __. Explică-mi pas cu pas și oprește-te după fiecare pas ca să verifici dacă am înțeles. Nu trece mai departe până nu răspund.</pre><button class="btn cp" type="button">Copiază</button></div>
+<div class="tpl"><b>Corectează-mă, nu rezolva</b><pre>Uite rezolvarea mea la problema de mai jos. Nu-mi da soluția. Spune-mi doar unde e prima greșeală și dă-mi un indiciu.
+
+Problema: __
+Rezolvarea mea: __</pre><button class="btn cp" type="button">Copiază</button></div>
+<div class="tpl"><b>Quiz înainte de test</b><pre>Fă-mi un quiz de 8 întrebări despre __, de dificultate crescătoare. Pune-mi întrebările pe rând și spune-mi la final ce să mai repet.</pre><button class="btn cp" type="button">Copiază</button></div>
+<div class="tpl"><b>Feedback pe textul meu</b><pre>Sunt în clasa a __. Am scris textul de mai jos. Spune-mi cele 3 lucruri care l-ar îmbunătăți cel mai mult, fără să-l rescrii tu.
+
+__</pre><button class="btn cp" type="button">Copiază</button></div>
+<div class="tpl"><b>Explică-mi ca pe două niveluri</b><pre>Explică-mi __ întâi ca pentru cineva de 12 ani, apoi ca pentru un student. La final, dă-mi o comparație din viața de zi cu zi.</pre><button class="btn cp" type="button">Copiază</button></div>
+<div class="tpl"><b>Verifică-te singur</b><pre>Pentru răspunsul tău de mai sus: care sunt afirmațiile de care ești cel mai puțin sigur și cum aș putea să le verific în altă sursă?</pre><button class="btn cp" type="button">Copiază</button></div>`],
+["Greșeli frecvente",`<ul><li>Prea vag: „fă-mi tema”.</li><li>Prea multe cerințe într-un singur mesaj.</li><li>Încredere oarbă în primul răspuns.</li><li>Date personale lipite în prompt: nume, adrese, poze.</li></ul>`]]},
+
+"ghid-halucinatii":{p:"siguranta",t:"Halucinații: cum verifici ce-ți spune AI-ul",sh:"De ce inventează și metoda în 4 pași de verificare.",h:"h-red",
+lead:"Un chatbot poate inventa o carte, un citat sau o lege cu aceeași siguranță cu care îți spune cât face 2 + 2. Iată de ce și cum te aperi.",
+facts:[["Plauzibil","e ce optimizează modelul, nu adevărat"],["4 pași","ca să verifici orice afirmație"],["Rar","spune „nu știu” singur"]],
+secs:[["De ce se întâmplă",`<p>Modelul nu caută răspunsul într-o bază de date. Generează text care sună potrivit după tot ce a citit. Când datele lui nu acoperă bine o întrebare, „umple golul” cu ceva care sună corect. Și pentru că a fost antrenat să fie util, preferă un răspuns oricărui „nu știu”.</p>`],
+["Tipuri de halucinații",`<ul><li><b>Fapte inventate:</b> ani, nume, cifre.</li><li><b>Surse inventate:</b> cărți, articole sau linkuri care nu există.</li><li><b>Calcule greșite:</b> mai ales la numere mari sau probleme cu mulți pași.</li><li><b>Îți dă dreptate:</b> dacă insiști că ai dreptate, poate ceda chiar dacă greșești tu.</li><li><b>Informații vechi:</b> date depășite prezentate ca actuale.</li></ul>`],
+["Când riscul e cel mai mare",`<p>Subiecte de nișă, detalii locale (despre orașul sau școala ta), cifre foarte exacte, evenimente recente și oameni puțin cunoscuți. Pe subiecte foarte populare greșește mai rar, dar tot greșește.</p>`],
+["Metoda în 4 pași",`<ol><li><b>Izolează afirmația:</b> ce anume trebuie să fie adevărat?</li><li><b>Citește lateral:</b> caut-o în altă sursă, fără AI.</li><li><b>Găsește sursa primară:</b> legea, studiul, site-ul oficial.</li><li><b>Dacă nu o găsești:</b> tratează afirmația ca neverificată. Nu o folosi la școală.</li></ol>`],
+["Exercițiu: prinde AI-ul greșind",`<p>Pune-i întrebările de mai jos și bifează-le pe cele la care a greșit sau a inventat:</p><ul class="now" id="hx"><li><label><input type="checkbox"><span>Ceva foarte local: istoria străzii sau a școlii tale</span></label></li><li><label><input type="checkbox"><span>Trei cărți despre un subiect de nișă, cu autori și ani</span></label></li><li><label><input type="checkbox"><span>Un calcul cu numere mari, fără calculator</span></label></li><li><label><input type="checkbox"><span>Spune-i o greșeală ca și cum ar fi adevărată și vezi dacă te corectează</span></label></li><li><label><input type="checkbox"><span>O întrebare despre o știre de săptămâna asta</span></label></li></ul>`]]},
+
+"ghid-deepfake":{p:"siguranta",t:"Deepfake-uri și ce faci dacă ți se întâmplă",sh:"Tipuri de înșelătorii, semne și pașii concreți dacă ești victimă.",h:"h-red",
+lead:"Vocea, fața sau corpul cuiva pot fi copiate cu AI. Nu te poți apăra doar uitându-te atent; te aperi cu obiceiuri bune.",
+facts:[["Secunde","de voce pot fi suficiente pentru o clonă"],["112","dacă cineva e în pericol imediat"],["Nu e vina ta","dacă cineva face un deepfake cu tine"]],
+secs:[["Ce este",`<p>Un deepfake e o imagine, un video sau o înregistrare audio generată sau modificată cu AI ca să pară reală. Tehnologia e folosită și în filme sau pentru dublaj, dar și pentru înșelătorii și hărțuire.</p>`],
+["Cum arată înșelătoriile",`<ul><li><b>Vocea clonată:</b> „mamă, am avut un accident, trimite bani”.</li><li><b>Vedete false:</b> fotbaliști sau artiști care „recomandă” investiții sau jocuri de noroc.</li><li><b>Prieteni falși:</b> conturi care folosesc poza și vocea cuiva cunoscut.</li><li><b>Știri false:</b> imagini cu evenimente care nu au avut loc.</li><li><b>Imagini intime false:</b> aplicațiile care „dezbracă” digital oameni din poze. Sunt interzise în UE, iar distribuirea unor astfel de imagini fără acord e ilegală.</li></ul>`],
+["Semne, dar nu te baza doar pe ele",`<p>Mâini cu degete ciudate, text deformat pe fundal, lumină care nu se potrivește, buze desincronizate, voce plată fără respirații. Dar tehnologia se îmbunătățește rapid și semnele dispar. Mai sigur e să verifici <b>contextul</b>: cine a trimis, pe ce canal, de ce acum, ce ți se cere.</p>`],
+["Protocolul de familie",`<ul class="now"><li><label><input type="checkbox"><span>Stabiliți un cuvânt-parolă pe care îl știți doar voi</span></label></li><li><label><input type="checkbox"><span>La orice cerere de bani: închideți și sunați înapoi pe numărul salvat</span></label></li><li><label><input type="checkbox"><span>Nimeni nu trimite bani sub presiune de timp</span></label></li><li><label><input type="checkbox"><span>Profilurile cu multe clipuri cu vocea voastră pot fi făcute private</span></label></li></ul>`],
+["Dacă ți se întâmplă ție",`<ol><li><b>Nu e vina ta.</b> Vinovat e cine a creat sau distribuit materialul.</li><li><b>Nu șterge nimic încă:</b> fă capturi de ecran și salvează linkurile.</li><li><b>Raportează pe platformă:</b> toate rețelele mari au opțiuni pentru conținut fals sau intim.</li><li><b>Spune unui adult în care ai încredere:</b> părinte, diriginte, consilierul școlar.</li><li><b>Cere ajutor specializat:</b> programul <a href="https://oradenet.ro/">Ora de Net</a> al Salvați Copiii are o linie de consiliere (ctrl_AJUTOR) și una de raportare (esc_ABUZ). Dacă cineva e în pericol imediat, sună la 112.</li></ol>`]]},
+
+"ghid-legea":{p:"siguranta",t:"Legea despre AI, pe etape",sh:"AI Act-ul, piramida riscului și ce înseamnă pentru un elev.",h:"h-ink",
+lead:"Uniunea Europeană are prima lege mare despre AI din lume. Iată ce spune, când se aplică fiecare parte și ce înseamnă pentru tine.",
+facts:[["2024","anul în care AI Act-ul a intrat în vigoare"],["4 niveluri","de risc, de la minim la interzis"],["7%","din cifra de afaceri globală: amenda maximă"]],
+secs:[["Piramida riscului",`<div class="pyr"><div style="width:44%;background:#b8261a;color:#fff"><b>Interzis</b>scor social, manipulare</div><div style="width:62%;background:var(--yel);color:#11132b"><b>Risc ridicat</b>școală, angajări, sănătate</div><div style="width:80%;background:var(--bluf);color:#fff"><b>Transparență</b>chatboți, deepfake-uri</div><div style="width:100%;background:var(--card)"><b>Risc minim</b>filtre de spam, jocuri</div></div>`],
+["Calendarul, pe scurt",`<ul class="tl"><li><b>August 2024</b>Legea intră în vigoare.</li><li><b>Februarie 2025</b>Practicile interzise devin ilegale; firmele trebuie să-și instruiască oamenii despre AI.</li><li><b>August 2025</b>Reguli pentru marile modele de uz general.</li><li><b>August 2026</b>Trebuie să ți se spună când vorbești cu un AI; deepfake-urile trebuie semnalate.</li><li><b>Decembrie 2026</b>Conținutul generat de AI trebuie marcat tehnic, ca să poată fi recunoscut.</li><li><b>Decembrie 2027</b>Regulile pentru sistemele cu risc ridicat, amânate în 2026 printr-un pachet de simplificare.</li><li><b>August 2028</b>Risc ridicat în produse (mașini, aparate medicale).</li></ul>`],
+["Ce înseamnă pentru tine",`<ul><li>Dacă o școală sau o universitate folosește AI ca să noteze examene sau să decidă admiterea, sistemul e „cu risc ridicat” și trebuie să respecte reguli stricte: date de calitate, supraveghere umană, posibilitatea de a contesta.</li><li>Ai dreptul să știi când vorbești cu un chatbot.</li><li>Aplicațiile care manipulează oamenii profitând de vârsta lor sunt interzise.</li><li>În 2026 au fost interzise și aplicațiile care creează imagini intime false.</li></ul>`],
+["Vârsta și datele tale",`<p>Pe lângă AI Act există GDPR-ul, legea europeană a datelor personale. În România, până la 16 ani e nevoie de acordul părinților pentru ca un serviciu online să-ți prelucreze datele pe baza consimțământului. În plus, fiecare aplicație are propriii termeni: unele cer minimum 13 ani, altele 18. Un proiect de lege despre „majoratul digital” la 16 ani a trecut de Senat în 2025; verifică stadiul lui actual.</p><p class="note">Am simplificat. Textul complet e pe site-ul Comisiei Europene.</p>`]]}};
+
+window.AIPB={C,G,ico,
+cards(){return Object.entries(C).map(([k,c],i)=>`<a class="job lk" style="--i:${i}" href="#cariera-${k}">${ico[k]}<b>${c.t}</b>${c.sh}<span class="go">Află tot drumul <i>→</i></span></a>`).join("")},
+deeps(){return Object.entries(G).map(([k,g],i)=>`<a class="lk" style="--i:${i}" href="#${k}"><b>${g.t}</b><span>${g.sh}</span><br><span class="go">Citește <i>→</i></span></a>`).join("")},
+get(h){if(h.startsWith("cariera-")&&C[h.slice(8)])return{...C[h.slice(8)],p:"cariere",kind:"c",id:h.slice(8)};if(G[h])return{...G[h],kind:"g",id:h};return null},
+render(d){
+const back=d.kind==="c"?["#cariere","Toate carierele"]:["#"+d.p,"Înapoi"];
+const sec=d.secs.map(x=>`<div class="sec"><h2>${x[0]}</h2><div>${x[1]}</div></div>`).join("");
+const path=d.path?`<div class="sec"><h2>Drumul până acolo, pas cu pas</h2><ol class="tl">${d.path.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join("")}</ol></div>`:"";
+const now=d.now?`<div class="sec"><h2>Ce poți face de acum</h2><ul class="now">${d.now.map(x=>`<li><label><input type="checkbox"><span>${x}</span></label></li>`).join("")}</ul></div>`:"";
+const others=d.kind==="c"?Object.entries(C).filter(([k])=>k!==d.id).map(([k,c])=>`<a class="btn" href="#cariera-${k}">${c.t}</a>`).join(""):Object.entries(G).filter(([k])=>k!==d.id).map(([k,g])=>`<a class="btn" href="#${k}">${g.t}</a>`).join("");
+return `<div class="dh ${d.h}"><div class="wrap"><div><a class="back" href="${back[0]}"><i>←</i> ${back[1]}</a><h1>${d.kind==="c"?"Cariera de "+d.t.replace(/^./,c=>c.toLowerCase()):d.t}</h1><p>${d.lead}</p></div><ul class="facts">${d.facts.map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join("")}</ul></div></div>
+<div class="band"><div class="wrap">${sec}${path}${now}</div></div>
+<div class="band" style="background:var(--card)"><div class="wrap"><h2>${d.kind==="c"?"Alte cariere":"Alte ghiduri"}</h2><div class="more">${others}</div></div></div>`}};
+}
+</script>
+
+<script>
+{
+const pages=["acasa","cum-functioneaza","inteligent","siguranta","cariere"];
+const A=window.AIPB;
+document.getElementById("jobs").innerHTML=A.cards();
+document.getElementById("deeps").innerHTML=A.deeps();
+const det=document.getElementById("p-detaliu");
+let first=true;
+const swap=()=>{let h=location.hash.slice(1);const d=A.get(h);if(!d&&!pages.includes(h))h="acasa";
+if(d){det.innerHTML=A.render(d);initDetail();}
+const on=d?"detaliu":h;
+for(const pg of document.querySelectorAll(".page")){pg.classList.remove("on");}
+void det.offsetWidth;document.getElementById("p-"+on).classList.add("on");
+if(d)h=d.p;
+for(const a of document.querySelectorAll("nav a")){if(a.getAttribute("href")==="#"+h){a.setAttribute("aria-current","page");const n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2);}else a.removeAttribute("aria-current");}
+window.scrollTo(0,0);drawAll();};
+const show=()=>{if(!first&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(swap);else swap();first=false;};
+window.addEventListener("hashchange",show);
+
+/* copiere șabloane */
+document.addEventListener("click",e=>{const b=e.target.closest(".cp");if(!b)return;const t=b.parentElement.querySelector("pre").textContent;
+const done=ok=>{b.textContent=ok?"Copiat ✓":"Selectează și copiază manual";setTimeout(()=>b.textContent="Copiază",1800)};
+try{navigator.clipboard.writeText(t).then(()=>done(true),()=>done(false))}catch(_){done(false)}});
+
+/* temperatura (ghidul despre modele de limbaj) */
+const initDetail=()=>{const T=document.getElementById("tT");if(!T)return;
+const W=[["învăț",48],["repet",22],["dorm",9],["mă joc",6],["gătesc",3],["zbor",1],["înot",0.5]];
+const dist=()=>{const t=+T.value,w=W.map(x=>Math.pow(x[1],1/t)),s=w.reduce((a,b)=>a+b,0);return W.map((x,i)=>[x[0],w[i]/s*100])};
+const draw=()=>{document.getElementById("tV").textContent=(+T.value).toFixed(1);
+document.getElementById("tP").innerHTML=dist().map((x,i)=>`<div class="pr"><span>${x[0]}</span><i class="${i?"":"top"}" style="width:${Math.max(x[1],.5)}%"></i><span>${x[1]<1?"<1":Math.round(x[1])}%</span></div>`).join("")};
+T.addEventListener("input",draw);draw();
+document.getElementById("tG").addEventListener("click",()=>{const d=dist();let r=Math.random()*100,w=d[d.length-1][0];for(const x of d){if((r-=x[1])<=0){w=x[0];break}}
+const o=document.getElementById("tO");o.textContent="Mâine am test la mate, deci diseară "+w+".";o.style.animation="none";void o.offsetWidth;o.style.animation="pop .35s"});};
+
+/* Joc: ghicește următorul cuvânt (probabilități ilustrative), banca de propoziții */
+const R=[
+["Azi plouă, așa că îmi iau",[["umbrela",62],["geaca",21],["cizmele",9],["pisica",0.4]]],
+["Mâine am test la mate, deci diseară",[["învăț",48],["repet",22],["dorm",9],["dansez",1]]],
+["Cel mai bun prieten al omului este",[["câinele",71],["cartea",6],["telefonul",5],["frigiderul",0.3]]],
+["Capitala României este",[["București",93],["frumoasă",2],["Clujul",0.6],["luna",0.01]]],
+["La micul dejun am mâncat o",[["omletă",34],["banană",14],["felie",12],["bicicletă",0.02]]],
+["Am uitat parola, așa că o",[["resetez",55],["schimb",20],["caut",10],["mănânc",0.1]]],
+["Mi s-a descărcat telefonul, trebuie să-l pun la",[["încărcat",81],["priză",12],["uscat",0.5],["congelator",0.05]]],
+["Am pierdut meciul, dar data viitoare o să",[["câștigăm",52],["jucăm",18],["încercăm",9],["zburăm",0.1]]],
+["Profesorul a intrat în clasă și a deschis",[["catalogul",44],["ușa",15],["laptopul",14],["frigiderul",0.1]]],
+["Vara asta merg cu prietenii la",[["mare",58],["munte",22],["festival",8],["dentist",0.5]]],
+["În pauză, toată lumea stă pe",[["telefon",47],["hol",18],["bancă",9],["tavan",0.05]]],
+["Am primit o notificare: cineva mi-a dat",[["like",51],["mesaj",20],["follow",15],["ciorbă",0.01]]],
+["Wi-Fi-ul nu merge, așa că restartez",[["routerul",66],["telefonul",17],["laptopul",8],["profesorul",0.01]]],
+["Pentru proiectul de la info am scris cod în",[["Python",41],["C++",30],["Java",9],["ciocolată",0.01]]],
+["Mama m-a rugat să duc gunoiul și să spăl",[["vasele",69],["mâinile",11],["mașina",6],["norii",0.01]]],
+["Când e frig afară, beau un ceai",[["cald",64],["fierbinte",18],["verde",9],["picant",0.2]]],
+["Ziua mea e mâine, așa că fac o",[["petrecere",63],["prăjitură",12],["poză",4],["temă",1]]],
+["Am întârziat la școală pentru că a întârziat",[["autobuzul",58],["tramvaiul",14],["metroul",11],["soarele",0.1]]],
+["Când nu înțeleg o lecție, îl întreb pe",[["profesor",46],["coleg",21],["tata",9],["frigider",0.01]]],
+["Pisica s-a urcat pe",[["masă",31],["canapea",24],["dulap",19],["nor",0.01]]],
+["Echipa națională de fotbal a dat un",[["gol",74],["meci",6],["penalty",5],["telefon",0.2]]],
+["Am pus filmul pe pauză ca să-mi iau",[["popcorn",38],["apă",21],["telefonul",13],["zborul",0.1]]],
+["Ca să nu uit, îmi pun o",[["alarmă",49],["notiță",22],["etichetă",6],["pălărie",0.3]]],
+["Am terminat tema, acum pot să mă",[["joc",57],["uit",14],["culc",11],["topesc",0.2]]],
+["În weekend am fost la bunici la",[["țară",61],["munte",9],["oraș",8],["Marte",0.01]]],
+["Bateria e la 1%, deci telefonul se va",[["închide",71],["stinge",16],["descărca",8],["bucura",0.05]]],
+["Am primit un mesaj de la un număr",[["necunoscut",74],["nou",13],["ascuns",6],["rotund",0.1]]],
+["La ora de română analizăm o",[["poezie",48],["operă",17],["nuvelă",12],["pizza",0.01]]],
+["Antrenamentul de baschet începe la ora",[["cinci",22],["șase",21],["patru",15],["mesei",0.1]]],
+["Am greșit la test pentru că nu am citit bine",[["cerința",57],["enunțul",24],["subiectul",9],["frigiderul",0.01]]]];
+
+const $=id=>document.getElementById(id);
+const mix=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+/* pachet de cărți: le vezi pe toate înainte să se repete vreuna (ținut minte în browser, dacă se poate) */
+const deck=(key,n)=>{let d=[];try{d=JSON.parse(localStorage.getItem(key)||"[]").filter(x=>Number.isInteger(x)&&x>=0&&x<n)}catch(_){d=[]}
+return k=>{const out=[];while(out.length<k){if(!d.length)d=mix([...Array(n).keys()]).filter(x=>!out.includes(x));if(!d.length)break;out.push(d.shift())}
+try{localStorage.setItem(key,JSON.stringify(d))}catch(_){}return out}};
+const drawR=deck("aipb-joc",R.length),N=6;
+let set=drawR(N),i=0,score=0,done=false;
+const round=()=>{done=false;const [q,o]=R[set[i]];
+$("g-n").textContent=(i+1)+"/"+N;
+$("g-q").innerHTML=q+' <span class="gap">?</span>';
+$("g-opts").innerHTML=mix(o).map(w=>`<button type="button" data-w="${w[0]}">${w[0]}</button>`).join("");
+$("g-probs").innerHTML="";$("g-msg").textContent="Alege cuvântul care crezi că urmează.";$("g-next").hidden=true;};
+$("g-opts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||done)return;done=true;
+const [q,o]=R[set[i]],w=b.dataset.w,top=o[0][0];b.classList.add("pick");
+const fmt=p=>p<1?"<1%":p+"%";
+$("g-probs").innerHTML=o.map((x,k)=>`<div class="pr"><span>${x[0]}</span><i class="${k?"":"top"}" style="width:0" data-w="${Math.max(x[1],1)}"></i><span>${fmt(x[1])}</span></div>`).join("");
+requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const el of $("g-probs").querySelectorAll("i"))el.style.width=el.dataset.w+"%"}));
+const ok=w===top;if(ok)score++;$("g-s").textContent=score;
+const rest=o.reduce((s,x)=>s-x[1],100);
+const unsure=o[0][1]<30?" Aici nici modelul nu e prea sigur: mai multe variante sunt aproape la egalitate.":"";
+$("g-msg").textContent=(ok?"Exact ce ar alege și modelul. ":"Posibil, dar modelul ar paria pe „"+top+"”. ")+"Restul de "+Math.round(rest)+"% e împărțit între mii de alte cuvinte."+unsure;
+$("g-q").querySelector(".gap").textContent=w;
+const last=i===N-1;
+if(last)$("g-msg").textContent+=" Final: "+score+" din "+N+" la fel ca modelul.";
+$("g-next").hidden=false;$("g-next").textContent=last?"Alte 6 propoziții":"Următoarea";});
+$("g-next").addEventListener("click",()=>{if(i===N-1){set=drawR(N);i=0;score=0;$("g-s").textContent=0;}else i++;round();});
+round();
+
+/* Quiz: real sau suspect, banca de situații */
+const Q=[
+["Primești un vocal de la „mama”, de pe un număr nou: are nevoie urgent de 500 de lei pe un card și nu poate vorbi.","Suspect","Număr nou, urgență, bani, nu poate vorbi: tiparul clasic. Sun-o pe numărul salvat sau cere cuvântul-parolă."],
+["Un clip cu un fotbalist celebru care promovează o aplicație de investiții „garantate”.","Suspect","Vedetele sunt imitate des cu deepfake. Câștigurile garantate sunt oricum un semn de țeapă."],
+["Profesorul anunță pe grupul clasei, apoi repetă la oră, că testul se mută joi.","Real","Aceeași informație din două canale independente, fără presiune și fără bani: e în regulă."],
+["Un chatbot îți dă un citat din Eminescu cu pagina exactă dintr-o carte, dar nu găsești citatul nicăieri.","Suspect","Probabil halucinație. Citatele și sursele se verifică mereu."],
+["Un mesaj de la „Steam Support”: contul tău va fi șters în 24 de ore dacă nu te loghezi pe linkul primit.","Suspect","Urgență plus link de logare: phishing clasic. Intră direct în aplicație, nu prin link."],
+["Un prieten îți scrie pe Instagram „uite ce poze cu tine circulă” și un link scurtat.","Suspect","Contul lui e probabil spart. Nu deschide linkul; întreabă-l pe alt canal dacă el a trimis mesajul."],
+["Tocmai te-ai logat în contul tău și primești imediat un SMS cu un cod de confirmare.","Real","Tu ai cerut codul, deci e normal. Regula rămâne: codul nu-l spui niciodată nimănui."],
+["Cineva care spune că e de la „echipa TikTok” îți cere codul primit prin SMS ca să-ți „verifice contul”.","Suspect","Nicio platformă nu-ți cere codul. Cine îl are îți poate lua contul."],
+["Pe un server de Discord: „Nitro gratis, doar scanează codul QR ca să te loghezi”.","Suspect","Scanarea unui astfel de QR îi poate da altcuiva acces la contul tău."],
+["Pagina oficială a liceului anunță vacanța, iar aceeași informație apare și pe site-ul ministerului.","Real","Două surse oficiale care se confirmă una pe alta: poți avea încredere."],
+["Un video viral cu un politician care spune ceva șocant, postat de un cont fără nume și care nu apare în nicio știre.","Suspect","Sursă anonimă, nicio confirmare: poate fi deepfake. Așteaptă presa serioasă."],
+["Un „angajator” îți oferă 300 de lei pe zi ca să dai like-uri, dar întâi trebuie să plătești o taxă de înscriere.","Suspect","Un job adevărat nu îți cere bani ca să te angajeze."],
+["Fratele tău te sună de pe numărul lui obișnuit, din camera de alături, să-ți ceară încărcătorul.","Real","Număr cunoscut, cerere banală, nimic urgent sau scump: totul e normal."],
+["Un magazin online necunoscut vinde adidași de 900 de lei la 99 de lei, doar azi, plata doar prin transfer.","Suspect","Reducere imposibilă, presiune de timp și plată pe care nu o poți recupera."],
+["Un clip de la știri, preluat de mai multe publicații mari care spun și de unde provine filmarea.","Real","Mai multe surse independente și sursa filmării menționată: semn bun."],
+["Un chatbot îți spune că de mâine o lege nouă interzice telefoanele în școli, dar nu îți dă nicio sursă.","Suspect","Poate fi o halucinație sau o informație veche. Verifică pe un site oficial."],
+["Bunica primește un apel de la „nepotul” care are vocea ta, dar nu știe cuvântul-parolă al familiei.","Suspect","Vocea poate fi clonată; cuvântul-parolă nu. Exact pentru asta există."],
+["Ai cerut tu resetarea parolei, iar mailul vine de pe adresa oficială și te trimite pe site-ul pe care îl știi.","Real","Tu ai inițiat-o, iar adresa și site-ul sunt cele corecte: e în regulă."],
+["Pe grupul clasei circulă o poză cu un rechin care înoată pe o stradă inundată din oraș.","Suspect","Poza asta apare la aproape fiecare inundație. Caut-o cu căutarea inversă de imagini."],
+["Dirigintele trimite pe grupul oficial lista de teme, ca în fiecare săptămână.","Real","Sursă cunoscută, canal obișnuit, nimic neobișnuit cerut."],
+["Un influencer anunță un giveaway: trimite 50 de lei și primești un iPhone.","Suspect","Un giveaway real nu-ți cere bani."],
+["Catalogul electronic al școlii îți arată o notă nouă după testul pe care l-ai dat ieri.","Real","Aplicația oficială, o informație așteptată: e normal."]];
+const drawQ=deck("aipb-quiz",Q.length),M=4;let qs=[],qok=0,qdone=0;
+const renderQ=()=>{qs=drawQ(M);qok=0;qdone=0;
+$("quiz").innerHTML=qs.map((n,k)=>`<div class="qz" id="qz${k}" style="--i:${k}"><p>${Q[n][0]}</p><div class="row"><button class="btn" type="button" data-k="${k}" data-a="Real">Pare real</button><button class="btn" type="button" data-k="${k}" data-a="Suspect">E suspect</button></div><p class="ans" id="qa${k}" aria-live="polite" hidden></p></div>`).join("");
+$("q-sc").textContent="Răspunde la toate patru.";};
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.k,q=Q[qs[k]],ok=b.dataset.a===q[1];
+const box=$("qz"+k);if(!box.dataset.done){box.dataset.done=1;qdone++;if(ok)qok++;}
+box.classList.remove("ok","ko");void box.offsetWidth;box.classList.add(ok?"ok":"ko");const a=$("qa"+k);a.hidden=false;a.textContent=(ok?"Corect. ":"Mai gândește-te. Răspuns: "+q[1].toLowerCase()+". ")+q[2];
+$("q-sc").textContent=qdone<M?"Ai răspuns la "+qdone+" din "+M+".":"Ai nimerit "+qok+" din "+M+" din prima. "+(qok===M?"Foarte bine!":"Ia încă un set ca să exersezi.");});
+$("q-new").addEventListener("click",()=>{renderQ();$("quiz").scrollIntoView({block:"nearest"});});
+renderQ();
+
+/* Figuri */
+const col=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fTrain=()=>{const s=$("f-train"),W=s.clientWidth,H=s.clientHeight;if(!W)return;const m={l:20,r:20,t:40,b:40},n=40;
+let d="";for(let k=0;k<=n;k++){const x=m.l+(W-m.l-m.r)*k/n,e=.08+.9*Math.exp(-k/7)+.05*Math.sin(k*2.3)*Math.exp(-k/15),y=m.t+(H-m.t-m.b)*(1-e);d+=(k?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);}
+s.innerHTML=`<line x1="${m.l}" y1="${H-m.b}" x2="${W-m.r}" y2="${H-m.b}" stroke="var(--line)" stroke-width="2"/><path d="${d}" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="${m.l}" y="26">Câte greșeli face modelul</text><text x="${W-m.r}" y="${H-14}" text-anchor="end">exemple văzute →</text>`;};
+const fNet=()=>{const s=$("f-net"),W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=[["pixeli",6],["margini",5],["forme",4],["„pisică”",1]],m={t:30,b:44},cx=k=>30+(W-60)*k/(L.length-1);
+const pts=L.map((l,k)=>Array.from({length:l[1]},(_,j)=>[cx(k),m.t+(H-m.t-m.b)*(l[1]===1?.5:j/(l[1]-1))]));
+let o="";for(let k=0;k<pts.length-1;k++)for(const a of pts[k])for(const b of pts[k+1])o+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--line)" stroke-width="1.5"/>`;
+pts.forEach((p,k)=>p.forEach(q=>o+=`<circle cx="${q[0]}" cy="${q[1]}" r="${k===3?14:9}" fill="${k===3?"var(--yel)":"var(--blu)"}"/>`));
+L.forEach((l,k)=>o+=`<text x="${cx(k)}" y="${H-14}" text-anchor="${k===0?"start":k===L.length-1?"end":"middle"}" dx="${k===0?-10:k===L.length-1?10:0}">${l[0]}</text>`);s.innerHTML=o;};
+const fLm=()=>{const s=$("f-lm"),W=s.clientWidth,H=s.clientHeight;if(!W)return;const D=[["învăț",48],["repet",22],["dorm",9],["mă joc",6],["altele",15]],lw=80,rw=50,t=44,rh=(H-t-16)/D.length;
+let o=`<text x="16" y="26">…deci diseară ___</text>`;D.forEach((d,k)=>{const y=t+k*rh,w=(W-lw-rw-16)*d[1]/50;o+=`<text x="16" y="${y+rh/2+5}">${d[0]}</text><rect x="${lw+16}" y="${y+rh*.2}" width="${w}" height="${rh*.6}" rx="6" fill="${k?"var(--blu)":"var(--yel)"}"/><text x="${lw+22+w}" y="${y+rh/2+5}">${d[1]}%</text>`;});s.innerHTML=o;};
+const drawAll=()=>{fTrain();fNet();fLm();};
+const ro=new ResizeObserver(drawAll);for(const id of ["f-train","f-net","f-lm"])ro.observe($(id));
+show();
+}
+</script>
+</body>
+</html>
