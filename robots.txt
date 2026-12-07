@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ai-pe-bune.vercel.app/sitemap.xml
