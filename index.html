@@ -174,6 +174,13 @@ nav a[aria-current=page]{background:var(--yel);color:#11132b}
 <p>Fiecare ghid ia un singur subiect și îl explică până la capăt.</p>
 <div class="deeps st" id="deeps"></div>
 </div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<div class="homeduo st">
+<a class="lk" href="#profesori" style="--i:0;background:var(--bluf);color:#fff"><b>Pentru profesori</b><span>Trei lecții gata de folosit la clasă, cu fișe pentru elevi în PDF.</span><span class="go" style="color:var(--yel)">Vezi lecțiile <i>→</i></span></a>
+<a class="lk" href="#carti" style="--i:1;background:var(--yel);color:#11132b"><b>Cărți despre AI</b><span>Opt cărți esențiale, cu rezumate și ideile cele mai importante.</span><span class="go" style="color:#11132b">Vezi cărțile <i>→</i></span></a>
+</div>
+</div></div>
 </section>
 
 <style>
@@ -434,12 +441,247 @@ footer{background:#11132b;color:#cfd2f0;font-size:15px}
 <div class="sec"><h2>Dacă ai sub 16 ani</h2><div><p>În România, pentru un cont online sub 16 ani e nevoie de acordul unui părinte. La crearea contului îți cerem să confirmi că ai peste 16 ani sau că ai acordul unui părinte.</p></div></div>
 <div class="sec"><h2>Ce poți face oricând</h2><div><ul><li>să-ți vezi progresul salvat, pe pagina „Progresul tău”;</li><li>să-ți ștergi contul de acolo: se șterg imediat emailul, porecla și tot progresul;</li><li>să ne scrii cu orice întrebare, pe Instagram, la <b>@ai.pe.bune</b>.</li></ul><p class="note">Ultima actualizare: 5 decembrie 2026.</p></div></div>
 </div></div></section>
+
+<style>
+.tl-band{background:var(--bluf);color:#fff}.tl-band p{color:#fff;opacity:.92}.tl-band a{color:var(--yel)}
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lesson{background:var(--card);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.lesson .ln{font:800 15px Manrope,sans-serif;color:var(--blu)}
+.lesson h3{font-size:21px;margin:0}
+.lesson .lm{display:flex;flex-wrap:wrap;gap:6px}
+.lesson .lm span{font-size:13px;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.lesson ul{margin:0;padding-left:1.1em;font-size:15px}.lesson li{margin:.25em 0}
+.lesson .btn{margin-top:auto;align-self:flex-start}
+.teach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.teach li{border-top:4px solid var(--yel);padding-top:12px}
+.teach b{display:block;font:600 18px/1.25 Unbounded,sans-serif;margin-bottom:6px}
+.igband{background:#11132b;color:#fff}.igband p{color:#d6d8f5}
+.igrow{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.igbtn{background:var(--yel)!important;color:#11132b!important;border-color:var(--yel)!important}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.book{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;background:var(--card);border-radius:22px;padding:18px}
+.spine{border-radius:12px;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;min-height:200px;color:#fff;box-shadow:inset -8px 0 0 rgba(0,0,0,.14)}
+.spine b{font:800 15px/1.15 Unbounded,sans-serif;word-break:break-word}
+.spine span{font-size:12px;font-weight:700;opacity:.9}
+.book h3{font-size:19px;margin:0 0 2px}
+.book .by{font-size:14px;color:var(--mut);margin:0 0 8px}
+.book .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.book .tags span{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--bg);border:1px solid var(--line)}
+.book .tags .new{background:var(--yel);color:#11132b;border-color:var(--yel)}
+.book p{font-size:15px;margin:0 0 8px}
+.book ul{margin:0 0 8px;padding-left:1.1em;font-size:15px}.book li{margin:.25em 0}
+.book .for{font-size:14px;color:var(--mut);margin:0}
+.homeduo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.homeduo .lk{border-radius:22px;padding:24px}
+.homeduo b{display:block;font:700 22px/1.2 Unbounded,sans-serif;margin-bottom:8px}
+@media(max-width:900px){.lessons,.teach{grid-template-columns:minmax(0,1fr)}.books{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.homeduo{grid-template-columns:minmax(0,1fr)}.book{grid-template-columns:minmax(0,1fr)}.spine{min-height:0;flex-direction:row;align-items:flex-end;gap:12px}}
+</style>
+
+<!-- PENTRU PROFESORI -->
+<section class="page" id="p-profesori">
+<div class="band tl-band"><div class="wrap">
+<h1>Pentru profesori</h1>
+<p class="lead" style="color:#fff">Lecții gata de folosit despre inteligența artificială, gratuite. Fiecare are planul orei pe minute, explicații pe care le puteți citi direct clasei și o fișă pentru elevi, gata de printat.</p>
+<p style="margin:0">Nu e nevoie să fiți profesor de informatică și nici ca elevii să aibă telefoane sau conturi.</p>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Lecțiile, în PDF</h2>
+<div class="lessons st">
+<article class="lesson" style="--i:0">
+<span class="ln">Lecția 1</span>
+<h3>Ce este AI și cum învață?</h3>
+<div class="lm"><span>clasele VII–XII</span><span>50 de minute</span><span>fără calculator</span></div>
+<ul><li>Elevii descoperă că AI-ul învață din exemple, nu din reguli.</li><li>Jocul „Ghicește următorul cuvânt” pe tablă.</li><li>Activitate în perechi: își „antrenează” propriul filtru de spam și văd unde greșește.</li></ul>
+<a class="btn fill" href="ai-pe-bune-lectia-1-ce-este-ai.pdf" download>Descarcă PDF <span class="arr">↓</span></a>
+</article>
+<article class="lesson" style="--i:1">
+<span class="ln">Lecția 2</span>
+<h3>Când AI-ul inventează: halucinații</h3>
+<div class="lm"><span>clasele VII–XII</span><span>50 de minute</span><span>pe grupe</span></div>
+<ul><li>De ce un chatbot greșește cu multă siguranță.</li><li>Metoda de verificare în 4 pași.</li><li>Activitatea „Detectivii”: elevii verifică afirmații adevărate și mituri celebre.</li></ul>
+<a class="btn fill" href="ai-pe-bune-lectia-2-halucinatii.pdf" download>Descarcă PDF <span class="arr">↓</span></a>
+</article>
+<article class="lesson" style="--i:2">
+<span class="ln">Lecția 3</span>
+<h3>Deepfake-uri și înșelătorii</h3>
+<div class="lm"><span>clasele V–XII</span><span>50 de minute</span><span>dirigenție</span></div>
+<ul><li>Ce e un deepfake și cum arată înșelătoria cu voce clonată.</li><li>Jocul „Real sau suspect?” cu 6 situații.</li><li>Fiecare elev își face un plan de siguranță cu familia.</li></ul>
+<a class="btn fill" href="ai-pe-bune-lectia-3-deepfake.pdf" download>Descarcă PDF <span class="arr">↓</span></a>
+</article>
+</div>
+<p class="note" style="margin-top:14px">Fiecare PDF are 3 pagini pentru profesor și o fișă de o pagină pentru elevi. Materialele sunt gratuite pentru folosirea la clasă.</p>
+</div></div>
+
+<div class="band" style="background:var(--card)"><div class="wrap">
+<h2>AI în două minute, ca să-l explicați ușor</h2>
+<p>Nu trebuie să știți programare. Dacă elevii rețin trei idei, lecția și-a atins scopul:</p>
+<ul class="teach">
+<li><b>1. AI-ul învață din exemple</b>Nu primește reguli scrise una câte una, ci mii de exemple. Încearcă, vede cât a greșit și se corectează, de milioane de ori.</li>
+<li><b>2. Un chatbot ghicește următorul cuvânt</b>ChatGPT, Gemini sau Claude scriu cuvânt cu cuvânt ce sună cel mai potrivit. De aceea sună convingător și totuși pot greși.</li>
+<li><b>3. Omul verifică și decide</b>Orice cifră, nume sau citat primit de la AI se verifică într-o sursă de încredere. Răspunderea rămâne a omului.</li>
+</ul>
+</div></div>
+
+<div class="band"><div class="wrap duo">
+<div>
+<h2>Sfaturi pentru discuțiile la clasă</h2>
+<ul>
+<li><b>Porniți de la ce folosesc deja.</b> TikTok, filtrele foto și traducerea automată sunt AI. Elevii au mai multă experiență decât cred.</li>
+<li><b>Nu interziceți, explicați.</b> Discutați împreună când ajută un chatbot (să înțelegi, să exersezi) și când strică (să copiezi).</li>
+<li><b>Faceți o regulă a clasei.</b> Formulată de elevi, e respectată mai ușor decât una impusă.</li>
+<li><b>Fără rușine.</b> Oricine poate fi păcălit de un deepfake. Scopul e să știm ce facem, nu să găsim vinovați.</li>
+</ul>
+</div>
+<div class="box">
+<h3>Ce găsiți pe site pentru oră</h3>
+<ul>
+<li><a href="#acasa">Jocul „Ghicește următorul cuvânt”</a>, pe pagina de start</li>
+<li><a href="#cum-functioneaza">Cum funcționează</a>, cu desene pentru proiector</li>
+<li><a href="#siguranta">Quiz-ul „Real sau suspect?”</a></li>
+<li><a href="#ghid-halucinatii">Ghidul despre halucinații</a></li>
+<li><a href="#ghid-python">Codul Python din spatele AI-ului</a>, pentru orele de informatică</li>
+<li><a href="#carti">Cărți despre AI</a>, pentru bibliotecă sau proiecte</li>
+</ul>
+</div>
+</div></div>
+
+<div class="band igband"><div class="wrap igrow">
+<div style="max-width:640px">
+<h2 style="color:#fff">Ați folosit o lecție? Spuneți-ne!</h2>
+<p style="margin:0">Dați-ne tag pe Instagram la <b style="color:var(--yel)">@ai.pe.bune</b> sau scrieți-ne acolo cum a mers ora. Ne ajută să facem lecții și mai bune.</p>
+</div>
+<a class="btn igbtn" href="https://www.instagram.com/ai.pe.bune/">Instagram @ai.pe.bune <span class="arr">→</span></a>
+</div></div>
+</section>
+
+<!-- CĂRȚI DESPRE AI -->
+<section class="page" id="p-carti">
+<div class="band"><div class="wrap">
+<h1>Cărți despre AI</h1>
+<p class="lead">Opt cărți care te ajută să înțelegi inteligența artificială pe bune: de la povești amuzante pentru începători până la marile întrebări despre siguranță. Rezumatele și ideile sunt scrise de noi.</p>
+<p class="note">Toate titlurile sunt cele originale, în engleză. Nivelul te ajută să alegi: Ușor înseamnă fără nicio pregătire, Avansat înseamnă că e bine să fi citit una dintre celelalte.</p>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<div class="books st">
+
+<article class="book" style="--i:0">
+<div class="spine" style="background:#2b3cff"><b>I Am Not a Robot</b><span>Joanna Stern · 2026</span></div>
+<div>
+<h3>I Am Not a Robot</h3>
+<p class="by">Joanna Stern · Harper Business, 2026</p>
+<div class="tags"><span class="new">Nou</span><span>Ușor</span><span>viața de zi cu zi</span></div>
+<p>O jurnalistă de tehnologie își petrece un an întreg lăsând AI-ul să facă (aproape) totul în locul ei: mașini fără șofer, roboți casnici, chatboți pe post de prieteni, antrenori digitali. Cartea e amuzantă, plină de fotografii și cinstită: arată ce funcționează deja și ce e încă doar reclamă.</p>
+<ul><li>AI-ul ajută cel mai mult la sarcini mici, de zi cu zi, nu la minunile din reclame.</li><li>Roboții fizici sunt încă stângaci: încet, cu greșeli, uneori comic.</li><li>Cel mai bun mod de a înțelege AI-ul e să-l testezi singur, fără panică și fără entuziasm orb.</li></ul>
+<p class="for">Pentru cine: oricine vrea să vadă cum arată AI-ul în viața reală, fără jargon.</p>
+</div>
+</article>
+
+<article class="book" style="--i:1">
+<div class="spine" style="background:#11132b"><b>The Year in Tech, 2027</b><span>Harvard Business Review · 2026</span></div>
+<div>
+<h3>The Year in Tech, 2027</h3>
+<p class="by">Harvard Business Review Press, 2026</p>
+<div class="tags"><span class="new">Nou</span><span>Mediu</span><span>tehnologie și business</span></div>
+<p>O selecție de articole Harvard Business Review despre tehnologiile care vor schimba companiile în anul care vine: agenți AI, date din satelit în timp real, roboți umanoizi și chiar medicamente noi. Capitolele sunt scurte și se pot citi separat.</p>
+<ul><li>Agenții AI trec de la „răspunde la întrebări” la „îndeplinește sarcini” în locul nostru.</li><li>Contează mai puțin tehnologia în sine și mai mult cum se adaptează oamenii și firmele.</li><li>Te învață să citești știrile tech ca un analist: ce e real acum și ce e doar promisiune.</li></ul>
+<p class="for">Pentru cine: elevii mai mari, pasionați de economie, antreprenoriat sau știri tech.</p>
+</div>
+</article>
+
+<article class="book" style="--i:2">
+<div class="spine" style="background:#e8392a"><b>Co-Intelligence</b><span>Ethan Mollick · 2024</span></div>
+<div>
+<h3>Co-Intelligence</h3>
+<p class="by">Ethan Mollick · 2024</p>
+<div class="tags"><span>Ușor</span><span>cum lucrezi cu AI</span></div>
+<p>Un profesor de la Wharton explică cum să lucrezi cu AI-ul ca un coleg ciudat: foarte bun la unele lucruri, surprinzător de slab la altele. E probabil cel mai practic ghid pentru folosirea chatboților la școală și la muncă.</p>
+<ul><li>Încearcă AI-ul la tot ce faci, ca să afli singur unde ajută și unde nu.</li><li>Rămâi tu omul care verifică și decide.</li><li>Pornește de la ideea că AI-ul de azi e cel mai slab pe care îl vei folosi vreodată.</li></ul>
+<p class="for">Pentru cine: oricine folosește deja un chatbot și vrea să-l folosească mai inteligent.</p>
+</div>
+</article>
+
+<article class="book" style="--i:3">
+<div class="spine" style="background:#ffd43b;color:#11132b"><b>You Look Like a Thing and I Love You</b><span>Janelle Shane · 2019</span></div>
+<div>
+<h3>You Look Like a Thing and I Love You</h3>
+<p class="by">Janelle Shane · 2019</p>
+<div class="tags"><span>Ușor</span><span>amuzantă</span></div>
+<p>Autoarea blogului AI Weirdness antrenează AI-uri pe teme caraghioase, ca nume de culori sau rețete, și le arată greșelile. Chiar titlul e o replică de agățat inventată de un AI. Râzi, dar înțelegi exact cum învață un model și de ce greșește.</p>
+<ul><li>AI-ul face ce i-ai cerut, nu ce ai vrut de fapt.</li><li>Din date învață și „scurtături” greșite, pe care nu le-a vrut nimeni.</li><li>Un AI e bun la o sarcină îngustă, nu „inteligent” în general.</li></ul>
+<p class="for">Pentru cine: cea mai bună primă carte, chiar și pentru gimnaziu.</p>
+</div>
+</article>
+
+<article class="book" style="--i:4">
+<div class="spine" style="background:#0b5d63"><b>Hello World</b><span>Hannah Fry · 2018</span></div>
+<div>
+<h3>Hello World</h3>
+<p class="by">Hannah Fry · 2018</p>
+<div class="tags"><span>Ușor</span><span>algoritmii din jurul nostru</span></div>
+<p>O matematiciană britanică arată algoritmii care iau deja decizii despre noi: în tribunale, spitale, mașini, chiar și în artă. Fiecare capitol e o poveste reală despre un algoritm care a ajutat sau a încurcat.</p>
+<ul><li>Algoritmii pot fi mai preciși decât oamenii, dar greșesc în alte feluri.</li><li>Încrederea oarbă e la fel de periculoasă ca respingerea totală.</li><li>Cele mai bune rezultate apar când omul și algoritmul lucrează împreună.</li></ul>
+<p class="for">Pentru cine: cine vrea să înțeleagă impactul AI-ului asupra societății.</p>
+</div>
+</article>
+
+<article class="book" style="--i:5">
+<div class="spine" style="background:#6b2bd9"><b>The Alignment Problem</b><span>Brian Christian · 2020</span></div>
+<div>
+<h3>The Alignment Problem</h3>
+<p class="by">Brian Christian · 2020</p>
+<div class="tags"><span>Mediu</span><span>etică</span></div>
+<p>Cum faci ca un sistem AI să facă exact ce vrem noi și să respecte valorile noastre? Cartea adună povești din cercetare: modele care au preluat prejudecăți din date sau care au „trișat” ca să-și atingă obiectivul.</p>
+<ul><li>Datele de antrenare poartă cu ele prejudecățile lumii reale.</li><li>Un obiectiv formulat prost duce la un comportament neașteptat.</li><li>Alinierea e în același timp o problemă tehnică și una de etică.</li></ul>
+<p class="for">Pentru cine: cine e interesat de bias și de corectitudinea AI-ului.</p>
+</div>
+</article>
+
+<article class="book" style="--i:6">
+<div class="spine" style="background:#2c3068"><b>Human Compatible</b><span>Stuart Russell · 2019</span></div>
+<div>
+<h3>Human Compatible</h3>
+<p class="by">Stuart Russell · 2019</p>
+<div class="tags"><span>Avansat</span><span>siguranța AI</span></div>
+<p>Unul dintre autorii celui mai folosit manual de AI din universități explică de ce un AI foarte capabil trebuie construit altfel decât azi: să nu fie sigur de ce vrem noi și să ne întrebe.</p>
+<ul><li>Un AI puternic cu un obiectiv fix poate face rău chiar urmărindu-și scopul.</li><li>Mașinile ar trebui să învețe preferințele oamenilor observându-i.</li><li>Siguranța trebuie gândită de la început, nu adăugată la final.</li></ul>
+<p class="for">Pentru cine: cine vrea să înțeleagă dezbaterea despre riscurile AI-ului.</p>
+</div>
+</article>
+
+<article class="book" style="--i:7">
+<div class="spine" style="background:#b8261a"><b>The Coming Wave</b><span>Mustafa Suleyman · 2023</span></div>
+<div>
+<h3>The Coming Wave</h3>
+<p class="by">Mustafa Suleyman · 2023</p>
+<div class="tags"><span>Mediu</span><span>viitor și reguli</span></div>
+<p>Cofondatorul DeepMind descrie „valul” adus de AI și de biotehnologie și întreabă cum îl putem ține sub control fără să pierdem beneficiile.</p>
+<ul><li>Tehnologiile puternice se răspândesc foarte repede și sunt greu de oprit.</li><li>Avem nevoie de reguli, verificări și cooperare între țări.</li><li>Optimism prudent: beneficiile sunt mari, dacă riscurile sunt luate în serios.</li></ul>
+<p class="for">Pentru cine: cine vrea să înțeleagă de ce apar legi ca AI Act-ul.</p>
+</div>
+</article>
+
+</div>
+</div></div>
+
+<div class="band igband"><div class="wrap igrow">
+<div style="max-width:640px">
+<h2 style="color:#fff">Ai citit una dintre ele?</h2>
+<p style="margin:0">Spune-ne pe Instagram, la <b style="color:var(--yel)">@ai.pe.bune</b>, ce ți-a plăcut și ce carte să mai adăugăm.</p>
+</div>
+<a class="btn igbtn" href="https://www.instagram.com/ai.pe.bune/">Instagram @ai.pe.bune <span class="arr">→</span></a>
+</div></div>
+</section>
+
 <a id="toast" href="#progres" hidden aria-live="polite"></a>
 </main>
 
 <footer class="band"><div class="wrap">
 <p style="color:#fff;font-weight:800;margin-bottom:4px">AI, pe bune</p>
 <p style="margin:0">Scris de un tânăr, pentru tineri. Versiunea 0.1, în lucru: urmează mituri, istoric, interviuri și mai multe jocuri.</p>
+<p style="margin:12px 0 0;font-size:15px"><a href="#profesori" style="color:#fff;font-weight:700">Pentru profesori</a> · <a href="#carti" style="color:#fff;font-weight:700">Cărți despre AI</a> · <a href="https://www.instagram.com/ai.pe.bune/" style="color:#ffd43b;font-weight:700">Instagram @ai.pe.bune</a></p>
 <p style="margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);font-size:14px"><a href="#confidentialitate" style="color:#fff;font-weight:700">Confidențialitate</a> · © 2026 AI, pe bune. Toate drepturile rezervate. Textele, codul, jocurile și logo-ul nu pot fi copiate sau republicate fără acord.</p>
 </div></footer>
 
@@ -647,7 +889,7 @@ return `<div class="dh ${d.h}"><div class="wrap"><div><a class="back" href="${ba
 
 <script>
 {
-const pages=["acasa","cum-functioneaza","inteligent","siguranta","cariere","progres","confidentialitate"];
+const pages=["acasa","cum-functioneaza","inteligent","siguranta","cariere","progres","confidentialitate","profesori","carti"];
 const A=window.AIPB;
 
 /* progres și insigne (salvate doar în acest browser) */
