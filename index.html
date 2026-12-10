@@ -193,7 +193,7 @@ nav a[aria-current=page]{background:var(--yel);color:#11132b}
 
 <div class="band" style="padding-top:0"><div class="wrap">
 <div class="homeduo st">
-<a class="lk" href="#profesori" style="--i:0;background:var(--bluf);color:#fff"><b>Pentru profesori</b><span>Trei lecții gata de folosit la clasă, cu fișe pentru elevi în PDF.</span><span class="go" style="color:var(--yel)">Vezi lecțiile <i>→</i></span></a>
+<a class="lk" href="#profesori" style="--i:0;background:var(--bluf);color:#fff"><b>Pentru profesori</b><span>Șase lecții gata de folosit la clasă, cu fișe pentru elevi în PDF.</span><span class="go" style="color:var(--yel)">Vezi lecțiile <i>→</i></span></a>
 <a class="lk" href="#carti" style="--i:1;background:var(--yel);color:#11132b"><b>Cărți despre AI</b><span>Opt cărți esențiale, cu rezumate și ideile cele mai importante.</span><span class="go" style="color:#11132b">Vezi cărțile <i>→</i></span></a>
 </div>
 </div></div>
@@ -525,6 +525,27 @@ footer{background:#11132b;color:#cfd2f0;font-size:15px}
 <div class="lm"><span>clasele V–XII</span><span>50 de minute</span><span>dirigenție</span></div>
 <ul><li>Ce e un deepfake și cum arată înșelătoria cu voce clonată.</li><li>Jocul „Real sau suspect?” cu 6 situații.</li><li>Fiecare elev își face un plan de siguranță cu familia.</li></ul>
 <a class="btn fill" href="ai-pe-bune-lectia-3-deepfake.pdf" download>Descarcă PDF <span class="arr">↓</span></a>
+</article>
+<article class="lesson" style="--i:3">
+<span class="ln">Lecția 4</span>
+<h3>Cum îi ceri ajutor unui chatbot, fără să copiezi</h3>
+<div class="lm"><span>clasele VII–XII</span><span>50 de minute</span><span>în perechi</span></div>
+<ul><li>Rețeta unei cereri bune: cine sunt, ce vreau, în ce formă, ce să nu facă.</li><li>Atelier: elevii rescriu cereri slabe și le transformă în cereri-tutore.</li><li>Clasa își votează o regulă pentru folosirea AI la teme.</li></ul>
+<a class="btn fill" href="ai-pe-bune-lectia-4-prompting.pdf" download>Descarcă PDF <span class="arr">↓</span></a>
+</article>
+<article class="lesson" style="--i:4">
+<span class="ln">Lecția 5</span>
+<h3>Prejudecăți în AI: de ce contează datele</h3>
+<div class="lm"><span>clasele VIII–XII</span><span>50 de minute</span><span>pe grupe</span></div>
+<ul><li>Cum ajunge un model să fie nedrept când învață din date dezechilibrate.</li><li>Jocul „Antrenează un model de angajare”, fără calculator.</li><li>Discuție: cum se repară și cine răspunde.</li></ul>
+<a class="btn fill" href="ai-pe-bune-lectia-5-prejudecati.pdf" download>Descarcă PDF <span class="arr">↓</span></a>
+</article>
+<article class="lesson" style="--i:5">
+<span class="ln">Lecția 6</span>
+<h3>Datele mele și AI: ce păstrez pentru mine</h3>
+<div class="lm"><span>clasele V–XII</span><span>50 de minute</span><span>dirigenție</span></div>
+<ul><li>Ce se poate întâmpla cu ce scrii unui chatbot.</li><li>Jocul „Semaforul datelor”: verde, galben sau roșu.</li><li>Fiecare elev își scrie regulile de confidențialitate.</li></ul>
+<a class="btn fill" href="ai-pe-bune-lectia-6-date-personale.pdf" download>Descarcă PDF <span class="arr">↓</span></a>
 </article>
 </div>
 <p class="note" style="margin-top:14px">Fiecare PDF are 3 pagini pentru profesor și o fișă de o pagină pentru elevi. Materialele sunt gratuite pentru folosirea la clasă.</p>
@@ -971,12 +992,12 @@ svg text{font:600 14px var(--ui)}
 /* ---------- profesori ---------- */
 .lessons{gap:0;border-top:2px solid var(--ink)}
 .lesson{background:none;border-radius:0;padding:26px 26px 30px 0;border-bottom:2px solid var(--ink)}
-.lesson:not(:first-child){padding-left:26px;border-left:2px solid var(--ink)}
+.lesson:not(:nth-child(3n+1)){padding-left:26px;border-left:2px solid var(--ink)}
 .lesson .ln{font:800 14px var(--ui);color:var(--blu)}
 .lesson h3{font-size:clamp(24px,2.4vw,30px);font-weight:900;letter-spacing:-.018em;line-height:1.02}
 .lesson .lm span{border-radius:6px;background:var(--tray);border:0;font-family:var(--ui)}
 .lesson ul{font-size:16px}
-@media(max-width:900px){.lesson:not(:first-child){padding-left:0;border-left:0}}
+@media(max-width:900px){.lesson:not(:nth-child(3n+1)){padding-left:0;border-left:0}}
 .teach{gap:0 32px}
 .teach li{border-top:3px solid var(--ink);padding-top:16px}
 .teach b{font:900 clamp(22px,2.2vw,28px)/1.05 var(--disp);letter-spacing:-.015em;margin-bottom:10px}
@@ -1072,6 +1093,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 /* mod întunecat, scris clasic (merge în orice browser și le arată browserelor de telefon că site-ul are deja mod întunecat propriu) */
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0f2a;--ink:#eef0ff;--mut:#b4b8dc;--blu:#7f8cff;--bluf:#1a2190;--red:#ff6a5c;--card:#161a3e;--line:#2c3068;--key:#22265a;--tray:#151838;--keysh:#0a0c22;--bub:#3443e0;--redt:#ff8a7a;--mark:color-mix(in srgb,#ffd43b 30%,transparent)}}
 :root[data-theme=dark]{--bg:#0d0f2a;--ink:#eef0ff;--mut:#b4b8dc;--blu:#7f8cff;--bluf:#1a2190;--red:#ff6a5c;--card:#161a3e;--line:#2c3068;--key:#22265a;--tray:#151838;--keysh:#0a0c22;--bub:#3443e0;--redt:#ff8a7a;--mark:color-mix(in srgb,#ffd43b 30%,transparent)}
+
+.story-end{height:1px}
 </style>
 <script>
 {
@@ -1225,14 +1248,14 @@ const A=window.AIPB;
 
 /* progres și insigne (salvate doar în acest browser) */
 const P=(()=>{const K="aipb-progres",el=id=>document.getElementById(id);
-const ic={joc:"M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z",perfect:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",teapa:"M12 3l8 3v6c0 5-3.5 8.5-8 9.5C7.5 20.5 4 17 4 12V6zM8.5 12l2.5 2.5 4.5-5",vigilent:"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",cititor:"M4 19V6a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0-2 2zM8 8h7",expert:"M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6",cariere:"M3 8h18v12H3zM9 8V5h6v3M3 13h18",python:"M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16",temp:"M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0zM12 9v8",prompt:"M3 5h18v14H3zM7 10l3 2-3 2M12 15h5"};
+const ic={joc:"M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z",perfect:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",teapa:"M12 3l8 3v6c0 5-3.5 8.5-8 9.5C7.5 20.5 4 17 4 12V6zM8.5 12l2.5 2.5 4.5-5",vigilent:"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",cititor:"M4 19V6a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0-2 2zM8 8h7",expert:"M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6",cariere:"M3 8h18v12H3zM9 8V5h6v3M3 13h18",python:"M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16",temp:"M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0zM12 9v8",prompt:"M3 5h18v14H3zM7 10l3 2-3 2M12 15h5",start:"M5 21V4h11l-2 4 2 4H5",maraton:"M13 2L4 14h7l-1 8 9-12h-7z",detectiv:"M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21",toate:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5.5-5.5 2 2-5.5z",poveste:"M4 5h16v11H9l-5 4zM8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01",capat:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.5l3 3 5-6",biblioteca:"M4 4h4v16H4zM10 4h4v16h-4zM15.5 5.5l3.8-1 3.2 14.5-3.8 1z",profesor:"M3 9l9-5 9 5-9 5zM7 11.5V16c3 2 7 2 10 0v-4.5M12 14v7"};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${ic[k]}"/></svg>`;
-const B=[["joc","Gândești ca un model","Termină un joc de 6 propoziții."],["perfect","Predicție perfectă","Nimerește 6 din 6 la joc."],["teapa","Detector de țepe","4 din 4 la „Real sau suspect?”."],["vigilent","Mereu atent","Termină 3 seturi de „Real sau suspect?”."],["cititor","Cititor","Citește 3 ghiduri pe larg."],["expert","Expert","Citește toate ghidurile pe larg."],["cariere","Explorator","Deschide 3 pagini de carieră."],["python","Pythonist","Joacă-te cu neuronul din ghidul Python."],["temp","Experimentator","Generează un cuvânt cu temperatura."],["prompt","Prompter","Copiază un șablon de prompt."]];
+const B=[["joc","Gândești ca un model","Termină un joc de 6 propoziții."],["perfect","Predicție perfectă","Nimerește 6 din 6 la joc."],["teapa","Detector de țepe","4 din 4 la „Real sau suspect?”."],["vigilent","Mereu atent","Termină 3 seturi de „Real sau suspect?”."],["cititor","Cititor","Citește 3 ghiduri pe larg."],["expert","Expert","Citește toate ghidurile pe larg."],["cariere","Explorator","Deschide 3 pagini de carieră."],["python","Pythonist","Joacă-te cu neuronul din ghidul Python."],["temp","Experimentator","Generează un cuvânt cu temperatura."],["prompt","Prompter","Copiază un șablon de prompt."],["start","Primul pas","Citește primul ghid pe larg."],["maraton","Maratonist","Termină 5 jocuri „Ghicește următorul cuvânt”."],["detectiv","Detectiv","Termină 10 seturi de „Real sau suspect?”."],["toate","Orientare în carieră","Deschide toate cele 6 pagini de carieră."],["poveste","Ai văzut cum scrie","Urmărește pe pagina de start cum scrie chatbotul, cuvânt cu cuvânt."],["capat","Până la ultimul rând","Citește un ghid până la capăt."],["biblioteca","Șoarece de bibliotecă","Intră pe pagina „Cărți despre AI”."],["profesor","Prietenul profesorilor","Descarcă o lecție pentru profesori."]];
 const fresh=()=>({g:[],c:[],b:{},games:0,quizzes:0,f:{}});
 let s=fresh();try{const o=JSON.parse(localStorage.getItem(K)||"{}");if(o&&typeof o==="object"&&!Array.isArray(o)){
 s.g=Array.isArray(o.g)?o.g.filter(x=>typeof x==="string"&&A.G[x]):[];s.c=Array.isArray(o.c)?o.c.filter(x=>typeof x==="string"&&A.C[x]):[];
 s.games=Math.max(0,parseInt(o.games)||0);s.quizzes=Math.max(0,parseInt(o.quizzes)||0);
-if(o.f&&typeof o.f==="object")for(const k of["perfect","qperfect","neuron","temp","prompt"])if(o.f[k])s.f[k]=1;
+if(o.f&&typeof o.f==="object")for(const k of["perfect","qperfect","neuron","temp","prompt","story","end","books","pdf"])if(o.f[k])s.f[k]=1;
 if(o.b&&typeof o.b==="object")for(const b of B)if(o.b[b[0]])s.b[b[0]]=1;}}catch(_){}
 let hook=null;const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(_){}if(hook)hook()};
 const n=()=>B.filter(b=>s.b[b[0]]).length;
@@ -1245,7 +1268,9 @@ const award=id=>{if(s.b[id])return;s.b[id]=1;save();count(true);q.push(id);next(
 const check=()=>{const G=Object.keys(A.G).length;
 if(s.games>=1)award("joc");if(s.f.perfect)award("perfect");if(s.f.qperfect)award("teapa");if(s.quizzes>=3)award("vigilent");
 if(s.g.length>=3)award("cititor");if(s.g.length>=G)award("expert");if(s.c.length>=3)award("cariere");
-if(s.f.neuron)award("python");if(s.f.temp)award("temp");if(s.f.prompt)award("prompt")};
+if(s.f.neuron)award("python");if(s.f.temp)award("temp");if(s.f.prompt)award("prompt");
+if(s.g.length>=1)award("start");if(s.games>=5)award("maraton");if(s.quizzes>=10)award("detectiv");if(s.c.length>=Object.keys(A.C).length)award("toate");
+if(s.f.story)award("poveste");if(s.f.end)award("capat");if(s.f.books)award("biblioteca");if(s.f.pdf)award("profesor")};
 const page=()=>{const G=Object.keys(A.G).length,C=Object.keys(A.C).length;
 return `<div class="band"><div class="wrap"><h1>Progresul tău</h1><p class="lead">Joacă, citește și explorează ca să strângi insigne. Fără cont, progresul stă doar în acest browser. Cu un cont gratuit îl iei cu tine pe orice telefon sau calculator.</p>
 <div id="cont" class="cont"></div>
@@ -1256,7 +1281,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("#p-reset,#p-yes,
 if(t.id==="p-reset")el("p-rst").innerHTML='<span>Sigur? Se șterg toate insignele și scorurile.</span><button class="btn fill" type="button" id="p-yes">Da, șterge</button><button class="btn" type="button" id="p-no">Anulează</button>';
 else{if(t.id==="p-yes"){s=fresh();save();count(false)}render()}});
 const render=()=>{el("p-progres").innerHTML=page();document.dispatchEvent(new Event("aipb-progres"))};
-const clean=o=>{const r=fresh();if(!o||typeof o!=="object"||Array.isArray(o))return r;r.g=Array.isArray(o.g)?o.g.filter(x=>typeof x==="string"&&A.G[x]):[];r.c=Array.isArray(o.c)?o.c.filter(x=>typeof x==="string"&&A.C[x]):[];r.games=Math.max(0,parseInt(o.games)||0);r.quizzes=Math.max(0,parseInt(o.quizzes)||0);if(o.f&&typeof o.f==="object")for(const k of["perfect","qperfect","neuron","temp","prompt"])if(o.f[k])r.f[k]=1;if(o.b&&typeof o.b==="object")for(const b of B)if(o.b[b[0]])r.b[b[0]]=1;return r};
+const clean=o=>{const r=fresh();if(!o||typeof o!=="object"||Array.isArray(o))return r;r.g=Array.isArray(o.g)?o.g.filter(x=>typeof x==="string"&&A.G[x]):[];r.c=Array.isArray(o.c)?o.c.filter(x=>typeof x==="string"&&A.C[x]):[];r.games=Math.max(0,parseInt(o.games)||0);r.quizzes=Math.max(0,parseInt(o.quizzes)||0);if(o.f&&typeof o.f==="object")for(const k of["perfect","qperfect","neuron","temp","prompt","story","end","books","pdf"])if(o.f[k])r.f[k]=1;if(o.b&&typeof o.b==="object")for(const b of B)if(o.b[b[0]])r.b[b[0]]=1;return r};
 return{visit(d){const a=d.kind==="c"?s.c:s.g;if(!a.includes(d.id)){a.push(d.id);save()}check()},
 game(sc,nn){s.games++;if(sc===nn)s.f.perfect=1;save();check()},quiz(ok,nn){s.quizzes++;if(ok===nn)s.f.qperfect=1;save();check()},
 flag(k){if(!s.f[k]){s.f[k]=1;save()}check()},page,render,init(){count(false)},
@@ -1676,7 +1701,15 @@ const prog=()=>{tick=false;if(!bar)return;const H=document.documentElement.scrol
 addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(prog)}},{passive:true});
 addEventListener("resize",prog);
 
-const prep=()=>{const pg=$(".page.on");if(!pg)return;addNext(pg);addTime(pg);try{mountFx(pg)}catch(_){}prog()};
+/* insignele noi: ce urmărim pe pagină (merge și fără animații) */
+const flag=k=>{try{if(window.AIPB_P)window.AIPB_P.flag(k)}catch(_){}};
+document.addEventListener("click",e=>{if(e.target.closest('a[href$=".pdf"]'))flag("pdf")});
+const seen=(el,k)=>{if(!el||el.dataset.seen)return;el.dataset.seen="1";
+  const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();flag(k)}});io.observe(el)};
+const st0=$("#story");if(st0&&!$(".story-end")){const sn=document.createElement("div");sn.className="story-end";sn.setAttribute("aria-hidden","true");st0.after(sn)}
+const badgesFor=pg=>{if(pg.id==="p-acasa")seen($(".story-end"),"story");if(pg.id==="p-carti")flag("books");
+  if(pg.id==="p-detaliu"&&location.hash.startsWith("#ghid-"))seen($(".nextb",pg),"end")};
+const prep=()=>{const pg=$(".page.on");if(!pg)return;addNext(pg);addTime(pg);try{mountFx(pg)}catch(_){}try{badgesFor(pg)}catch(_){}prog()};
 const mo0=new MutationObserver(prep);
 for(const pg of $$(".page"))mo0.observe(pg,{attributes:true,attributeFilter:["class"]});
 const det0=$("#p-detaliu");if(det0)mo0.observe(det0,{childList:true});
