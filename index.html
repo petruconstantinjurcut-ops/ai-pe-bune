@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("v2-wait");setTimeout(()=>document.documentElement.classList.remove("v2-wait"),3000)}</script>
 <title>AI, pe bune</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%232b3cff%22/%3E%3Cg%20transform%3D%22translate%2856%2064%29%20scale%28.78%29%22%3E%3Crect%20x%3D%2236.0%22%20y%3D%2240.0%22%20width%3D%22440.0%22%20height%3D%22340.0%22%20rx%3D%22124.0%22%20fill%3D%22%23ffd43b%22/%3E%3Cpath%20d%3D%22M132.0%20330.0%20C150.0%20410.0%20128.0%20452.0%2080.0%20484.0%20C178.0%20482.0%20246.0%20436.0%20262.0%20330.0%20Z%22%20fill%3D%22%23ffd43b%22/%3E%3Cpath%20d%3D%22M127.16845703125%20305.23699999999997H185.37646484375L194.71533203125%20273.89422656249997H258.42431640625L267.50732421875%20305.23699999999997H327.37841796875L262.77392578125%20114.62176562499997H191.13330078125ZM206.99658203125%20232.95672656249997%20207.50830078125%20231.29364062499997C214.41650390625%20208.26629687499997%20220.81298828125%20186.00653124999997%20227.08154296875%20162.85125781249997C233.22216796875%20186.00653124999997%20239.49072265625%20208.26629687499997%20246.14306640625%20231.29364062499997L246.65478515625%20232.95672656249997Z%22%20fill%3D%22%2311132b%22/%3E%3Cpath%20d%3D%22M384.83154296875%20114.62176562499997H331.61279296875V305.23699999999997H384.83154296875Z%22%20fill%3D%22%2311132b%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="theme-color" content="#2b3cff">
@@ -23,24 +24,24 @@
 <meta name="description" content="Inteligența artificială explicată pe bune, pentru tinerii din România: cum funcționează, cum o folosești inteligent, cum te protejezi și ce cariere există.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap&subset=latin-ext" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, direct, prietenos: un tânăr explică altor tineri, fără ton de manual
    IDEA bara de sugestii a tastaturii de pe telefon: AI-ul pe care îl folosesc zilnic fără să știe
    PICTURE pe Acasă, un telefon cu jocul „Ghicește următorul cuvânt” și barele de probabilitate
    COLOUR alb / noapte #0d0f2a, cobalt #2b3cff dominant, galben #ffd43b suport, roșu-tomată #ff4d3d accent
-   TYPE Unbounded 800 pentru titluri + Manrope pentru text
+   TYPE "Inter Display",Inter 800 pentru titluri + Inter pentru text
    LAYOUT laptop: titlu și text în stânga, telefonul în dreapta; telefon: titlu, demo, text */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f2a);--ink:light-dark(#11132b,#eef0ff);--mut:light-dark(#4a4e6e,#b4b8dc);--blu:light-dark(#2b3cff,#7f8cff);--bluf:light-dark(#2b3cff,#1a2190);--yel:#ffd43b;--red:light-dark(#e8392a,#ff6a5c);--card:light-dark(#f3f4ff,#171a3f);--line:light-dark(#d9dcf5,#2c3068)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Display",Inter,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
 h1{font-size:clamp(32px,6vw,52px);font-weight:800}h2{font-size:clamp(24px,3.6vw,34px);font-weight:800}h3{font-size:19px;font-weight:600}
 p{margin:0 0 1em;max-width:66ch}a{color:var(--blu)}
 .band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:none;color:var(--ink);font:800 15px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:none;color:var(--ink);font:800 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
 .btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .note{font-size:13px;color:var(--mut)}
 [hidden]{display:none!important}
@@ -69,7 +70,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:var(--blu)}
 <style>
 header{position:sticky;top:0;z-index:5;background:var(--bluf);color:#fff}
 .bar{display:flex;align-items:center;gap:18px;max-width:1180px;margin:0 auto;padding:10px max(5vw,16px)}
-.logo{font:800 19px Unbounded,sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.logo{font:800 19px "Inter Display",Inter,sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
 .logo b{background:var(--yel);color:#11132b;padding:0 6px;border-radius:6px}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;scroll-behavior:smooth}nav::-webkit-scrollbar{display:none}
 nav a{flex:none;transition:background .25s,color .25s,transform .15s;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:flex;align-items:center}
@@ -96,7 +97,7 @@ nav a[aria-current=page]{background:var(--yel);color:#11132b}
 .chat{background:var(--card);border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:19px;font-weight:600;line-height:1.4}
 .chat .gap{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--red);color:var(--red)}
 .sug{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 10px}
-.sug button{transition:transform .15s,border-color .2s,background .2s;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Manrope,sans-serif;cursor:pointer}
+.sug button{transition:transform .15s,border-color .2s,background .2s;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Inter,sans-serif;cursor:pointer}
 @media(hover:hover){.sug button:hover{border-color:var(--blu);transform:translateY(-2px)}}.sug button:active{transform:scale(.96)}
 .sug button.pick{animation:pop .35s;border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
 .probs{display:grid;gap:7px;margin-top:4px}
@@ -116,7 +117,7 @@ nav a[aria-current=page]{background:var(--yel);color:#11132b}
 .daily b{display:block;font-size:17px}
 .deeps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:860px){.deeps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.deeps{grid-template-columns:minmax(0,1fr)}}
 .deeps .lk{background:var(--card);border-radius:20px;padding:20px}
-.deeps b{display:block;font:600 18px/1.2 Unbounded,sans-serif;margin-bottom:6px}
+.deeps b{display:block;font:600 18px/1.2 "Inter Display",Inter,sans-serif;margin-bottom:6px}
 .deeps span{color:var(--mut);font-size:15px}
 .yband{background:var(--yel);color:#11132b}.yband p{color:#11132b}
 @media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}}
@@ -127,7 +128,7 @@ nav a[aria-current=page]{background:var(--yel);color:#11132b}
 <section class="page" id="p-acasa">
 <div class="band"><div class="wrap hero">
 <div>
-<h1>AI în 3 minute, fără jargon</h1>
+<h1>AI în 3 minute, <span class="hl">fără jargon<svg class="scrib" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M5 20 C 48 12, 96 9, 150 11 S 240 19, 268 13 C 280 10, 290 8, 296 9"/><path pathLength="1" d="M28 27 C 90 20, 170 18, 262 22"/></svg></span></h1>
 <p class="lead">Inteligența artificială nu e un creier digital și nici magie. E un program care a văzut foarte multe exemple și a învățat din ele tipare, ca să poată ghici ce urmează.</p>
 <p>Cel mai bun exemplu e chiar pe telefonul tău: tastatura care îți propune următorul cuvânt. Un chatbot ca ChatGPT, Gemini sau Claude face, în mare, același lucru, doar la o scară uriașă și mult mai bine. Încearcă jocul de pe telefonul desenat aici: tu ești modelul.</p>
 <a class="btn fill" href="#cum-functioneaza">Vezi cum funcționează <span class="arr">→</span></a>
@@ -142,6 +143,20 @@ nav a[aria-current=page]{background:var(--yel);color:#11132b}
 </div></div>
 </div>
 <p class="note wrap" style="margin-top:14px">La fiecare joc primești 6 propoziții la întâmplare din 30. Procentele sunt exemple ilustrative, alese de noi ca să arate ideea, nu scoase dintr-un model real.</p>
+</div>
+
+<div class="band story" id="story"><div class="wrap">
+<h2 class="story-say">Un chatbot nu caută răspunsul într-o bază de date. Îl ghicește, cuvânt cu cuvânt, de fiecare dată.</h2>
+</div>
+<div class="story-pin"><div class="wrap story-grid">
+<div class="story-chat">
+<p class="story-q">Ce faci diseară?</p>
+<p class="story-sent" aria-label="Învăț pentru testul de mate."><span class="sw">Învăț</span> <span class="sw">pentru</span> <span class="sw">testul</span> <span class="sw">de</span> <span class="sw">mate.</span></p>
+</div>
+<div class="ssets" aria-hidden="true"><div class="sset"><p class="sset-h">Pasul 1: ce cuvânt urmează?</p><div class="srow top"><span>Învăț</span><i style="width:63%"></i><b>41%</b></div><div class="srow"><span>Ies</span><i style="width:35%"></i><b>23%</b></div><div class="srow"><span>Dorm</span><i style="width:18%"></i><b>12%</b></div></div><div class="sset"><p class="sset-h">Pasul 2: ce cuvânt urmează?</p><div class="srow top"><span>pentru</span><i style="width:80%"></i><b>52%</b></div><div class="srow"><span>la</span><i style="width:31%"></i><b>20%</b></div><div class="srow"><span>toată</span><i style="width:14%"></i><b>9%</b></div></div><div class="sset"><p class="sset-h">Pasul 3: ce cuvânt urmează?</p><div class="srow top"><span>testul</span><i style="width:68%"></i><b>44%</b></div><div class="srow"><span>mâine</span><i style="width:28%"></i><b>18%</b></div><div class="srow"><span>examen</span><i style="width:17%"></i><b>11%</b></div></div><div class="sset"><p class="sset-h">Pasul 4: ce cuvânt urmează?</p><div class="srow top"><span>de</span><i style="width:94%"></i><b>61%</b></div><div class="srow"><span>la</span><i style="width:22%"></i><b>14%</b></div><div class="srow"><span>din</span><i style="width:12%"></i><b>8%</b></div></div><div class="sset"><p class="sset-h">Pasul 5: ce cuvânt urmează?</p><div class="srow top"><span>mate</span><i style="width:88%"></i><b>57%</b></div><div class="srow"><span>română</span><i style="width:23%"></i><b>15%</b></div><div class="srow"><span>fizică</span><i style="width:14%"></i><b>9%</b></div></div></div>
+</div>
+<p class="note wrap story-note">Procentele sunt ilustrative, ca în jocul de mai sus. Un model adevărat alege dintre zeci de mii de cuvinte la fiecare pas.</p>
+</div>
 </div>
 
 <div class="band"><div class="wrap">
@@ -192,7 +207,7 @@ nav a[aria-current=page]{background:var(--yel);color:#11132b}
 .tok{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 1em}
 .tok span{background:color-mix(in srgb,var(--blu) 14%,var(--bg));border:1px solid var(--blu);border-radius:8px;padding:2px 8px;font-weight:700;font-size:15px}
 @media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}}
-svg text{font:600 14px Manrope,sans-serif;fill:var(--ink)}
+svg text{font:600 14px Inter,sans-serif;fill:var(--ink)}
 </style>
 <!-- CUM FUNCȚIONEAZĂ -->
 <section class="page" id="p-cum-functioneaza">
@@ -256,7 +271,7 @@ svg text{font:600 14px Manrope,sans-serif;fill:var(--ink)}
 <!-- FOLOSEȘTE-L INTELIGENT -->
 <section class="page" id="p-inteligent">
 <div class="band"><div class="wrap">
-<h1>Folosește-l ca tutore, nu ca să copiezi</h1>
+<h1>Folosește‑l ca tutore, nu ca să copiezi</h1>
 <p class="lead">Dacă AI-ul îți face tema, ai o temă făcută. Dacă te ajută să o înțelegi, ai ceva ce rămâne la test. Iată replici care transformă un chatbot într-un profesor răbdător.</p>
 <div class="tut">
 <q>Explică-mi pas cu pas, dar oprește-te după fiecare pas și întreabă-mă dacă am înțeles.</q>
@@ -358,13 +373,13 @@ svg text{font:600 14px Manrope,sans-serif;fill:var(--ink)}
 <style>
 .jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:860px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.jobs{grid-template-columns:minmax(0,1fr)}}
 .job{background:var(--card);border-radius:18px;padding:18px}.job svg{width:34px;height:34px;display:block;margin-bottom:10px;color:var(--blu)}
-.job b{display:block;font-family:Unbounded,sans-serif;font-size:17px;display:block;margin-bottom:6px}
+.job b{display:block;font-family:"Inter Display",Inter,sans-serif;font-size:17px;display:block;margin-bottom:6px}
 .ages{display:grid;gap:0;border-left:4px solid var(--blu);margin-left:6px}
 .age{position:relative;padding:0 0 22px 24px}
 .age::before{content:"";position:absolute;left:-12px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--yel);border:4px solid var(--blu)}
 .age h3{margin-bottom:4px}
 .medal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
-.big{font:800 clamp(56px,10vw,96px)/1 Unbounded,sans-serif;color:#11132b}
+.big{font:800 clamp(56px,10vw,96px)/1 "Inter Display",Inter,sans-serif;color:#11132b}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5em,1fr));gap:12px;list-style:none;padding:0;margin:0}
 .res li{border:2px solid var(--line);border-radius:16px;padding:16px 18px}
 .res a{font-weight:800}
@@ -408,7 +423,7 @@ footer{background:#11132b;color:#cfd2f0;font-size:15px}
 <section class="page" id="p-detaliu"></section>
 <style>
 .pst{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:8px 0 28px}
-.pst div{background:var(--card);border-radius:18px;padding:16px}.pst b{display:block;font:800 clamp(28px,4vw,38px)/1.1 Unbounded,sans-serif;font-variant-numeric:tabular-nums}.pst span{font-size:15px;color:var(--mut)}
+.pst div{background:var(--card);border-radius:18px;padding:16px}.pst b{display:block;font:800 clamp(28px,4vw,38px)/1.1 "Inter Display",Inter,sans-serif;font-variant-numeric:tabular-nums}.pst span{font-size:15px;color:var(--mut)}
 .bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:12px;list-style:none;padding:0;margin:0}
 .bdg li{display:flex;gap:14px;align-items:center;border-radius:18px;padding:14px;background:var(--card)}
 .bdg i{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--yel);color:#11132b}
@@ -418,13 +433,13 @@ footer{background:#11132b;color:#cfd2f0;font-size:15px}
 .cont{margin:0 0 28px}.cbox{background:var(--bluf);color:#fff;border-radius:22px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,36px);align-items:start}
 .cbox h2{margin-bottom:.3em}.cbox p{color:#fff;opacity:.92}.cbox a{color:var(--yel)}
 .cbox .btn{border-color:#fff;color:#fff;--ink:#fff}.cbox .btn.fill{background:var(--yel);color:#11132b;border-color:var(--yel)}
-.ctabs{display:flex;gap:6px;margin-bottom:12px}.ctabs button{flex:1;min-height:44px;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:none;color:#fff;font:700 15px Manrope,sans-serif;cursor:pointer}.ctabs button[aria-pressed=true]{background:#fff;color:#11132b;border-color:#fff}
+.ctabs{display:flex;gap:6px;margin-bottom:12px}.ctabs button{flex:1;min-height:44px;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:none;color:#fff;font:700 15px Inter,sans-serif;cursor:pointer}.ctabs button[aria-pressed=true]{background:#fff;color:#11132b;border-color:#fff}
 .cform{display:grid;gap:10px}.cform label{font-weight:700;font-size:14px;display:grid;gap:4px}
-.cform input[type=email],.cform input[type=password],.cform input[type=text]{min-height:48px;border-radius:12px;border:2px solid transparent;padding:0 14px;font:16px Manrope,sans-serif;background:#fff;color:#11132b;width:100%}
+.cform input[type=email],.cform input[type=password],.cform input[type=text]{min-height:48px;border-radius:12px;border:2px solid transparent;padding:0 14px;font:16px Inter,sans-serif;background:#fff;color:#11132b;width:100%}
 .cform input:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
 .ck{display:flex!important;grid-template-columns:none!important;gap:10px!important;align-items:flex-start;font-weight:600!important}.ck input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--yel)}
 .cmsg{min-height:1.4em;font-weight:700;font-size:15px;margin:0}.cmsg.err{color:#ffd0cb}.cmsg.ok{color:var(--yel)}
-.linkbtn{background:none;border:0;color:var(--yel);font:700 15px Manrope,sans-serif;text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px;text-align:left}
+.linkbtn{background:none;border:0;color:var(--yel);font:700 15px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px;text-align:left}
 @media(max-width:760px){.cbox{grid-template-columns:minmax(0,1fr)}}
 #toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:12px;background:#11132b;color:#fff;border-radius:18px;padding:10px 16px 10px 10px;box-shadow:0 0 0 2px var(--yel);max-width:calc(100% - 32px);text-decoration:none}
 #toast[hidden]{display:none}#toast i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--yel);color:#11132b}#toast i svg{width:24px;height:24px}
@@ -446,7 +461,7 @@ footer{background:#11132b;color:#cfd2f0;font-size:15px}
 .tl-band{background:var(--bluf);color:#fff}.tl-band p{color:#fff;opacity:.92}.tl-band a{color:var(--yel)}
 .lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .lesson{background:var(--card);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.lesson .ln{font:800 15px Manrope,sans-serif;color:var(--blu)}
+.lesson .ln{font:800 15px Inter,sans-serif;color:var(--blu)}
 .lesson h3{font-size:21px;margin:0}
 .lesson .lm{display:flex;flex-wrap:wrap;gap:6px}
 .lesson .lm span{font-size:13px;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
@@ -454,14 +469,14 @@ footer{background:#11132b;color:#cfd2f0;font-size:15px}
 .lesson .btn{margin-top:auto;align-self:flex-start}
 .teach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
 .teach li{border-top:4px solid var(--yel);padding-top:12px}
-.teach b{display:block;font:600 18px/1.25 Unbounded,sans-serif;margin-bottom:6px}
+.teach b{display:block;font:600 18px/1.25 "Inter Display",Inter,sans-serif;margin-bottom:6px}
 .igband{background:#11132b;color:#fff}.igband p{color:#d6d8f5}
 .igrow{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 .igbtn{background:var(--yel)!important;color:#11132b!important;border-color:var(--yel)!important}
 .books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .book{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;background:var(--card);border-radius:22px;padding:18px}
 .spine{border-radius:12px;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;min-height:200px;color:#fff;box-shadow:inset -8px 0 0 rgba(0,0,0,.14)}
-.spine b{font:800 15px/1.15 Unbounded,sans-serif;word-break:break-word}
+.spine b{font:800 15px/1.15 "Inter Display",Inter,sans-serif;word-break:break-word}
 .spine span{font-size:12px;font-weight:700;opacity:.9}
 .book h3{font-size:19px;margin:0 0 2px}
 .book .by{font-size:14px;color:var(--mut);margin:0 0 8px}
@@ -473,7 +488,7 @@ footer{background:#11132b;color:#cfd2f0;font-size:15px}
 .book .for{font-size:14px;color:var(--mut);margin:0}
 .homeduo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .homeduo .lk{border-radius:22px;padding:24px}
-.homeduo b{display:block;font:700 22px/1.2 Unbounded,sans-serif;margin-bottom:8px}
+.homeduo b{display:block;font:700 22px/1.2 "Inter Display",Inter,sans-serif;margin-bottom:8px}
 @media(max-width:900px){.lessons,.teach{grid-template-columns:minmax(0,1fr)}.books{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.homeduo{grid-template-columns:minmax(0,1fr)}.book{grid-template-columns:minmax(0,1fr)}.spine{min-height:0;flex-direction:row;align-items:flex-end;gap:12px}}
 </style>
@@ -592,7 +607,7 @@ footer{background:#11132b;color:#cfd2f0;font-size:15px}
 </article>
 
 <article class="book" style="--i:2">
-<div class="spine" style="background:#e8392a"><b>Co-Intelligence</b><span>Ethan Mollick · 2024</span></div>
+<div class="spine" style="background:#c42b1c"><b>Co-Intelligence</b><span>Ethan Mollick · 2024</span></div>
 <div>
 <h3>Co-Intelligence</h3>
 <p class="by">Ethan Mollick · 2024</p>
@@ -696,7 +711,7 @@ footer{background:#11132b;color:#cfd2f0;font-size:15px}
 .facts{display:grid;gap:10px;list-style:none;margin:0;padding:0}
 .facts li{background:rgba(255,255,255,.14);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline}
 .h-yel .facts li{background:rgba(17,19,43,.08)}
-.facts b{font:800 clamp(20px,2.6vw,26px)/1.1 Unbounded,sans-serif;white-space:nowrap}
+.facts b{font:800 clamp(20px,2.6vw,26px)/1.1 "Inter Display",Inter,sans-serif;white-space:nowrap}
 .facts span{font-size:15px;line-height:1.35}
 .sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(12px,3vw,48px);padding-block:clamp(24px,3vw,40px);border-top:1px solid var(--line)}
 .sec:first-child{border-top:0}
@@ -710,27 +725,27 @@ footer{background:#11132b;color:#cfd2f0;font-size:15px}
 .tl{list-style:none;margin:0;padding:0;border-left:4px solid var(--blu);margin-left:8px}
 .tl li{position:relative;padding:0 0 20px 26px}
 .tl li::before{content:"";position:absolute;left:-13px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--yel);border:4px solid var(--blu)}
-.tl b{display:block;font-family:Unbounded,sans-serif;font-weight:600;font-size:17px;margin-bottom:2px}
+.tl b{display:block;font-family:"Inter Display",Inter,sans-serif;font-weight:600;font-size:17px;margin-bottom:2px}
 .tl li:last-child{padding-bottom:0}
 .more{display:flex;flex-wrap:wrap;gap:8px}
 .tpl{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px}
 .tpl b{display:block;margin-bottom:6px}
-.tpl pre{white-space:pre-wrap;font:15px/1.5 Manrope,sans-serif;margin:0 0 10px}
+.tpl pre{white-space:pre-wrap;font:15px/1.5 Inter,sans-serif;margin:0 0 10px}
 .pyr{display:grid;gap:6px;justify-items:center}
 .pyr div{border-radius:12px;padding:12px 14px;text-align:center;font-weight:700;font-size:15px}
-.pyr div b{display:block;font-family:Unbounded,sans-serif;font-size:16px}
+.pyr div b{display:block;font-family:"Inter Display",Inter,sans-serif;font-size:16px}
 .temp{background:var(--card);border-radius:20px;padding:18px}
 .temp input[type=range]{width:100%;height:44px;accent-color:var(--blu)}
 .temp .pr i{transition:width .25s}
 .code{background:#11132b;color:#e8eaff;border-radius:16px;overflow:hidden;margin:8px 0}
-.ch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 6px 16px;background:rgba(255,255,255,.07);font:700 14px Manrope,sans-serif;min-height:56px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 6px 16px;background:rgba(255,255,255,.07);font:700 14px Inter,sans-serif;min-height:56px}
 .ch .btn{border-color:#fff;color:#fff;--ink:#fff;min-height:44px;font-size:14px;padding:0 16px}
 .code pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.6 ui-monospace,Consolas,"DejaVu Sans Mono",monospace}
 .code .cm{color:#a7aefc;font-style:normal}
 .outp{border-top:1px solid rgba(255,255,255,.14);padding:10px 16px 0}.outp b{font-size:13px;color:#ffd43b}.outp pre{padding:4px 0 14px;color:#ffd43b}
 .sec p code{background:var(--card);border-radius:6px;padding:1px 6px;font-size:.92em}
 .nrn{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:center;background:var(--card);border-radius:20px;padding:20px;margin-top:10px}
-.nviz{text-align:center}.nball{width:clamp(96px,18vw,130px);aspect-ratio:1;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font:800 clamp(34px,6vw,46px) Unbounded,sans-serif;background:var(--bg);border:4px solid var(--line);color:var(--mut);transition:background .3s,border-color .3s,color .3s,box-shadow .3s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.nviz{text-align:center}.nball{width:clamp(96px,18vw,130px);aspect-ratio:1;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font:800 clamp(34px,6vw,46px) "Inter Display",Inter,sans-serif;background:var(--bg);border:4px solid var(--line);color:var(--mut);transition:background .3s,border-color .3s,color .3s,box-shadow .3s,transform .3s cubic-bezier(.3,1.6,.5,1)}
 .nball.on{background:var(--yel);border-color:#11132b;color:#11132b;box-shadow:0 0 0 10px color-mix(in srgb,var(--yel) 30%,transparent);transform:scale(1.06)}
 .nsum{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
 .nctl label{display:block;font-weight:600;font-size:15px;margin-top:8px}.nctl input[type=range]{width:100%;height:40px;accent-color:var(--blu)}
@@ -742,6 +757,317 @@ footer{background:#11132b;color:#cfd2f0;font-size:15px}
 @media(max-width:760px){.dh .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:960px){.sec{grid-template-columns:minmax(0,1fr)}}
 </style>
 
+<style id="v2">
+/* ===== v2: „tastatura predictivă” =====
+   IDEA AI-ul pe care îl folosești zilnic e bara de sugestii de pe tastatură. De aici vin cheile (taste),
+        cursorul care clipește și sugestiile. Fără carduri lila identice, fără săgeți după fiecare link.
+   TYPE Inter Display Black pentru titluri (aceeași familie ca logo-ul), Lora pentru citit, Inter pentru interfață.
+   COLOUR cobalt câmp mare, galben ca marker de evidențiere, roșu doar pentru „greșit/pericol”. */
+:root{--card:light-dark(#eef0f5,#161a3e);--line:light-dark(#d5d8e4,#2c3068);--key:light-dark(#ffffff,#22265a);--tray:light-dark(#e3e6ef,#151838);--keysh:light-dark(#b9bdcc,#0a0c22);
+--bub:light-dark(#2b3cff,#3443e0);--redt:light-dark(#c42b1c,#ff8a7a);--mark:light-dark(color-mix(in srgb,#ffd43b 75%,transparent),color-mix(in srgb,#ffd43b 30%,transparent));--disp:"Inter Display","Inter",system-ui,sans-serif;--ui:"Inter",system-ui,sans-serif;--read:"Lora",Georgia,"Times New Roman",serif;--ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-padding-top:90px}
+body{font:400 18px/1.65 var(--read);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);font-weight:900;letter-spacing:-.018em;line-height:1.06;font-optical-sizing:auto}
+h1{font-size:clamp(42px,7.4vw,96px);letter-spacing:-.02em;word-spacing:.02em;line-height:1.04;margin-bottom:.35em;max-width:14ch}
+h2{font-size:clamp(30px,4.4vw,54px);margin-bottom:.45em;max-width:20ch}
+h3{font-size:clamp(20px,1.9vw,23px);font-weight:800;letter-spacing:-.01em;line-height:1.15}
+p{max-width:64ch}
+.lead{font:400 clamp(20px,2.1vw,24px)/1.5 var(--read);color:var(--ink);opacity:.82;max-width:40ch}
+.note{font:500 14px/1.5 var(--ui);color:var(--mut)}
+.band{padding-block:clamp(56px,8vw,128px)}
+.wrap{max-width:1240px}
+b,strong{font-weight:700}
+/* text de interfață: Inter */
+header,nav,.btn,button,input,select,label,table,.pr,.sug,.chat,.ctl,.msg,.tok,.loop,.lab,.facts,.pst,.bdg,.cform,#toast,.lm,.tags,.spine,.more,.back,.go,.qz .row,.qbar,.nogo,.daily b,.big,.note,footer,.ln,.cmsg,.ctabs,.linkbtn,.nsum,.nctl,.tg,.res a,.code .ch,.pyr,.marq{font-family:var(--ui)}
+/* marker galben pe termenii cheie din text */
+.sec p b,.step p b,.lead b,.duo li b,.box p b{background:linear-gradient(transparent 58%,var(--mark) 58% 92%,transparent 92%);padding-inline:.08em}
+/* fără săgeți decorative */
+.btn .arr,.lk .go i{display:none}
+/* butoane: taste apăsabile */
+.btn{min-height:50px;padding:0 22px;border-radius:10px;border:2px solid var(--ink);font:700 15.5px var(--ui);letter-spacing:-.005em;box-shadow:0 3px 0 var(--ink);transition:transform .16s var(--ease),box-shadow .16s var(--ease),background .2s,color .2s}
+.btn.fill{background:var(--ink);color:var(--bg);box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 55%,#000)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}.btn.fill:hover{background:var(--bub);border-color:var(--bub);color:#fff;box-shadow:0 5px 0 var(--ink)}}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+/* ---------- header ---------- */
+header{border-bottom:0}
+.bar{max-width:1240px;padding-block:12px;gap:28px}
+nav{gap:2px;position:relative}
+nav a{border-radius:0;padding:10px 10px;font:600 15px var(--ui);color:rgba(255,255,255,.86);position:relative}
+nav a[aria-current=page]{background:none;color:#fff}
+nav a[aria-current=page]::after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:3px;border-radius:2px;background:var(--yel)}
+.js-ind nav a[aria-current=page]::after{display:none}
+#navind{position:absolute;left:0;bottom:4px;height:3px;border-radius:2px;background:var(--yel);width:0;pointer-events:none}
+@media(hover:hover){nav a:not([aria-current]):hover{background:none;color:#fff}}
+.pbtn{border-radius:10px;background:var(--key);color:var(--ink);box-shadow:0 3px 0 var(--keysh);min-height:40px;font:800 15px var(--ui)}
+.pbtn svg{color:var(--blu)}
+@media(hover:hover){.pbtn:hover{background:var(--yel);color:#11132b}}
+/* ---------- ACASĂ: deschiderea ---------- */
+#p-acasa>.band:first-child{background:var(--bluf);color:#fff;padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(40px,6vw,80px);position:relative;overflow:hidden}
+#p-acasa>.band:first-child .hero{grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr);align-items:end}
+#p-acasa>.band:first-child h1{font-size:clamp(48px,8.6vw,128px);max-width:9.5ch;line-height:1.0;color:#fff}
+#p-acasa>.band:first-child .lead{color:#fff;opacity:.9;font-size:clamp(20px,2vw,23px);max-width:34ch}
+#p-acasa>.band:first-child p{color:rgba(255,255,255,.82);max-width:52ch}
+#p-acasa>.band:first-child .btn.fill{background:var(--yel);color:#11132b;border-color:var(--yel);box-shadow:0 3px 0 #11132b}
+@media(hover:hover){#p-acasa>.band:first-child .btn.fill:hover{background:#fff;border-color:#fff;color:#11132b}}
+#p-acasa>.band:first-child>.note{color:rgba(255,255,255,.86);margin-top:28px;max-width:1240px}
+#p-acasa>.band:first-child .phone p{color:var(--ink);max-width:none}
+p+h2,ul+h2,.chk+h2{margin-top:1.3em}
+/* telefonul: ecran alb, tastatură reală dedesubt */
+.phone{background:#0b0d24;border-radius:44px;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);max-width:390px;transform:rotate(2deg)}
+.scr{border-radius:34px;padding:22px 16px 14px;min-height:440px;background:var(--bg);color:var(--ink)}
+.scr>.note:first-child{font:600 13px var(--ui);color:var(--mut)}
+.chat{background:var(--bub);color:#fff;border-radius:22px 22px 6px 22px;font:600 19px/1.38 var(--ui);padding:14px 16px;margin-left:12%}
+.chat .gap{color:var(--yel);border-bottom-color:var(--yel)}
+.sug{background:var(--tray);border-radius:14px;padding:8px;gap:6px;margin:18px 0 12px}
+.sug button{border:0;border-radius:8px;background:var(--key);box-shadow:0 2px 0 var(--keysh);font:600 16px var(--ui);min-height:46px;transition:transform .12s var(--ease),background .15s,box-shadow .12s}
+@media(hover:hover){.sug button:hover{transform:translateY(-1px);background:var(--yel);color:#11132b}}
+.sug button:active{transform:translateY(2px);box-shadow:0 0 0 var(--keysh)}
+.sug button.pick{background:var(--yel);color:#11132b}
+.pr{font:600 13.5px var(--ui)}.pr i{border-radius:3px;height:12px}
+.msg{font:500 14.5px/1.45 var(--ui)}
+/* este / nu este */
+.duo .box.yes,.duo .box.no{background:none;border-radius:0;padding:22px 0 0;border-top:6px solid var(--blu)}
+.duo .box.no{border-top-color:var(--red)}
+.duo .box h3{font-size:clamp(34px,4.4vw,56px);letter-spacing:-.022em;font-weight:900;margin-bottom:.4em}
+.duo .box.yes ul,.duo .box.no ul{list-style:none;padding:0}
+.duo .box.yes li,.duo .box.no li{position:relative;padding:12px 0 12px 34px;border-bottom:1px solid var(--line);margin:0}
+.duo .box.yes li::before,.duo .box.no li::before{position:absolute;left:0;top:10px;font:800 22px/1.2 var(--ui);color:var(--blu);content:"+"}
+.duo .box.no li::before{content:"−";color:var(--red)}
+.duo{gap:clamp(24px,5vw,72px)}
+/* îl folosești zilnic */
+.yband{overflow:hidden}
+.marq{display:flex;white-space:nowrap;margin:0 calc(-1*max(5vw,16px)) clamp(28px,4vw,48px);font:900 clamp(56px,10vw,150px)/.95 var(--disp);letter-spacing:-.022em;color:#11132b;user-select:none}
+.marq span{padding-right:.5em}.marq span i{font-style:normal;color:transparent;-webkit-text-stroke:2px #11132b}
+.daily{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.daily li{border-top:3px solid #11132b;padding:14px 18px 0 0;font-size:16px;line-height:1.5}
+.daily b{font:800 17px var(--ui);margin-bottom:4px;letter-spacing:-.01em}
+@media(max-width:960px){.daily{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}}
+@media(max-width:520px){.daily{grid-template-columns:minmax(0,1fr)}}
+/* ghidurile: un cuprins, nu un grid de carduri */
+.deeps{display:block;border-top:2px solid var(--ink);margin-top:28px}
+.deeps .lk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:8px 40px;align-items:center;background:none;border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:26px 4px;position:relative;isolation:isolate;transition:color .25s,padding .35s var(--ease)}
+.deeps .lk::before{content:"";position:absolute;inset:0;background:var(--bub);transform:scaleY(0);transform-origin:bottom;transition:transform .35s var(--ease);z-index:-1}
+.deeps br{display:none}
+.deeps b{font:900 clamp(24px,2.8vw,36px)/1.02 var(--disp);letter-spacing:-.018em;margin:0}
+.deeps span{font-size:16.5px;color:var(--mut);line-height:1.5}
+.deeps .go{margin:0;font:700 14px var(--ui);color:var(--ink);border:2px solid currentColor;border-radius:8px;padding:8px 14px;white-space:nowrap}
+.deeps .lk.feat{background:var(--yel);color:#11132b;padding-inline:20px;margin-inline:-20px}
+.deeps .lk.feat span{color:#11132b}
+@media(hover:hover){.deeps .lk:hover{color:#fff;padding-inline:20px;transform:none;box-shadow:none}.deeps .lk:hover::before{transform:scaleY(1)}.deeps .lk:hover span,.deeps .lk:hover .go{color:#fff}.deeps .lk.feat:hover{padding-inline:20px}}
+@media(max-width:760px){.deeps .lk{grid-template-columns:minmax(0,1fr);padding:22px 0}.deeps .go{justify-self:start}.deeps .lk.feat{padding-inline:16px;margin-inline:-16px}}
+.homeduo{gap:0}
+.homeduo .lk{border-radius:0;padding:clamp(28px,4vw,52px);min-height:280px;display:flex;flex-direction:column;justify-content:space-between;border:0}
+.homeduo b{font:900 clamp(32px,4vw,52px)/1.06 var(--disp);letter-spacing:-.02em;margin-bottom:14px}
+.homeduo .lk>span:not(.go){font-size:18px;max-width:34ch}
+.homeduo .go{font:700 15px var(--ui);border-bottom:2px solid currentColor;padding-bottom:2px}
+@media(hover:hover){.homeduo .lk:hover{transform:none;box-shadow:none;border-color:transparent}.homeduo .lk:hover b{transform:translateX(6px)}}
+.homeduo b{transition:transform .35s var(--ease)}
+.band:has(>.wrap>.homeduo){padding-bottom:0}.band:has(>.wrap>.homeduo)>.wrap{max-width:none;margin-inline:calc(-1*max(5vw,16px))}
+/* ---------- CUM FUNCȚIONEAZĂ ---------- */
+.step{align-items:start;padding-top:clamp(24px,3vw,40px);border-top:2px solid var(--ink)}
+.steps{gap:clamp(48px,7vw,96px);margin-top:clamp(28px,4vw,56px)}
+.step .fig{border-radius:14px;border:2px solid var(--ink);background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+svg text{font:600 14px var(--ui)}
+.loop{gap:8px;background:var(--tray);border-radius:14px;padding:8px;width:max-content;max-width:100%}
+.loop li{border:0;border-radius:8px;background:var(--key);box-shadow:0 2px 0 var(--keysh);font:600 14.5px var(--ui);padding:8px 14px}
+.tok span{background:var(--key);border:0;border-radius:7px;box-shadow:0 2px 0 var(--keysh);font:600 15px var(--ui);padding:4px 10px}
+.tok span:last-child{background:var(--yel);color:#11132b}
+/* ---------- FOLOSEȘTE-L INTELIGENT ---------- */
+.tut{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:clamp(24px,4vw,48px)}
+.tut q{border-radius:24px 24px 6px 24px;padding:18px 20px;font:600 17px/1.45 var(--ui);background:var(--bub)}
+.tut q:nth-child(even){transform:translateY(28px)}
+@media(max-width:700px){.tut{grid-template-columns:minmax(0,1fr)}.tut q:nth-child(even){transform:none;margin-left:10%}}
+.pair{border-radius:0;border:0;border-top:2px solid var(--ink)}
+.pair>div{padding:20px 22px 22px 0}
+.pair .bad{background:none}
+.pair .bad q{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--red) 70%,transparent);text-decoration-thickness:2px}
+.pair .good{background:none;padding-left:22px;border-left:2px solid var(--ink)}
+.pair .good q{background:linear-gradient(transparent 55%,var(--mark) 55%)}
+.pair .lab{font:800 14px var(--ui);letter-spacing:0}.pair .bad .lab{color:var(--redt)}
+.pair q{font:600 17px/1.5 var(--ui)}
+.pairs{gap:0;border-bottom:2px solid var(--ink)}
+@media(max-width:600px){.pair .good{border-left:0;padding-left:0;border-top:1px dashed var(--line)}}
+.tools th{font:700 14px var(--ui);color:var(--ink);border-bottom:2px solid var(--ink)}
+.tools td{font-size:16.5px;padding:16px 12px}.tools td:first-child{font:800 16px var(--ui)}
+/* ---------- SIGURANȚĂ ---------- */
+.chk{gap:0 32px}
+.chk li{background:none!important;border-radius:0;padding:16px 0 0;border-top:2px solid currentColor;font-size:16.5px}
+.chk b{font:800 18px/1.3 var(--ui);margin-bottom:6px}
+.redband{background:#b8261a}
+.redband h2{max-width:16ch}
+.qz{border-radius:14px;border:2px solid var(--line);padding:20px 22px;background:var(--bg)}
+.qz p{font:600 18px/1.45 var(--ui);max-width:none}
+.qz .btn{min-height:44px;font-size:14.5px;box-shadow:0 2px 0 var(--ink)}
+.qz.ok{border-color:var(--blu)}.qz.ko{border-color:var(--red)}
+.qz .ans{font:500 15px/1.5 var(--ui)}
+.qbar{font-family:var(--ui)}
+.nogo{gap:8px;background:rgba(255,255,255,.1);border-radius:14px;padding:10px;width:max-content;max-width:100%}
+.nogo li{border:0;border-radius:8px;background:#fff;color:#11132b;box-shadow:0 2px 0 rgba(0,0,0,.35);font:700 15px var(--ui);padding:9px 14px;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+/* ---------- CARIERE ---------- */
+.jobs{gap:0;border-top:2px solid var(--ink);margin-top:clamp(24px,3vw,40px)}
+.jobs .job{background:none;border-radius:0;padding:26px 26px 26px 0;border-bottom:2px solid var(--ink);display:flex;flex-direction:column;font-size:16.5px;line-height:1.5;position:relative;isolation:isolate;transition:color .25s,padding .35s var(--ease)}
+.jobs .job::before{content:"";position:absolute;inset:0;background:var(--bub);transform:scaleY(0);transform-origin:bottom;transition:transform .35s var(--ease);z-index:-1}
+.jobs .job:not(:nth-child(3n+1)){padding-left:26px;border-left:2px solid var(--ink)}
+.job svg{width:30px;height:30px;color:var(--blu);margin-bottom:18px}
+.job b{font:900 clamp(26px,2.6vw,34px)/1.05 var(--disp);letter-spacing:-.018em;margin-bottom:10px}
+.job .go{margin-top:auto;padding-top:16px;font:700 14px var(--ui);color:var(--ink)}
+@media(hover:hover){.jobs .job:hover{color:#fff;transform:none;box-shadow:none;border-color:var(--ink)}.jobs .job:hover::before{transform:scaleY(1)}.jobs .job:hover svg,.jobs .job:hover .go{color:var(--yel)}.jobs .job:nth-child(3n+1):hover{padding-left:20px}}
+@media(max-width:860px){.jobs .job:not(:nth-child(3n+1)){padding-left:0;border-left:0}.jobs .job:nth-child(even){padding-left:22px;border-left:2px solid var(--ink)}}
+@media(max-width:520px){.jobs .job:nth-child(even){padding-left:0;border-left:0}}
+.ages{border-left:0;margin-left:0;position:relative;padding-left:4px}
+.ages::before{content:"";position:absolute;left:12px;top:6px;bottom:6px;width:4px;background:var(--blu);transform-origin:top;transform:scaleY(var(--grow,1))}
+.age{padding:0 0 30px 44px}
+.age::before{left:2px;top:2px;width:24px;height:24px;border:4px solid var(--blu);background:var(--yel)}
+.age h3{font-size:24px}
+.big{font:900 clamp(88px,16vw,220px)/.85 var(--disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.medal{gap:clamp(24px,5vw,72px)}
+.res{display:block;border-top:2px solid var(--ink)}
+.res li{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 32px;font-size:16.5px}
+.res li br{display:none}
+.res a{font:800 19px var(--ui);text-decoration:none;color:var(--ink);text-decoration-thickness:2px}
+@media(hover:hover){.res a:hover{color:var(--blu);text-decoration:underline}}
+@media(max-width:640px){.res li{grid-template-columns:minmax(0,1fr)}}
+/* ---------- pagini de detaliu (cariere și ghiduri) ---------- */
+.dh{padding-block:clamp(48px,7vw,104px)}
+.dh h1{font-size:clamp(38px,6vw,80px);max-width:15ch}
+.dh .wrap{align-items:end}
+.back{font:700 15px var(--ui);opacity:.85}
+.facts{gap:0}
+.facts li{background:none!important;border-radius:0;padding:16px 0;border-top:2px solid currentColor;grid-template-columns:minmax(6.5em,auto) minmax(0,1fr)}
+.facts b{font:900 clamp(24px,2.8vw,34px)/1.05 var(--disp);letter-spacing:-.015em}
+.facts span{font-size:15px;font-family:var(--ui)}
+.sec{border-top:2px solid var(--ink);padding-block:clamp(28px,3.4vw,48px)}
+.sec:first-child{border-top:2px solid var(--ink)}
+.sec h2{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.015em;line-height:1.05}
+.sec li{margin:.5em 0}
+.verdict{border-radius:0;background:none;border-left:6px solid var(--yel);padding:6px 0 6px 20px}
+.now label{border-radius:10px;background:var(--bg);border:2px solid var(--line);font-family:var(--ui);font-size:16px}
+.now input:checked+span{text-decoration-thickness:2px}
+.tl{border-left:0;margin-left:0;position:relative}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:4px;background:var(--blu);transform-origin:top;transform:scaleY(var(--grow,1))}
+.tl li{padding-left:40px}
+.tl li::before{left:0;width:22px;height:22px}
+.tl b{font:800 18px/1.3 var(--ui)}
+.more{gap:10px}.more .btn{min-height:44px;font-size:14.5px;box-shadow:0 2px 0 var(--ink)}
+.tpl{border-radius:12px;background:var(--bg);border:2px solid var(--ink)}
+.tpl pre{font:15px/1.55 var(--ui)}
+.temp,.nrn{border-radius:14px;background:var(--bg);border:2px solid var(--ink)}
+.code{border-radius:12px}
+.sec p code{background:var(--tray)}
+.pyr div{border-radius:8px;font-family:var(--ui)}
+/* ---------- progres ---------- */
+.pst{gap:0;border-top:2px solid var(--ink)}
+.pst div{background:none;border-radius:0;padding:18px 18px 18px 0;border-bottom:2px solid var(--ink)}
+.pst b{font:900 clamp(40px,5vw,64px)/1.05 var(--disp);letter-spacing:-.02em}
+.pst span{font-family:var(--ui)}
+.bdg li{border-radius:12px;background:var(--bg);border:2px solid var(--ink)}
+.bdg li.off{border:2px dashed var(--line)}
+.bdg b{font-family:var(--ui)}
+.cbox{border-radius:16px}
+.ctabs button{border-radius:10px}
+.cform input[type=email],.cform input[type=password],.cform input[type=text]{border-radius:10px}
+#toast{border-radius:14px}
+/* ---------- profesori ---------- */
+.lessons{gap:0;border-top:2px solid var(--ink)}
+.lesson{background:none;border-radius:0;padding:26px 26px 30px 0;border-bottom:2px solid var(--ink)}
+.lesson:not(:first-child){padding-left:26px;border-left:2px solid var(--ink)}
+.lesson .ln{font:800 14px var(--ui);color:var(--blu)}
+.lesson h3{font-size:clamp(24px,2.4vw,30px);font-weight:900;letter-spacing:-.018em;line-height:1.02}
+.lesson .lm span{border-radius:6px;background:var(--tray);border:0;font-family:var(--ui)}
+.lesson ul{font-size:16px}
+@media(max-width:900px){.lesson:not(:first-child){padding-left:0;border-left:0}}
+.teach{gap:0 32px}
+.teach li{border-top:3px solid var(--ink);padding-top:16px}
+.teach b{font:900 clamp(22px,2.2vw,28px)/1.05 var(--disp);letter-spacing:-.015em;margin-bottom:10px}
+.box{border-radius:14px}
+/* ---------- cărți ---------- */
+.books{gap:0;border-top:2px solid var(--ink)}
+.book{background:none;border-radius:0;padding:28px 28px 28px 0;border-bottom:2px solid var(--ink)}
+.book:nth-child(even){padding-left:28px;border-left:2px solid var(--ink)}
+.spine{border-radius:4px 10px 10px 4px;box-shadow:inset 10px 0 0 rgba(0,0,0,.16),0 10px 22px -12px rgba(0,0,0,.5);transform:rotate(-1.5deg)}
+.spine b{font:900 16px/1.1 var(--disp);letter-spacing:-.01em}
+.book h3{font-size:clamp(22px,2.2vw,28px);font-weight:900;letter-spacing:-.015em}
+.book .by{font-family:var(--ui)}
+.book .tags span{border-radius:6px;background:var(--tray);border:0}
+.book p,.book ul{font-size:16.5px}
+@media(max-width:900px){.book:nth-child(even){padding-left:0;border-left:0}}
+/* ---------- footer ---------- */
+footer{background:#0b0d24;padding-top:clamp(56px,7vw,96px)!important}
+footer .wrap>p:first-child{font:900 clamp(40px,6vw,76px)/1.05 var(--disp)!important;letter-spacing:-.022em;color:#fff;margin-bottom:16px!important}
+footer p{max-width:58ch}
+footer a{text-underline-offset:3px}
+/* ---------- mobil ---------- */
+@media(max-width:860px){#p-acasa>.band:first-child .hero{grid-template-columns:minmax(0,1fr)}.phone{transform:none;justify-self:start}}
+@media(max-width:700px){.medal{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.bar{gap:6px}nav a{padding:10px 10px}}
+/* animații */
+.mtrack{display:flex;flex:none;will-change:transform}
+.mag{transition:background .2s,color .2s,box-shadow .2s,border-color .2s!important}
+.v2-wait #p-acasa .phone,.v2-wait #p-acasa .hero>div:first-child>*{visibility:hidden}.v2-wait .scrib path{animation-play-state:paused}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:hidden}
+/* mișcare: doar când omul a ales să o vadă */
+.page.on>.band,.page.on>.dh{animation:none}
+.st>*{animation:none}
+@media (prefers-reduced-motion:reduce){.phone{transform:none}.scrib path{animation:none!important;stroke-dashoffset:0!important}}
+/* ---------- povestea de pe Acasă: răspunsul se scrie cuvânt cu cuvânt ---------- */
+.story{padding-bottom:0}
+.story-say{font-size:clamp(32px,5vw,72px);max-width:19ch;line-height:1.08;letter-spacing:-.02em}
+.story-pin{padding-block:clamp(40px,6vw,88px)}
+.story-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(28px,6vw,96px);align-items:center}
+.story-q{justify-self:start;display:inline-block;background:var(--bub);color:#fff;font:600 17px/1.3 var(--ui);padding:10px 16px;border-radius:20px 20px 20px 6px;margin:0 0 22px}
+.story-sent{font:900 clamp(42px,6.2vw,92px)/1.06 var(--disp);letter-spacing:-.022em;margin:0;max-width:none;word-spacing:.04em}
+.sw{display:inline-block}
+.ssets{display:grid;background:var(--tray);border-radius:16px;padding:16px}
+.sset{grid-area:1/1;visibility:hidden}.sset:last-child{visibility:visible}
+.sset-h{font:700 14px var(--ui);color:var(--mut);margin:0 0 10px}
+.srow{display:grid;grid-template-columns:5.6em minmax(0,1fr) 3em;gap:10px;align-items:center;background:var(--key);box-shadow:0 2px 0 var(--keysh);border-radius:9px;padding:10px 12px;margin-top:8px;font:600 16px var(--ui)}
+.srow i{display:block;height:12px;border-radius:3px;background:var(--blu);transform-origin:left}
+.srow.top i{background:var(--yel)}.srow.top span{font-weight:800}
+.srow b{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.story-note{margin-top:22px}
+.st-on .sset{visibility:visible;opacity:0}
+.st-on .sw{opacity:.16}
+@media(max-width:860px){.story-grid{grid-template-columns:minmax(0,1fr)}.story-sent{font-size:clamp(38px,11vw,64px)}}
+/* ---------- „Citește în continuare” ---------- */
+.nextb{display:block;text-decoration:none;color:var(--ink);padding:clamp(56px,8vw,120px) max(5vw,16px);border-top:2px solid var(--ink);background:var(--bg)}
+.nextb .wrap{display:grid;gap:14px}
+.nextb .nx-l{font:700 15px var(--ui);color:var(--mut)}
+.nextb .nx-t{font:900 clamp(44px,8vw,124px)/1.04 var(--disp);letter-spacing:-.022em;transition:transform .6s var(--ease),color .3s;display:block;max-width:15ch}
+.nextb .nx-d{font:400 clamp(18px,1.8vw,21px)/1.5 var(--read);color:var(--mut);max-width:48ch}
+@media(hover:hover){.nextb:hover .nx-t{transform:translateX(14px);color:var(--blu)}}
+.nextb:focus-visible{outline:3px solid var(--red);outline-offset:-6px}
+/* ---------- cititul ---------- */
+#rprog{position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--yel);transform-origin:left;transform:scaleX(0);pointer-events:none}
+.rt{display:flex;align-items:center;gap:8px;font:600 15px var(--ui);opacity:.85;margin:0 0 4px}
+.rt svg{width:18px;height:18px}
+@media(min-width:961px){.sec>h2{position:sticky;top:96px;align-self:start}}
+
+.dh .rt{font-size:15px}
+.facts li{display:block}.facts b{display:block;margin-bottom:4px}
+
+/* sublinierea trasă de mână sub „fără jargon”: se desenează o dată, apoi rămâne */
+.hl{position:relative;white-space:nowrap}
+.scrib{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.34em;overflow:visible;pointer-events:none}
+.scrib path{fill:none;stroke:var(--yel);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .85s .9s cubic-bezier(.65,0,.35,1) forwards}
+.scrib path+path{stroke-width:4.5;animation-delay:1.55s;animation-duration:.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+#p-acasa>.band:first-child h1{margin-bottom:.5em}
+@media(max-width:600px){.scrib{height:.5em;bottom:-.32em}}
+
+.deeps b,.job b,.pst b{letter-spacing:-.004em}.facts b{letter-spacing:.025em}
+
+/* ---------- fundaluri animate ---------- */
+.has-bg{position:relative;isolation:isolate}
+.bgfx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.has-bg>:not(.bgfx){position:relative;z-index:1}
+/* literele stau doar în dreapta, în jurul telefonului; textul are mereu fundal curat */
+.fx-letters-cv{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 50%,#000 74%);mask-image:linear-gradient(90deg,transparent 0,transparent 50%,#000 74%)}
+@media(max-width:860px){.fx-letters-cv{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 56%,#000 72%);mask-image:linear-gradient(180deg,transparent 0,transparent 56%,#000 72%)}}
+.fx-head::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0,color-mix(in srgb,var(--bg) 85%,transparent) 46%,transparent 88%)}
+@media(max-width:767px){.fx-dots-cv,.fx-head::after{display:none}}
+/* confetti la răspuns corect */
+.pt{position:fixed;width:7px;height:7px;border-radius:2px;pointer-events:none;z-index:70}
+</style>
 <script>
 {
 const ico={
@@ -1167,5 +1493,297 @@ try{
 }catch(_){st.fail=true;mount()}
 </script>
 
+<script>
+/* v2: cititul și mișcarea.
+   Partea 1 merge mereu: rândul mare de cuvinte, „Citește în continuare”, bara de progres, timpul de citit.
+   Partea 2 (animațiile) folosește GSAP + ScrollTrigger + SplitText + Lenis de pe CDN. Dacă nu se încarcă,
+   sau dacă omul a ales „reduce motion”, site-ul rămâne complet, doar fără mișcare.
+   Efectele din React Bits (Letter Glitch, Dot Grid, ScrollReveal, ScrollVelocity, CountUp) și din Kokonut UI (Particle Button)
+   sunt rescrise aici în JS simplu,
+   pentru că site-ul nu folosește React. */
+(()=>{
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const root=document.documentElement;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const unwait=()=>root.classList.remove("v2-wait");
+const A=window.AIPB||{G:{},C:{}};
+
+/* ---------- partea 1: mereu ---------- */
+/* ---------- fundaluri (inspirate din React Bits, rescrise în canvas 2D) ----------
+   Ales după dezbaterea cu 20 de agenți:
+   - Acasă: Letter Glitch, doar în dreapta (pe mobil doar jos, lângă telefon), niciodată în spatele textului.
+     Se mișcă doar ~5 secunde la intrare, cât „se scriu” câteva cuvinte reale, apoi stă. După aceea reacționează
+     numai la mouse sau la o atingere, deci nu e mișcare care rulează la nesfârșit.
+   - Paginile interioare: Dot Grid discret, doar pe calculator, doar când miști mouse-ul.
+   Totul se oprește când nu e pe ecran sau când tabul e ascuns; cu „reduce motion” se desenează un cadru static. */
+const FX=(()=>{
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  const dark=matchMedia("(prefers-color-scheme: dark)");
+  const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":dark.matches};
+  const WORDS=["învăț","mâine","telefon","următorul","cuvânt","ghicește","deci","pisica","umbrela","pentru"];
+  const KINDS={
+    letters:{
+      setup(S){const fs=S.W<600?13:15;S.fs=fs;S.cw=Math.round(fs*.8);S.ch=Math.round(fs*1.5);S.cols=Math.ceil(S.W/S.cw);S.rows=Math.ceil(S.H/S.ch);
+        S.A="aăâbcdefghiîjklmnoprsștțuvz";S.al=isDark()?[.04,.06,.08,.11]:[.06,.085,.11,.15];
+        S.cells=Array.from({length:S.cols*S.rows},()=>({ch:S.A[Math.random()*S.A.length|0],a:Math.random()*4|0,hot:0,w:0}));
+        /* cuvintele care „se scriu”: în zona vizibilă (dreapta pe calculator, jos pe mobil) */
+        const mob=S.W<860;const c0=mob?1:Math.ceil(S.cols*.6),c1=S.cols-2,r0=mob?Math.ceil(S.rows*.68):2,r1=S.rows-2;
+        S.plan=[];const used=new Set();let k=0;
+        for(const w of WORDS){if(S.plan.length>=(mob?2:4))break;const span=c1-c0-w.length;if(span<1)continue;
+          for(let tries=0;tries<12;tries++){const r=r0+(Math.random()*(r1-r0+1)|0);if(used.has(r)||used.has(r-1)||used.has(r+1))continue;
+            used.add(r);S.plan.push({w,r,c:c0+(Math.random()*span|0),t0:500+k*850});k++;break}}
+        S.intro=0;S.ctx=null},
+      paint(S,c,i){const x=(i%S.cols)*S.cw,y=(i/S.cols|0)*S.ch,k=S.cells[i];c.clearRect(x,y,S.cw,S.ch);
+        c.fillStyle=k.hot>0?`rgba(255,212,59,${(.3+k.hot*.6).toFixed(2)})`:k.w?`rgba(255,212,59,${k.w.toFixed(2)})`:`rgba(255,255,255,${S.al[k.a]})`;
+        c.fillText(k.ch,x+1,y+3)},
+      all(S,c){c.clearRect(0,0,S.W,S.H);c.font=`600 ${S.fs}px Inter,system-ui,sans-serif`;c.textBaseline="top";for(let i=0;i<S.cells.length;i++)KINDS.letters.paint(S,c,i)},
+      /* întoarce true cât timp mai are ceva de animat */
+      step(S,c,dt){const L=KINDS.letters;c.font=`600 ${S.fs}px Inter,system-ui,sans-serif`;c.textBaseline="top";let busy=false;
+        if(S.intro<5000){S.intro+=dt;busy=true;const ease=Math.max(0,1-S.intro/5000);
+          const n=Math.max(1,S.cells.length*.01*ease|0);
+          for(let j=0;j<n;j++){const i=Math.random()*S.cells.length|0,k=S.cells[i];if(k.w)continue;k.ch=S.A[Math.random()*S.A.length|0];k.a=Math.random()*4|0;L.paint(S,c,i)}
+          for(const p of S.plan){const n2=Math.min(p.w.length,Math.floor((S.intro-p.t0)/95));for(let q=0;q<n2;q++){const i=p.r*S.cols+p.c+q,k=S.cells[i];if(!k||k.w)continue;k.ch=p.w[q];k.w=.55;k.hot=.6;L.paint(S,c,i)}}}
+        for(let i=0;i<S.cells.length;i++){const k=S.cells[i];if(k.hot>0){k.hot=Math.max(0,k.hot-.09);busy=true;L.paint(S,c,i)}}
+        return busy},
+      stir(S,c,x,y){const L=KINDS.letters,cx=x/S.cw|0,cy=y/S.ch|0;c.font=`600 ${S.fs}px Inter,system-ui,sans-serif`;c.textBaseline="top";
+        for(let dy=-3;dy<=3;dy++)for(let dx=-4;dx<=4;dx++){const X=cx+dx,Y=cy+dy;if(X<0||Y<0||X>=S.cols||Y>=S.rows)continue;
+          if(Math.random()<.22){const i=Y*S.cols+X,k=S.cells[i];if(!k.w)k.ch=S.A[Math.random()*S.A.length|0];k.hot=Math.max(k.hot,1-Math.hypot(dx,dy)/5);L.paint(S,c,i)}}}
+    },
+    dots:{
+      setup(S){const g=28;S.g=g;S.d=[];for(let y=g/2;y<S.H+g;y+=g)for(let x=g/2;x<S.W+g;x+=g)S.d.push({x,y,ox:0,oy:0,h:0});
+        S.base=isDark()?"rgba(238,240,255,.10)":"rgba(17,19,43,.10)";S.hot=isDark()?"127,140,255":"43,60,255"},
+      all(S,c){KINDS.dots.draw(S,c)},
+      draw(S,c){c.clearRect(0,0,S.W,S.H);c.fillStyle=S.base;c.beginPath();
+        for(const p of S.d)if(p.h<=.05){c.moveTo(p.x+p.ox+1.5,p.y+p.oy);c.arc(p.x+p.ox,p.y+p.oy,1.5,0,6.283)}c.fill();
+        for(const p of S.d)if(p.h>.05){c.fillStyle=`rgba(${S.hot},${(.15+p.h*.45).toFixed(2)})`;c.beginPath();c.arc(p.x+p.ox,p.y+p.oy,1.5+p.h*1.6,0,6.283);c.fill()}},
+      step(S,c){const R=100;let busy=false;
+        for(const p of S.d){let tx=0,ty=0,h=0;
+          if(S.m.in){const dx=p.x-S.m.x,dy=p.y-S.m.y,d=Math.hypot(dx,dy);if(d<R&&d>0){const f=1-d/R;tx=dx/d*f*f*12;ty=dy/d*f*f*12;h=f}}
+          p.ox+=(tx-p.ox)*.16;p.oy+=(ty-p.oy)*.16;p.h+=(h-p.h)*.2;
+          if(Math.abs(tx-p.ox)>.05||Math.abs(ty-p.oy)>.05||Math.abs(h-p.h)>.01)busy=true}
+        KINDS.dots.draw(S,c);return busy||S.m.in}
+    }
+  };
+  const mount=(host,kind,opt={})=>{
+    if(!host||host.querySelector(":scope>.bgfx"))return;
+    const K=KINDS[kind];if(!K)return;
+    const cv=document.createElement("canvas");cv.className="bgfx fx-"+kind+"-cv";cv.setAttribute("aria-hidden","true");
+    host.prepend(cv);host.classList.add("has-bg");
+    const c=cv.getContext("2d");const S={W:0,H:0,m:{x:-1e4,y:-1e4,in:false}};
+    let timer=0,raf=0,vis=false,lastW=0,lastH=0,lastDpr=0,lastDark=null,last=0;
+    const still=()=>reduce.matches;
+    const size=(force)=>{const r=host.getBoundingClientRect();if(!r.width||!r.height)return false;const dpr=Math.min(window.devicePixelRatio||1,1.5);
+      const W=Math.round(r.width),H=Math.round(r.height),dk=isDark();
+      if(!force&&W===lastW&&H===lastH&&dpr===lastDpr&&dk===lastDark)return true;
+      lastW=W;lastH=H;lastDpr=dpr;lastDark=dk;S.W=W;S.H=H;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);c.setTransform(dpr,0,0,dpr,0,0);
+      K.setup(S);if(still()&&K===KINDS.letters){S.intro=5000;for(const p of S.plan)for(let q=0;q<p.w.length;q++){const k=S.cells[p.r*S.cols+p.c+q];if(k){k.ch=p.w[q];k.w=.55}}}
+      K.all(S,c);return true};
+    const tick=()=>{timer=0;raf=0;if(!vis||document.hidden||still())return;const now=performance.now(),dt=Math.min(120,now-(last||now));last=now;
+      if(K.step(S,c,dt))schedule()};
+    /* literele se schimbă la 70 ms (nu au nevoie de 60 de cadre pe secundă), punctele urmăresc mouse-ul cadru cu cadru */
+    const schedule=()=>{if(timer||raf)return;if(kind==="letters")timer=setTimeout(tick,70);else raf=requestAnimationFrame(tick)};
+    const wake=()=>{if(vis&&!document.hidden&&!still()){last=0;schedule()}};
+    new IntersectionObserver(e=>{vis=e[0].isIntersecting;wake()}).observe(host);
+    new ResizeObserver(()=>{if(size(false))wake()}).observe(host);
+    document.addEventListener("visibilitychange",wake);
+    dark.addEventListener("change",()=>{size(true);wake()});
+    reduce.addEventListener("change",()=>{size(true);wake()});
+    const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+    host.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const [x,y]=at(e);S.m.x=x;S.m.y=y;S.m.in=true;if(K.stir&&Math.random()<.5)K.stir(S,c,x,y);wake()},{passive:true});
+    host.addEventListener("pointerleave",()=>{S.m.in=false;S.m.x=S.m.y=-1e4;wake()});
+    /* pe telefon: doar o atingere reală (nu începutul unui scroll) amestecă literele */
+    let down=null;
+    host.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;down={x:e.clientX,y:e.clientY,t:performance.now()}},{passive:true});
+    host.addEventListener("pointerup",e=>{if(!down||!K.stir)return;const d=Math.hypot(e.clientX-down.x,e.clientY-down.y),dt=performance.now()-down.t;down=null;
+      if(d<10&&dt<250&&!e.target.closest("a,button,input,label,.phone")){const [x,y]=at(e);K.stir(S,c,x,y);wake()}},{passive:true});
+    host.addEventListener("pointercancel",()=>down=null);
+    size(true);
+  };
+  return{mount}
+})();
+
+/* unde stau fundalurile (rezultatul dezbaterii): literele pe Acasă, punctele în primele secțiuni de pe paginile principale, doar pe calculator */
+const RMOT=RM;
+const HEADS=["cum-functioneaza","inteligent","siguranta","cariere","carti"];
+const desk=matchMedia("(hover:hover) and (pointer:fine)");
+const mountFx=pg=>{
+  if(pg.id==="p-acasa")FX.mount($(".band",pg),"letters");
+  if(desk.matches&&HEADS.includes(pg.id.slice(2))){const h=$(".band",pg);FX.mount(h,"dots");h.classList.add("fx-head")}
+};
+/* Particle Button (Kokonut UI): confetti mic când nimerești, la joc și la „Real sau suspect?” (o singură dată pe întrebare) */
+const burst=el=>{if(RMOT||!el)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cols=["#ffd43b","#e8392a","#2b3cff"];
+  for(let i=0;i<12;i++){const p=document.createElement("i");p.className="pt";p.setAttribute("aria-hidden","true");p.style.left=cx+"px";p.style.top=cy+"px";p.style.background=cols[i%3];document.body.appendChild(p);
+    const a=Math.PI*2*i/12+Math.random()*.4,d=38+Math.random()*40;
+    const an=p.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:`translate(calc(-50% + ${(Math.cos(a)*d).toFixed(1)}px),calc(-50% + ${(Math.sin(a)*d).toFixed(1)}px)) rotate(${Math.random()*240|0}deg) scale(.3)`,opacity:0}],{duration:480+Math.random()*160,easing:"cubic-bezier(.2,.8,.2,1)"});
+    an.onfinish=()=>p.remove();an.oncancel=()=>p.remove()}};
+document.addEventListener("click",e=>{const b=e.target.closest("#g-opts button,#quiz button");if(!b)return;
+  setTimeout(()=>{if(b.closest("#g-opts")){const m=$("#g-msg");if(b.classList.contains("pick")&&m&&m.textContent.startsWith("Exact"))burst(b)}
+    else{const box=$("#qz"+b.dataset.k);if(box&&box.classList.contains("ok")&&!box.dataset.burst){box.dataset.burst="1";burst(b)}}},0)});
+
+/* banda „Îl folosești deja, zilnic”: rândul mare de cuvinte (decorativ, ascuns pentru cititoarele de ecran) */
+const yb=$("#p-acasa .yband .wrap");
+if(yb&&!$(".marq",yb)){
+  const W=["TikTok","Filtre foto","Traducere","Spam","Tastatură","YouTube"];
+  const row=W.map((w,i)=>`<span>${i%2?`<i>${w}</i>`:w}</span>`).join("");
+  const m=document.createElement("div");m.className="marq";m.setAttribute("aria-hidden","true");
+  m.innerHTML=`<div class="mtrack">${row}${row}</div>`;yb.prepend(m);
+}
+
+/* titlurile paginilor, folosite la „Citește în continuare” și la tranziție */
+const MAIN={"acasa":["Ce e AI","Jocul, ce este AI și ce nu este, și unde îl folosești deja."],
+"cum-functioneaza":["Cum funcționează","Trei idei și ai înțeles 80% din ce se întâmplă în spatele unui chatbot."],
+"inteligent":["Folosește-l inteligent","Replici care transformă un chatbot într-un profesor răbdător, nu într-o mașină de copiat."],
+"siguranta":["Siguranță","Halucinații, deepfake-uri și ce nu pui niciodată într-un chatbot."],
+"cariere":["Cariere","Ce meserii folosesc deja AI și drumul pas cu pas până la ele."],
+"profesori":["Pentru profesori","Lecții gata de folosit la clasă, cu fișe pentru elevi."],
+"carti":["Cărți despre AI","Opt cărți esențiale, cu rezumate și ideile cele mai importante."],
+"progres":["Progresul tău",""],"confidentialitate":["Confidențialitate",""]};
+const ORDER=["acasa","cum-functioneaza","inteligent","siguranta","cariere","carti","acasa"];
+const lc=s=>s.replace(/^./,c=>c.toLowerCase());
+const titleFor=h=>{h=h.replace(/^#/,"");if(MAIN[h])return MAIN[h][0];
+  if(A.G&&A.G[h])return A.G[h].t;const c=h.match(/^cariera-(.+)$/);if(c&&A.C&&A.C[c[1]])return "Cariera de "+lc(A.C[c[1]].t);return ""};
+const nextFor=pg=>{
+  if(pg.id==="p-detaliu"){const h=location.hash.slice(1);
+    if(A.G&&A.G[h]){const k=Object.keys(A.G),n=k[(k.indexOf(h)+1)%k.length];return["Următorul ghid","#"+n,A.G[n].t,A.G[n].sh]}
+    const c=h.match(/^cariera-(.+)$/);if(c&&A.C&&A.C[c[1]]){const k=Object.keys(A.C),n=k[(k.indexOf(c[1])+1)%k.length];return["Următoarea carieră","#cariera-"+n,"Cariera de "+lc(A.C[n].t),A.C[n].sh]}
+    return null}
+  const id=pg.id.slice(2);if(id==="profesori")return["Citește în continuare","#carti",...MAIN.carti];
+  const i=ORDER.indexOf(id);if(i<0||i===ORDER.length-1)return null;const n=ORDER[i+1];
+  return[n==="acasa"?"Înapoi la început":"Citește în continuare","#"+n,...MAIN[n]]};
+const addNext=pg=>{if(!pg||$(".nextb",pg))return;const n=nextFor(pg);if(!n)return;
+  const a=document.createElement("a");a.className="nextb";a.href=n[1];
+  a.innerHTML=`<div class="wrap"><span class="nx-l">${n[0]}</span><span class="nx-t">${n[2]}</span>${n[3]?`<span class="nx-d">${n[3]}</span>`:""}</div>`;
+  pg.appendChild(a)};
+
+/* timpul de citit pe paginile de ghid și de carieră */
+const addTime=pg=>{if(pg.id!=="p-detaliu"||$(".rt",pg))return;const dh=$(".dh .wrap>div",pg),body=$(".dh+.band",pg);if(!dh||!body)return;
+  const n=(body.textContent.trim().split(/\s+/).length+(dh.textContent.split(/\s+/).length));const m=Math.max(1,Math.ceil(n/180));
+  const p=document.createElement("p");p.className="rt";
+  p.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${m===1?"Un minut":m+" minute"} de citit`;
+  const h=$("h1",dh);if(h)h.before(p)};
+
+/* bara galbenă de sub meniu arată cât ai citit din pagină */
+const hdr=$("header");let bar=null;
+if(hdr){bar=document.createElement("div");bar.id="rprog";bar.setAttribute("aria-hidden","true");hdr.appendChild(bar)}
+let tick=false;
+const prog=()=>{tick=false;if(!bar)return;const H=document.documentElement.scrollHeight-innerHeight;
+  const long=H>innerHeight*1.2;bar.style.transform=`scaleX(${long?Math.min(1,Math.max(0,scrollY/H)):0})`};
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(prog)}},{passive:true});
+addEventListener("resize",prog);
+
+const prep=()=>{const pg=$(".page.on");if(!pg)return;addNext(pg);addTime(pg);try{mountFx(pg)}catch(_){}prog()};
+const mo0=new MutationObserver(prep);
+for(const pg of $$(".page"))mo0.observe(pg,{attributes:true,attributeFilter:["class"]});
+const det0=$("#p-detaliu");if(det0)mo0.observe(det0,{childList:true});
+prep();
+
+if(RM){unwait();return}
+
+/* ---------- partea 2: animațiile ---------- */
+const CDN="https://cdn.jsdelivr.net/npm/";
+const load=src=>new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+load(CDN+"gsap@3.15.1/dist/gsap.min.js")
+ .then(()=>Promise.all([load(CDN+"gsap@3.15.1/dist/ScrollTrigger.min.js"),load(CDN+"gsap@3.15.1/dist/SplitText.min.js"),load(CDN+"lenis@1.3.30/dist/lenis.min.js").then(()=>{const l=document.createElement("link");l.rel="stylesheet";l.href=CDN+"lenis@1.3.30/dist/lenis.css";document.head.appendChild(l)}).catch(()=>null)]))
+ .then(init).catch(unwait);
+
+function init(){
+  const {gsap,ScrollTrigger,SplitText}=window;
+  if(!gsap||!ScrollTrigger||!SplitText){unwait();return}
+  gsap.registerPlugin(ScrollTrigger,SplitText);
+  
+  /* Lenis: derulare lină, legată de ceasul GSAP */
+  let lenis=null;
+  if(window.Lenis){try{lenis=new Lenis({lerp:.12,smoothWheel:true});lenis.on("scroll",ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}catch(_){lenis=null}}
+  const toTop=()=>{if(lenis)lenis.scrollTo(0,{immediate:true,force:true})};
+
+  /* indicatorul galben din meniu */
+  const nav=$("header nav");let ind=null;
+  if(nav){ind=document.createElement("span");ind.id="navind";ind.setAttribute("aria-hidden","true");nav.prepend(ind);root.classList.add("js-ind")}
+  const moveInd=instant=>{if(!ind)return;const a=$("a[aria-current=page]",nav);
+    if(!a){gsap.to(ind,{width:0,duration:instant?0:.3});return}
+    const p={x:a.offsetLeft+10,width:a.offsetWidth-20};
+    if(instant)gsap.set(ind,p);else gsap.to(ind,{...p,duration:.55,ease:"expo.out"})};
+
+  /* intrarea de pe Acasă, o singură dată, la prima încărcare: titlul, apoi textul, apoi telefonul */
+  let entered=false;const splits=[];
+  const enter=hero=>{
+    const h=$("h1",hero);
+    if(h)splits.push(SplitText.create(h,{type:"lines",autoSplit:true,onSplit:self=>gsap.from(self.lines,{y:36,opacity:0,duration:1,ease:"expo.out",stagger:.09,delay:.05})}));
+    gsap.from($$(".hero>div:first-child>:not(h1)",hero),{y:18,opacity:0,duration:.9,ease:"expo.out",stagger:.06,delay:.35});
+    gsap.from($(".phone",hero),{y:60,rotate:6,opacity:0,duration:1.2,ease:"expo.out",delay:.25});
+  };
+
+  /* ScrollReveal (React Bits): o frază mare se „aprinde” cuvânt cu cuvânt pe măsură ce derulezi */
+  const reveal=el=>splits.push(SplitText.create(el,{type:"words",autoSplit:true,
+    onSplit:self=>gsap.fromTo(self.words,{opacity:.14},{opacity:1,ease:"none",stagger:.06,scrollTrigger:{trigger:el,start:"top 82%",end:"bottom 42%",scrub:true}})}));
+
+  /* povestea: răspunsul chatbotului se scrie cuvânt cu cuvânt cât timp derulezi */
+  const story=sec=>{
+    const pin=$(".story-pin",sec),words=$$(".sw",sec),sets=$$(".sset",sec);if(!pin||!sets.length)return;
+    sec.classList.add("st-on");
+    const tl=gsap.timeline({defaults:{ease:"power2.out"},scrollTrigger:{trigger:pin,start:()=>"top "+(hdr?hdr.offsetHeight:0),end:()=>"+="+Math.round(sets.length*innerHeight*.45),pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true}});
+    sets.forEach((s,k)=>{
+      tl.to(s,{opacity:1,duration:.2})
+        .fromTo($$("i",s),{scaleX:0},{scaleX:1,duration:.55,stagger:.07},"<")
+        .fromTo($(".srow.top",s),{scale:1},{scale:1.04,duration:.15,yoyo:true,repeat:1})
+        .to(words[k],{opacity:1,duration:.2},"<")
+        .to({},{duration:.3});
+      if(k<sets.length-1)tl.to(s,{opacity:0,duration:.15});
+    });
+    return()=>sec.classList.remove("st-on")};
+
+  /* ScrollVelocity (React Bits) */
+  const marquee=(track,cleanups)=>{
+    let x=0,dir=-1,on=false;
+    const st=ScrollTrigger.create({trigger:track,start:"top bottom",end:"bottom top",onToggle:s=>on=s.isActive});
+    const tk=(t,dt)=>{if(!on)return;const v=lenis?lenis.velocity:0;if(Math.abs(v)>.3)dir=v>0?-1:1;
+      x+=dir*(40+Math.min(Math.abs(v)*18,700))*Math.min(dt,50)/1000;const W=track.scrollWidth/2;if(W){if(x<=-W)x+=W;if(x>0)x-=W}
+      gsap.set(track,{x})};
+    gsap.ticker.add(tk);cleanups.push(()=>{gsap.ticker.remove(tk);st.kill();gsap.set(track,{x:0})})};
+
+  /* CountUp (React Bits) */
+  const countUp=(el,cleanups)=>{const final=el.textContent,m=final.match(/^(\d+)(.*)$/);if(!m)return;
+    const o={v:0},n=+m[1];el.setAttribute("aria-label",final);
+    const tw=gsap.to(o,{v:n,duration:1.6,ease:"power3.out",paused:true,onUpdate:()=>el.textContent=Math.round(o.v)+m[2]});
+    el.textContent="0"+m[2];
+    const st=ScrollTrigger.create({trigger:el,start:"top 80%",once:true,onEnter:()=>tw.play()});
+    cleanups.push(()=>{tw.kill();st.kill();el.textContent=final})};
+
+  const grow=el=>gsap.fromTo(el,{"--grow":0},{"--grow":1,ease:"none",scrollTrigger:{trigger:el,start:"top 78%",end:"bottom 55%",scrub:.6}});
+
+  let ctx=null,cleanups=[],lastKey=null;
+  const pageFx=pg=>{
+    if(pg.id==="p-acasa"){
+      if(!entered){entered=true;enter($(".band",pg))}
+      const say=$(".story-say",pg);if(say)reveal(say);
+      const st=$(".story",pg);if(st)cleanups.push(story(st)||(()=>{}));
+      const tr=$(".mtrack",pg);if(tr)marquee(tr,cleanups);
+    }
+    const big=$(".big",pg);if(big)countUp(big,cleanups);
+    for(const el of $$(".ages,.tl",pg))grow(el);
+  };
+  const activate=()=>{
+    const pg=$(".page.on");if(!pg)return;
+    prep();
+    const key=location.hash+"|"+pg.id;
+    if(key===lastKey)return;lastKey=key;
+    for(const f of cleanups)try{f()}catch(_){}
+    while(splits.length){const sp=splits.pop();try{sp.revert()}catch(_){}}
+    cleanups=[];if(ctx)ctx.revert();
+    toTop();
+    ctx=gsap.context(()=>pageFx(pg),pg);
+    moveInd(false);
+    requestAnimationFrame(()=>{ScrollTrigger.refresh();unwait()});
+  };
+  const mo=new MutationObserver(activate);
+  for(const pg of $$(".page"))mo.observe(pg,{attributes:true,attributeFilter:["class"]});
+  if(det0)mo.observe(det0,{childList:true});
+  activate();moveInd(true);
+  addEventListener("resize",()=>moveInd(true));
+  if(document.fonts)document.fonts.ready.then(()=>{moveInd(true);ScrollTrigger.refresh()});
+}
+})();
+</script>
 </body>
 </html>
