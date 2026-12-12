@@ -718,8 +718,8 @@ footer{background:#11132b;color:#cfd2f0;font-size:15px}
 <footer class="band"><div class="wrap">
 <p style="color:#fff;font-weight:800;margin-bottom:4px">AI, pe bune</p>
 <p style="margin:0">Scris de un tânăr, pentru tineri. Versiunea 0.1, în lucru: urmează mituri, istoric, interviuri și mai multe jocuri.</p>
-<p style="margin:12px 0 0;font-size:15px"><a href="#profesori" style="color:#fff;font-weight:700">Pentru profesori</a> · <a href="#carti" style="color:#fff;font-weight:700">Cărți despre AI</a> · <a href="https://www.instagram.com/ai.pe.bune/" style="color:#ffd43b;font-weight:700">Instagram @ai.pe.bune</a></p>
-<p style="margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);font-size:14px"><a href="#confidentialitate" style="color:#fff;font-weight:700">Confidențialitate</a> · © 2026 AI, pe bune. Toate drepturile rezervate. Textele, codul, jocurile și logo-ul nu pot fi copiate sau republicate fără acord.</p>
+<p class="flinks"><a href="#profesori" style="color:#fff;font-weight:700">Pentru profesori</a> <a href="#carti" style="color:#fff;font-weight:700">Cărți despre AI</a> <a href="https://www.instagram.com/ai.pe.bune/" style="color:#ffd43b;font-weight:700">Instagram @ai.pe.bune</a></p>
+<p style="margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);font-size:14px"><a href="#confidentialitate" style="color:#fff;font-weight:700;margin-right:18px">Confidențialitate</a> © 2026 AI, pe bune. Toate drepturile rezervate. Textele, codul, jocurile și logo-ul nu pot fi copiate sau republicate fără acord.</p>
 </div></footer>
 
 <style>
@@ -1085,8 +1085,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 /* literele stau doar în dreapta, în jurul telefonului; textul are mereu fundal curat */
 .fx-letters-cv{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 50%,#000 74%);mask-image:linear-gradient(90deg,transparent 0,transparent 50%,#000 74%)}
 @media(max-width:860px){.fx-letters-cv{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 56%,#000 72%);mask-image:linear-gradient(180deg,transparent 0,transparent 56%,#000 72%)}}
-.fx-head::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0,color-mix(in srgb,var(--bg) 85%,transparent) 46%,transparent 88%)}
-@media(max-width:767px){.fx-dots-cv,.fx-head::after{display:none}}
 /* confetti la răspuns corect */
 .pt{position:fixed;width:7px;height:7px;border-radius:2px;pointer-events:none;z-index:70}
 
@@ -1095,6 +1093,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 :root[data-theme=dark]{--bg:#0d0f2a;--ink:#eef0ff;--mut:#b4b8dc;--blu:#7f8cff;--bluf:#1a2190;--red:#ff6a5c;--card:#161a3e;--line:#2c3068;--key:#22265a;--tray:#151838;--keysh:#0a0c22;--bub:#3443e0;--redt:#ff8a7a;--mark:color-mix(in srgb,#ffd43b 30%,transparent)}
 
 .story-end{height:1px}
+
+/* fără tic-uri de „site generat”: fără bară colorată în stânga, fără iconițe puse pe rând */
+.verdict{border-left:0;border-top:3px solid var(--ink,currentColor);padding:14px 0 0}
+.verdict p b{font-size:1.08em}
+.job svg{display:none}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 24px;margin:14px 0 0;font-size:15px}
+.dh .rt{margin:14px 0 0;font:600 14px var(--ui);opacity:.8}
 </style>
 <script>
 {
@@ -1310,7 +1315,7 @@ window.addEventListener("hashchange",show);
 
 /* copiere șabloane */
 document.addEventListener("click",e=>{const b=e.target.closest(".cp");if(!b)return;const box=b.closest(".tpl,.code"),t=box.querySelector("pre").textContent;
-const done=ok=>{b.textContent=ok?"Copiat ✓":"Selectează și copiază manual";if(ok&&box.classList.contains("tpl"))P.flag("prompt");setTimeout(()=>b.textContent="Copiază",1800)};
+const done=ok=>{b.textContent=ok?"Copiat":"Selectează și copiază manual";if(ok&&box.classList.contains("tpl"))P.flag("prompt");setTimeout(()=>b.textContent="Copiază",1800)};
 try{navigator.clipboard.writeText(t).then(()=>done(true),()=>done(false))}catch(_){done(false)}});
 
 /* temperatura (ghidul despre modele de limbaj) */
@@ -1528,7 +1533,7 @@ try{
    Partea 1 merge mereu: rândul mare de cuvinte, „Citește în continuare”, bara de progres, timpul de citit.
    Partea 2 (animațiile) folosește GSAP + ScrollTrigger + SplitText + Lenis de pe CDN. Dacă nu se încarcă,
    sau dacă omul a ales „reduce motion”, site-ul rămâne complet, doar fără mișcare.
-   Efectele din React Bits (Letter Glitch, Dot Grid, ScrollReveal, ScrollVelocity, CountUp) și din Kokonut UI (Particle Button)
+   Efectele din React Bits (Letter Glitch, ScrollVelocity, CountUp) și din Kokonut UI (Particle Button)
    sunt rescrise aici în JS simplu,
    pentru că site-ul nu folosește React. */
 (()=>{
@@ -1544,7 +1549,6 @@ const A=window.AIPB||{G:{},C:{}};
    - Acasă: Letter Glitch, doar în dreapta (pe mobil doar jos, lângă telefon), niciodată în spatele textului.
      Se mișcă doar ~5 secunde la intrare, cât „se scriu” câteva cuvinte reale, apoi stă. După aceea reacționează
      numai la mouse sau la o atingere, deci nu e mișcare care rulează la nesfârșit.
-   - Paginile interioare: Dot Grid discret, doar pe calculator, doar când miști mouse-ul.
    Totul se oprește când nu e pe ecran sau când tabul e ascuns; cu „reduce motion” se desenează un cadru static. */
 const FX=(()=>{
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
@@ -1578,20 +1582,6 @@ const FX=(()=>{
       stir(S,c,x,y){const L=KINDS.letters,cx=x/S.cw|0,cy=y/S.ch|0;c.font=`600 ${S.fs}px Inter,system-ui,sans-serif`;c.textBaseline="top";
         for(let dy=-3;dy<=3;dy++)for(let dx=-4;dx<=4;dx++){const X=cx+dx,Y=cy+dy;if(X<0||Y<0||X>=S.cols||Y>=S.rows)continue;
           if(Math.random()<.22){const i=Y*S.cols+X,k=S.cells[i];if(!k.w)k.ch=S.A[Math.random()*S.A.length|0];k.hot=Math.max(k.hot,1-Math.hypot(dx,dy)/5);L.paint(S,c,i)}}}
-    },
-    dots:{
-      setup(S){const g=28;S.g=g;S.d=[];for(let y=g/2;y<S.H+g;y+=g)for(let x=g/2;x<S.W+g;x+=g)S.d.push({x,y,ox:0,oy:0,h:0});
-        S.base=isDark()?"rgba(238,240,255,.10)":"rgba(17,19,43,.10)";S.hot=isDark()?"127,140,255":"43,60,255"},
-      all(S,c){KINDS.dots.draw(S,c)},
-      draw(S,c){c.clearRect(0,0,S.W,S.H);c.fillStyle=S.base;c.beginPath();
-        for(const p of S.d)if(p.h<=.05){c.moveTo(p.x+p.ox+1.5,p.y+p.oy);c.arc(p.x+p.ox,p.y+p.oy,1.5,0,6.283)}c.fill();
-        for(const p of S.d)if(p.h>.05){c.fillStyle=`rgba(${S.hot},${(.15+p.h*.45).toFixed(2)})`;c.beginPath();c.arc(p.x+p.ox,p.y+p.oy,1.5+p.h*1.6,0,6.283);c.fill()}},
-      step(S,c){const R=100;let busy=false;
-        for(const p of S.d){let tx=0,ty=0,h=0;
-          if(S.m.in){const dx=p.x-S.m.x,dy=p.y-S.m.y,d=Math.hypot(dx,dy);if(d<R&&d>0){const f=1-d/R;tx=dx/d*f*f*12;ty=dy/d*f*f*12;h=f}}
-          p.ox+=(tx-p.ox)*.16;p.oy+=(ty-p.oy)*.16;p.h+=(h-p.h)*.2;
-          if(Math.abs(tx-p.ox)>.05||Math.abs(ty-p.oy)>.05||Math.abs(h-p.h)>.01)busy=true}
-        KINDS.dots.draw(S,c);return busy||S.m.in}
     }
   };
   const mount=(host,kind,opt={})=>{
@@ -1632,13 +1622,10 @@ const FX=(()=>{
   return{mount}
 })();
 
-/* unde stau fundalurile (rezultatul dezbaterii): literele pe Acasă, punctele în primele secțiuni de pe paginile principale, doar pe calculator */
+/* fundalul cu litere stă doar pe Acasă */
 const RMOT=RM;
-const HEADS=["cum-functioneaza","inteligent","siguranta","cariere","carti"];
-const desk=matchMedia("(hover:hover) and (pointer:fine)");
 const mountFx=pg=>{
   if(pg.id==="p-acasa")FX.mount($(".band",pg),"letters");
-  if(desk.matches&&HEADS.includes(pg.id.slice(2))){const h=$(".band",pg);FX.mount(h,"dots");h.classList.add("fx-head")}
 };
 /* Particle Button (Kokonut UI): confetti mic când nimerești, la joc și la „Real sau suspect?” (o singură dată pe întrebare) */
 const burst=el=>{if(RMOT||!el)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cols=["#ffd43b","#e8392a","#2b3cff"];
@@ -1689,8 +1676,8 @@ const addNext=pg=>{if(!pg||$(".nextb",pg))return;const n=nextFor(pg);if(!n)retur
 const addTime=pg=>{if(pg.id!=="p-detaliu"||$(".rt",pg))return;const dh=$(".dh .wrap>div",pg),body=$(".dh+.band",pg);if(!dh||!body)return;
   const n=(body.textContent.trim().split(/\s+/).length+(dh.textContent.split(/\s+/).length));const m=Math.max(1,Math.ceil(n/180));
   const p=document.createElement("p");p.className="rt";
-  p.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${m===1?"Un minut":m+" minute"} de citit`;
-  const h=$("h1",dh);if(h)h.before(p)};
+  p.textContent=`${m===1?"Un minut":m+" minute"} de citit`;
+  const h=$("h1",dh),lead=h&&h.nextElementSibling;if(lead&&lead.tagName==="P")lead.after(p);else dh.appendChild(p)};
 
 /* bara galbenă de sub meniu arată cât ai citit din pagină */
 const hdr=$("header");let bar=null;
@@ -1752,9 +1739,6 @@ function init(){
     gsap.from($(".phone",hero),{y:60,rotate:6,opacity:0,duration:1.2,ease:"expo.out",delay:.25});
   };
 
-  /* ScrollReveal (React Bits): o frază mare se „aprinde” cuvânt cu cuvânt pe măsură ce derulezi */
-  const reveal=el=>splits.push(SplitText.create(el,{type:"words",autoSplit:true,
-    onSplit:self=>gsap.fromTo(self.words,{opacity:.14},{opacity:1,ease:"none",stagger:.06,scrollTrigger:{trigger:el,start:"top 82%",end:"bottom 42%",scrub:true}})}));
 
   /* povestea: răspunsul chatbotului se scrie cuvânt cu cuvânt cât timp derulezi */
   const story=sec=>{
@@ -1794,7 +1778,6 @@ function init(){
   const pageFx=pg=>{
     if(pg.id==="p-acasa"){
       if(!entered){entered=true;enter($(".band",pg))}
-      const say=$(".story-say",pg);if(say)reveal(say);
       const st=$(".story",pg);if(st)cleanups.push(story(st)||(()=>{}));
       const tr=$(".mtrack",pg);if(tr)marquee(tr,cleanups);
     }
