@@ -5,6 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("v2-wait");setTimeout(()=>document.documentElement.classList.remove("v2-wait"),3000)}</script>
+<script id="intro-head">
+/* Intro „Primul cuvânt”: decide aici, înainte de primul cadru, dacă rulează.
+   Rulează o singură dată pe sesiune, doar pe Acasă, doar fără „reduce motion”. Orice problemă = nu rulează sau se oprește singur. */
+(()=>{const d=document.documentElement;
+const I={pending:false,ran:false,started:false,q:[],done:false,
+  at(f,late){if(this.pending)this.q.push(f);else if(!this.ran||late){try{f()}catch(_){}}},
+  flush(){if(!this.pending)return;this.pending=false;const q=this.q;this.q=[];for(const f of q){try{f()}catch(_){}}},
+  end(){if(this.done)return;this.done=true;try{if(this.stop)this.stop()}catch(_){}
+    d.classList.remove("intro","intro-live","intro-open");const o=document.getElementById("aipb-intro");if(o)o.remove();this.flush()}};
+window.AIPB_INTRO=I;
+try{
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const h=location.hash;if(h&&h!=="#"&&h!=="#acasa")return;
+  if(sessionStorage.getItem("aipb-intro"))return;
+  sessionStorage.setItem("aipb-intro","1");
+  if(sessionStorage.getItem("aipb-intro")!=="1")return;
+}catch(_){return}
+I.pending=true;I.ran=true;d.classList.add("intro");
+/* plasă de siguranță: dacă intro-ul nu pornește în 2,5 s sau nu se termină în 7 s, pagina apare normal */
+setTimeout(()=>{if(!I.started)I.end()},2500);
+setTimeout(()=>I.end(),7000);
+})();
+</script>
+<style id="intro-css">
+/* acoperă pagina din primul cadru, până pornește intro-ul */
+html.intro::after{content:"";position:fixed;inset:0;z-index:2147483000;background:#11132b}
+html.intro.intro-live::after{display:none}
+/* elementele reale pe care aterizează intro-ul: își păstrează locul, dar nu se văd până la predare */
+html.intro header .logo .lg{visibility:hidden}
+html.intro #g-opts button{visibility:hidden}
+html.intro:not(.intro-open) .scrib path{animation-play-state:paused}
+#aipb-intro{position:fixed;inset:0;z-index:2147483001;overflow:hidden}
+#aipb-intro .ii-vis{position:absolute;inset:0;pointer-events:none}
+#aipb-intro .ii-bg,#aipb-intro .ii-win,#aipb-intro .ii-grid{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#aipb-intro .ii-tray{position:absolute;left:50%;width:min(440px,calc(100vw - 48px));margin:0;transform:translateX(-50%);opacity:0}
+#aipb-intro .ii-tray button{position:relative;overflow:hidden;pointer-events:none;color:var(--ink);transition:none;animation:none}
+#aipb-intro .ii-k{will-change:transform}
+#aipb-intro .ii-w{position:relative;display:inline-block;white-space:nowrap}
+#aipb-intro .ii-p{position:absolute;right:8px;top:4px;font:600 11px var(--ui);opacity:.55;font-variant-numeric:tabular-nums}
+#aipb-intro .ii-bar{position:absolute;left:8px;bottom:5px;height:3px;border-radius:2px;background:var(--blu);width:0;transform-origin:left bottom}
+#aipb-intro .ii-k:first-child .ii-bar{background:var(--yel)}
+#aipb-intro .ii-x{position:absolute;left:18%;right:18%;top:50%;height:2px;margin-top:-1px;border-radius:1px;background:#e8392a;transform:scaleX(0);transform-origin:left center}
+#aipb-intro .ii-note{position:absolute;left:0;right:0;max-width:none;margin:0;text-align:center;font:600 12.5px var(--ui);letter-spacing:.01em;color:rgba(255,255,255,.62);opacity:0}
+#aipb-intro .ii-fly{position:fixed;left:0;top:0;font:600 16px var(--ui);line-height:1;color:#fff;transform-origin:0 0;opacity:0;white-space:nowrap}
+#aipb-intro .ii-logo{position:fixed;left:0;top:0;transform-origin:0 0}
+#aipb-intro .ii-logo svg{display:block;width:100%;height:100%;overflow:visible}
+#aipb-intro .ii-skip{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));min-height:40px;padding:0 14px;border:0;border-radius:8px;background:rgba(255,255,255,.1);box-shadow:0 2px 0 rgba(0,0,0,.35);color:#fff;font:600 14px var(--ui);cursor:pointer}
+#aipb-intro .ii-skip:hover{background:rgba(255,255,255,.18)}
+#aipb-intro .ii-skip:active{transform:translateY(2px);box-shadow:none}
+#aipb-intro .ii-skip:focus-visible{outline:3px solid #ffd43b;outline-offset:2px}
+</style>
+
 <title>AI, pe bune</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%232b3cff%22/%3E%3Cg%20transform%3D%22translate%2856%2064%29%20scale%28.78%29%22%3E%3Crect%20x%3D%2236.0%22%20y%3D%2240.0%22%20width%3D%22440.0%22%20height%3D%22340.0%22%20rx%3D%22124.0%22%20fill%3D%22%23ffd43b%22/%3E%3Cpath%20d%3D%22M132.0%20330.0%20C150.0%20410.0%20128.0%20452.0%2080.0%20484.0%20C178.0%20482.0%20246.0%20436.0%20262.0%20330.0%20Z%22%20fill%3D%22%23ffd43b%22/%3E%3Cpath%20d%3D%22M127.16845703125%20305.23699999999997H185.37646484375L194.71533203125%20273.89422656249997H258.42431640625L267.50732421875%20305.23699999999997H327.37841796875L262.77392578125%20114.62176562499997H191.13330078125ZM206.99658203125%20232.95672656249997%20207.50830078125%20231.29364062499997C214.41650390625%20208.26629687499997%20220.81298828125%20186.00653124999997%20227.08154296875%20162.85125781249997C233.22216796875%20186.00653124999997%20239.49072265625%20208.26629687499997%20246.14306640625%20231.29364062499997L246.65478515625%20232.95672656249997Z%22%20fill%3D%22%2311132b%22/%3E%3Cpath%20d%3D%22M384.83154296875%20114.62176562499997H331.61279296875V305.23699999999997H384.83154296875Z%22%20fill%3D%22%2311132b%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="theme-color" content="#2b3cff">
@@ -1777,7 +1829,7 @@ const seen=(el,k)=>{if(!el||el.dataset.seen)return;el.dataset.seen="1";
 const st0=$("#story");if(st0&&!$(".story-end")){const sn=document.createElement("div");sn.className="story-end";sn.setAttribute("aria-hidden","true");st0.after(sn)}
 const badgesFor=pg=>{if(pg.id==="p-acasa")seen($(".story-end"),"story");if(pg.id==="p-carti")flag("books");
   if(pg.id==="p-detaliu"&&location.hash.startsWith("#ghid-"))seen($(".nextb",pg),"end")};
-const prep=()=>{const pg=$(".page.on");if(!pg)return;addNext(pg);addTime(pg);try{mountFx(pg)}catch(_){}try{badgesFor(pg)}catch(_){}prog()};
+const prep=()=>{const pg=$(".page.on");if(!pg)return;addNext(pg);addTime(pg);try{const I=window.AIPB_INTRO;if(I&&I.pending)I.at(()=>mountFx(pg),true);else mountFx(pg)}catch(_){}try{badgesFor(pg)}catch(_){}prog()};
 const mo0=new MutationObserver(prep);
 for(const pg of $$(".page"))mo0.observe(pg,{attributes:true,attributeFilter:["class"]});
 const det0=$("#p-detaliu");if(det0)mo0.observe(det0,{childList:true});
@@ -1813,11 +1865,11 @@ function init(){
 
   /* intrarea de pe Acasă, o singură dată, la prima încărcare: titlul, apoi textul, apoi telefonul */
   let entered=false;const splits=[];
-  const enter=hero=>{
+  const enter=(hero,still)=>{
     const h=$("h1",hero);
     if(h)splits.push(SplitText.create(h,{type:"lines",autoSplit:true,onSplit:self=>gsap.from(self.lines,{y:36,opacity:0,duration:1,ease:"expo.out",stagger:.09,delay:.05})}));
     gsap.from($$(".hero>div:first-child>:not(h1)",hero),{y:18,opacity:0,duration:.9,ease:"expo.out",stagger:.06,delay:.35});
-    gsap.from($(".phone",hero),{y:60,rotate:6,opacity:0,duration:1.2,ease:"expo.out",delay:.25});
+    if(!still)gsap.from($(".phone",hero),{y:60,rotate:6,opacity:0,duration:1.2,ease:"expo.out",delay:.25});
   };
 
 
@@ -1858,7 +1910,7 @@ function init(){
   let ctx=null,cleanups=[],lastKey=null;
   const pageFx=pg=>{
     if(pg.id==="p-acasa"){
-      if(!entered){entered=true;enter($(".band",pg))}
+      if(!entered){entered=true;const I=window.AIPB_INTRO,hb=$(".band",pg);if(I&&I.ran)I.at(()=>enter(hb,true));else enter(hb)}
       const st=$(".story",pg);if(st)cleanups.push(story(st)||(()=>{}));
       const tr=$(".mtrack",pg);if(tr)marquee(tr,cleanups);
     }
@@ -1917,6 +1969,230 @@ document.addEventListener("pointermove",e=>{if(!fine.matches||RM.matches)return;
   const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
   s.classList.add("tilt");s.style.transform=`perspective(700px) rotateY(${(x*16).toFixed(2)}deg) rotateX(${(-y*12).toFixed(2)}deg) rotate(-1.5deg) scale(1.03)`},{passive:true});
 document.addEventListener("pointerleave",()=>document.querySelectorAll(".book .spine.tilt").forEach(x=>{x.classList.remove("tilt");x.style.transform=""}));
+})();
+</script>
+<script id="intro-js">
+/* Intro „Primul cuvânt” (o singură dată pe sesiune, doar pe Acasă).
+   Un AI ghicește, cuvânt cu cuvânt, numele site-ului; apoi bula devine fereastra spre pagină,
+   logo-ul aterizează în header, iar tastele în jocul de pe telefon. Totul e un strat separat, peste pagină. */
+(()=>{const I=window.AIPB_INTRO;if(!I||!I.pending||I.done)return;I.started=true;
+const d=document.documentElement;
+try{
+const $=s=>document.querySelector(s);
+const hdrLogo=$("header .logo .lg"),hero=$("#p-acasa>.band"),opts=$("#g-opts");
+if(!hdrLogo||!hero||!opts)throw 0;
+const NS="http://www.w3.org/2000/svg";
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,p)=>a+(b-a)*p;
+/* curbe de timp diferite, ca mișcările să nu aibă toate aceeași viteză */
+const bez=(x1,y1,x2,y2)=>{const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;
+  const X=t=>((ax*t+bx)*t+cx)*t,Y=t=>((ay*t+by)*t+cy)*t,DX=t=>(3*ax*t+2*bx)*t+cx;
+  return p=>{if(p<=0)return 0;if(p>=1)return 1;let t=p;for(let i=0;i<6;i++){const e=X(t)-p,de=DX(t);if(Math.abs(e)<1e-5||!de)break;t-=e/de}return Y(clamp(t))}};
+const snap=bez(.16,1,.3,1),        /* rapid, cu frână fermă */
+      press=bez(.4,0,.2,1),
+      draw=bez(.55,0,.25,1),       /* lent la început, precis la final */
+      tail=bez(.05,.9,.1,1),       /* foarte lent în ultimii pixeli */
+      cine=bez(.66,0,.14,1),       /* accelerare lentă, mijloc rapid, frână lungă */
+      dismiss=bez(.4,0,.8,.4);     /* tastatura care se închide: pornește lin, iese repede */
+
+/* ---------- construcția stratului ---------- */
+const root=document.createElement("div");root.id="aipb-intro";
+root.innerHTML=`<div class="ii-vis" aria-hidden="true">
+<svg class="ii-bg"><defs><mask id="ii-m" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect class="ii-mw" fill="#fff"/><path class="ii-mh" fill="#000" d=""/></mask></defs><rect class="ii-navy" fill="#11132b"/></svg>
+<canvas class="ii-grid"></canvas>
+<svg class="ii-win"><path class="ii-wf" fill="#ffd43b" d=""/><path class="ii-wr" fill="none" stroke="#ffd43b" vector-effect="non-scaling-stroke" d=""/></svg>
+<p class="ii-note">exemplu ilustrativ</p>
+<div class="sug ii-tray"></div>
+<span class="ii-fly">AI</span>
+<div class="ii-logo"></div>
+</div><button class="ii-skip" type="button" aria-label="Sari peste animația de început">Sari peste</button>`;
+document.body.prepend(root);
+const q=s=>root.querySelector(s);
+const navy=q(".ii-navy"),mw=q(".ii-mw"),mh=q(".ii-mh"),grid=q(".ii-grid"),wf=q(".ii-wf"),wr=q(".ii-wr"),note=q(".ii-note"),tray=q(".ii-tray"),fly=q(".ii-fly"),logoBox=q(".ii-logo"),skip=q(".ii-skip");
+
+/* probabilități ilustrative (însumează 100%) */
+const P1=[["AI",60],["Azi",20],["Eu",15],["Ana",5]],P2=[[", pe bune.",85],["e magie",8],["gândește",5],["știe tot",2]];
+tray.innerHTML=P1.map(([w,p])=>`<button class="ii-k" type="button" tabindex="-1"><span class="ii-w">${w}</span><span class="ii-p">${p}%</span><i class="ii-bar"></i><i class="ii-x"></i></button>`).join("");
+const keys=[...tray.children],kw=keys.map(k=>k.querySelector(".ii-w")),kp=keys.map(k=>k.querySelector(".ii-p")),kb=keys.map(k=>k.querySelector(".ii-bar")),kx=keys.map(k=>k.querySelector(".ii-x"));
+
+/* logo-ul: copia exactă a celui din header, ca aterizarea să fie la pixel */
+const svg=hdrLogo.cloneNode(true);svg.removeAttribute("class");svg.removeAttribute("role");svg.removeAttribute("aria-label");svg.setAttribute("aria-hidden","true");
+logoBox.appendChild(svg);logoBox.style.color=getComputedStyle(hdrLogo.closest(".logo")).color;
+const parts=[...svg.children];/* 0 bula, 1 codița, 2 A, 3 I, 4 virgula, 5+ „pe bune” */
+if(parts.length<6)throw 0;
+const yellow=[parts[0],parts[1]],AI=[parts[2],parts[3]],rest=parts.slice(4);
+const defs=document.createElementNS(NS,"defs");defs.innerHTML=`<clipPath id="ii-fill"><rect x="0" y="0" width="40" height="40"/></clipPath>`;svg.prepend(defs);
+const clipR=defs.querySelector("rect");
+const gY=document.createElementNS(NS,"g");gY.setAttribute("clip-path","url(#ii-fill)");svg.insertBefore(gY,AI[0]);yellow.forEach(e=>gY.appendChild(e));
+const gT=document.createElementNS(NS,"g");svg.appendChild(gT);rest.forEach(e=>gT.appendChild(e));
+/* conturul bulei, desenat dintr-o singură linie: pornește din vârful codiței și se închide tot acolo */
+const OUT="M6.2 37.8C13.9 37.7 19.2 34.1 19.95 29.7L27.5 29.7A9.7 9.7 0 0 0 37.2 20L37.2 12.8A9.7 9.7 0 0 0 27.5 3.1L12.5 3.1A9.7 9.7 0 0 0 2.8 12.8L2.8 20A9.7 9.7 0 0 0 11.2 29.6C11.7 32 10 35.3 6.2 37.8Z";
+const ol=document.createElementNS(NS,"path");ol.setAttribute("d",OUT);ol.setAttribute("fill","none");ol.setAttribute("stroke","#ffd43b");ol.setAttribute("stroke-width","1.25");ol.setAttribute("stroke-linejoin","round");ol.setAttribute("stroke-linecap","round");ol.setAttribute("pathLength","1");ol.setAttribute("stroke-dasharray","1");
+svg.insertBefore(ol,AI[0]);
+wf.setAttribute("d",OUT);wr.setAttribute("d",OUT);mh.setAttribute("d",OUT);wf.style.opacity="0";wr.style.opacity="0";
+
+/* ---------- grila de litere: aceeași logică ca fundalul din hero ---------- */
+const g=grid.getContext("2d");const dpr=Math.min(window.devicePixelRatio||1,1.5);
+const dark=matchMedia("(prefers-color-scheme: dark)");const isDark=()=>{const t=d.dataset.theme;return t?t==="dark":dark.matches};
+const G={};
+const setupGrid=()=>{const W=innerWidth,H=innerHeight;grid.width=Math.round(W*dpr);grid.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);
+  const fs=W<600?13:15;G.fs=fs;G.cw=Math.round(fs*.8);G.ch=Math.round(fs*1.5);
+  const hb=hero.getBoundingClientRect();G.ox=((hb.left%G.cw)+G.cw)%G.cw-G.cw;G.oy=((hb.top%G.ch)+G.ch)%G.ch-G.ch;
+  G.cols=Math.ceil((W-G.ox)/G.cw)+1;G.rows=Math.ceil((H-G.oy)/G.ch)+1;
+  G.A="aăâbcdefghiîjklmnoprsștțuvz";G.al=isDark()?[.04,.06,.08,.11]:[.06,.085,.11,.15];
+  G.cells=Array.from({length:G.cols*G.rows},()=>({ch:G.A[Math.random()*G.A.length|0],a:Math.random()*4|0,hot:0,w:0}));
+  G.lastTick=-1;G.words=null};
+/* pe ecranul mare, literele sunt mai vizibile decât în hero: același sistem, doar pe fundal închis și singur în cadru */
+const LIFT=2.2;
+const placeWords=()=>{G.words=kw.map((s,i)=>{const r=s.getBoundingClientRect();const c=Math.round((r.left-G.ox)/G.cw),rw=Math.round((r.top+r.height/2-G.ch/2-G.oy)/G.ch);
+  return{w:P1[i][0],c,r:rw,x:r.left,y:r.top+r.height/2-G.fs*.62,cx:r.left+r.width/2,cy:r.top+r.height/2,t0:250+i*35}})};
+const gridFrame=t=>{
+  const W=innerWidth,H=innerHeight;g.clearRect(0,0,W,H);if(t>760)return;
+  if(!G.words)placeWords();
+  const tick=Math.floor(t/70);
+  if(tick!==G.lastTick){G.lastTick=tick;
+    /* ca în hero: la fiecare 70 ms se schimbă o parte din litere, iar cuvintele se scriu literă cu literă, cu galben */
+    if(t<520){const n=Math.max(1,G.cells.length*.06|0);for(let j=0;j<n;j++){const k=G.cells[Math.random()*G.cells.length|0];if(k.w)continue;k.ch=G.A[Math.random()*G.A.length|0];k.a=Math.random()*4|0}}
+    for(const p of G.words){const n2=Math.min(p.w.length,Math.floor((t-p.t0)/70)+1);for(let q2=0;q2<n2;q2++){const i=p.r*G.cols+p.c+q2,k=G.cells[i];if(!k||k.w)continue;k.ch=p.w[q2];k.w=.55;k.hot=.6}}
+    for(const k of G.cells)if(k.hot>0)k.hot=Math.max(0,k.hot-.09)}
+  g.font=`600 ${G.fs}px Inter,system-ui,sans-serif`;g.textBaseline="top";
+  const tc=tray.getBoundingClientRect(),cx=tc.left+tc.width/2,cy=tc.top+tc.height/2,maxD=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy));
+  const intro=prog(t,0,120);
+  for(let r=0;r<G.rows;r++){const y=G.oy+r*G.ch;for(let c=0;c<G.cols;c++){const k=G.cells[r*G.cols+c];const x=G.ox+c*G.cw;
+    if(k.w)continue;
+    /* se golește dinspre margini spre taste, rând cu rând */
+    const dn=Math.hypot(x-cx,(y-cy)*1.6)/maxD,gone=prog(t,280+(1-dn)*300,380+(1-dn)*300);
+    const a=G.al[k.a]*LIFT*intro*(1-gone);if(a<.004)continue;
+    g.fillStyle=k.hot>0?`rgba(255,212,59,${((.3+k.hot*.6)*(1-gone)).toFixed(3)})`:`rgba(255,255,255,${a.toFixed(3)})`;g.fillText(k.ch,x+1,y+3)}}
+  /* literele cuvintelor alunecă din celulă exact în tastă, apoi tasta preia textul */
+  const m=snap(prog(t,560,700)),fade=1-prog(t,660,740);
+  for(const p of G.words){for(let q2=0;q2<p.w.length;q2++){const i=p.r*G.cols+p.c+q2,k=G.cells[i];if(!k||!k.w)continue;
+    const gx=G.ox+(p.c+q2)*G.cw+1,gy=G.oy+p.r*G.ch+3,tx=p.x+q2*G.cw*1.02,ty=p.y;
+    g.fillStyle=`rgba(255,212,59,${((k.hot>0?.3+k.hot*.6:.55+.45*m)*fade).toFixed(3)})`;g.fillText(k.ch,lerp(gx,tx,m),lerp(gy,ty,m))}}
+};
+
+/* ---------- geometrie ---------- */
+const L={};
+const layout=()=>{const W=innerWidth,H=innerHeight,mob=W<700;
+  mw.setAttribute("width",W);mw.setAttribute("height",H);navy.setAttribute("width",W);navy.setAttribute("height",H);
+  const u=Math.min(6.2,(W*(mob?.84:.6))/136,(H*.3)/40);L.u=u;L.w=136*u;L.h=40*u;L.x=(W-L.w)/2;L.y=H*(mob?.3:.34)-L.h/2;
+  tray.style.top=Math.round(Math.max(L.y+L.h+(mob?56:64),H*(mob?.6:.62)))+"px";
+  const tb=tray.getBoundingClientRect();note.style.top=Math.round(tb.top-30)+"px"};
+const hdrRect=()=>hdrLogo.getBoundingClientRect();
+const setBox=(x,y,w,h)=>{logoBox.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`;logoBox.style.width=w.toFixed(2)+"px";logoBox.style.height=h.toFixed(2)+"px"};
+/* forma bulei pe ecran, mărită de f ori în jurul centrului ei */
+const bubbleTf=(x,y,u,f)=>{const cx=20,cy=16.4;return `translate(${(x+u*cx*(1-f)).toFixed(2)} ${(y+u*cy*(1-f)).toFixed(2)}) scale(${(u*f).toFixed(5)})`};
+const coverF=(x,y,u)=>{const W=innerWidth,H=innerHeight,cx=x+u*20,cy=y+u*16.4;const hw=(17.2-9.7*.3)*u,hh=(13.3-9.7*.3)*u;
+  return Math.max(Math.max(cx,W-cx)/hw,Math.max(cy,H-cy)/hh)*1.08};
+
+/* ---------- predarea către pagina reală ---------- */
+let opened=false,raf=0,t0=0,finished=false,flightFrom=null,keyFrom=null,keyTo=null,keyMode="land",keyTrayTop=0;
+const open=()=>{if(opened)return;opened=true;d.classList.add("intro-open");d.classList.remove("v2-wait");I.flush()};
+const finish=()=>{if(finished)return;finished=true;cancelAnimationFrame(raf);open();
+  /* în același cadru: logo-ul real apare, copia dispare; tastele reale apar, copiile dispar */
+  d.classList.remove("intro","intro-live","intro-open");root.remove();I.done=true;I.pending=false;
+  removeEventListener("keydown",onKey,true);removeEventListener("wheel",onSkip,{capture:true});removeEventListener("touchmove",onSkip,{capture:true});removeEventListener("resize",onResize)};
+I.stop=()=>{finished=true;cancelAnimationFrame(raf);try{root.remove()}catch(_){}};
+
+const END=4450;
+const frame=t=>{
+  const W=innerWidth,H=innerHeight;
+  /* actul 1 · sistemul */
+  if(t<=780)gridFrame(t);else if(grid.style.display!=="none"){g.clearRect(0,0,W,H);grid.style.display="none"}
+  const kIn=snap(prog(t,560,740));
+  tray.style.opacity=t<3400?kIn.toFixed(3):"1";
+  keys.forEach((k,i)=>{if(t<3400){k.style.transform=`scale(${(.94+.06*kIn).toFixed(4)})`}});
+  kw.forEach((s,i)=>{if(t<1380||i)s.style.opacity=t<3400?prog(t,660,740).toFixed(3):s.style.opacity});
+  /* actul 2 · predicția */
+  note.style.opacity=(prog(t,700,900)*(1-prog(t,3250,3400))*.9).toFixed(3);
+  const P=t<2400?P1:P2;
+  const bars=t<2400?snap(prog(t,700,1050)):1;
+  keys.forEach((k,i)=>{const p=P[i][1];kb[i].style.width=`calc((100% - 16px) * ${(p/100*bars).toFixed(4)})`;kp[i].textContent=Math.round(p*bars)+"%";
+    kp[i].style.opacity=(t<2400?prog(t,700,800):prog(t,2400,2500))*.55*(1-prog(t,3400,3600))+"";kb[i].style.opacity=(1-prog(t,3400,3600))+""});
+  /* o singură „respirație” a primei bare: pauza de gândire */
+  const br=prog(t,1060,1300);kb[0].style.transform=`scaleY(${(1+.8*Math.sin(Math.PI*br)).toFixed(3)})`;
+  /* apăsarea tastei „AI” */
+  const pr=t<1300?0:t<1360?press(prog(t,1300,1360)):1-press(prog(t,1360,1440));
+  /* tastele se întorc ca niște plăcuțe și arată a doua predicție */
+  keys.forEach((k,i)=>{if(t>=3400)return;const f=prog(t,2300+i*30,2500+i*30),ang=f<.5?f*2*90:(1-f)*2*90;
+    const push=i===0?(t<2000?pr:(t<2650?0:t<2700?press(prog(t,2650,2700)):1-press(prog(t,2700,2780)))):0;
+    k.style.transform=`translateY(${(push*3).toFixed(2)}px) perspective(500px) rotateX(${ang.toFixed(2)}deg) scale(${(.94+.06*kIn).toFixed(4)})`;
+    k.style.boxShadow=push>.5?"0 0 0 var(--keysh)":"";
+    const showP2=f>=.5;if((kw[i].dataset.s==="2")!==showP2){kw[i].textContent=(showP2?P2:P1)[i][0];kw[i].dataset.s=showP2?"2":"1"}});
+  if(t>=1380&&t<2450)kw[0].style.opacity="0";else if(t>=2450&&t<2700)kw[0].style.opacity="1";else if(t>=2700&&t<3400)kw[0].style.opacity=(1-prog(t,2700,2780)).toFixed(3);
+  kx.forEach((x,i)=>{if(!i)return;x.style.transform=`scaleX(${snap(prog(t,2480+i*45,2640+i*45)).toFixed(4)})`;x.style.opacity=(1-prog(t,3400,3560))+""});
+  /* actul 3 · logo-ul */
+  /* cât timp bula e singură, ea stă în centru; când vine „, pe bune”, logo-ul alunecă să-i facă loc */
+  const shift=(innerWidth/2-(L.x+L.u*20))*(1-tail(prog(t,2700,3080)));
+  let lx=L.x+shift,ly=L.y,lw=L.w,lh=L.h,u=L.u;
+  const settle=prog(t,2150,2320),sc=1+.04*Math.sin(Math.PI*snap(settle));
+  if(t>=2150&&t<2320){const cx=L.x+shift+u*20,cy=L.y+u*16.4;lw=L.w*sc;lh=L.h*sc;lx=cx-u*sc*20;ly=cy-u*sc*16.4}
+  const vis=t>=1380;logoBox.style.visibility=vis?"visible":"hidden";if(t<3250)setBox(lx,ly,lw,lh);gY.style.opacity=t<1960?"0":"1";
+  /* „AI” zboară din tastă în bulă */
+  if(t>=1380&&t<1660){const a=prog(t,1380,1620),m=snap(a),s0=kw[0].getBoundingClientRect(),capH=16*.73,sc2=(u*14.9)/capH;
+    const tx=L.x+shift+u*9.93,ty=L.y+u*8.95-(16*.13)*sc2;const x=lerp(s0.left,tx,m),y=lerp(s0.top+ (s0.height-16)/2,ty,m)-Math.sin(Math.PI*m)*40;
+    fly.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${lerp(1,sc2,m).toFixed(4)})`;fly.style.opacity=(1-prog(t,1560,1640)).toFixed(3)}else fly.style.opacity="0";
+  const aiIn=prog(t,1560,1640),fillP=draw(prog(t,1960,2170)),toInk=prog(t,1990,2170);
+  AI.forEach(e=>{e.style.opacity=aiIn.toFixed(3);e.style.fill=t<2170?`rgb(${Math.round(lerp(255,17,toInk))},${Math.round(lerp(255,19,toInk))},${Math.round(lerp(255,43,toInk))})`:""});
+  ol.setAttribute("stroke-dashoffset",(1-draw(prog(t,1600,2060))).toFixed(4));ol.style.opacity=t<1600?"0":(1-prog(t,2110,2170)).toFixed(3);
+  const fy=37.8-34.7*fillP;clipR.setAttribute("y",fy.toFixed(3));clipR.setAttribute("height",(40-fy).toFixed(3));
+  if(t>=2170)gY.removeAttribute("clip-path");else gY.setAttribute("clip-path","url(#ii-fill)");
+  /* „, pe bune.” se lipește de bulă, cu ultimii pixeli foarte lenți */
+  const tp=prog(t,2700,3080);gT.style.opacity=prog(t,2700,2830).toFixed(3);gT.setAttribute("transform",tp>=1?"":`translate(${(22*(1-tail(tp))).toFixed(3)} 0)`);
+  /* actul 4 · fereastra */
+  if(t>=3250&&!opened)open();
+  skip.style.opacity=(1-prog(t,3250,3450)).toFixed(3);skip.style.pointerEvents=t>=3250?"none":"";
+  if(t>=3250){
+    if(!flightFrom)flightFrom={x:L.x,y:L.y,w:L.w,h:L.h,u:L.u};
+    const F=flightFrom,hr=hdrRect(),m=cine(prog(t,3250,END));
+    const x=lerp(F.x,hr.left,m),y=lerp(F.y,hr.top,m)-Math.sin(Math.PI*m)*Math.min(60,H*.06),w=lerp(F.w,hr.width,m),h=lerp(F.h,hr.height,m);
+    setBox(x,y,w,h);
+    /* copia bulei rămâne pe loc, se golește și devine fereastra */
+    const wm=cine(prog(t,3300,4380)),f=lerp(1,coverF(F.x,F.y,F.u),wm),tf=bubbleTf(F.x,F.y,F.u,f);
+    wf.setAttribute("transform",tf);wr.setAttribute("transform",tf);mh.setAttribute("transform",tf);
+    navy.setAttribute("mask","url(#ii-m)");
+    wf.style.opacity=(1-prog(t,3300,3560)).toFixed(3);
+    wr.setAttribute("stroke-width",(Math.max(0,5*(1-prog(t,3300,4300)))).toFixed(2));wr.style.opacity=t>=3300?"1":"0";
+    /* tastele: pe calculator zboară în tastele jocului; pe telefon, unde jocul e mai jos, coboară intenționat spre el și ies din ecran */
+    if(!keyFrom){keyFrom=keys.map(k=>k.getBoundingClientRect());const tg=[...opts.children].slice(0,4).map(b=>b.getBoundingClientRect());
+      keyMode=tg.length===4&&tg.every(r=>r.top>=0&&r.bottom<=H-8&&r.width>0)?"land":"fall";keyTo=tg;keyTrayTop=tray.getBoundingClientRect().top;
+      if(keyMode==="land"){tray.style.background="transparent";
+        keys.forEach((k,i)=>{const r=keyFrom[i];k.style.position="fixed";k.style.left="0";k.style.top="0";k.style.width=r.width+"px";k.style.height=r.height+"px";k.style.margin="0";k.style.minHeight="0";k.style.transform=`translate(${r.left}px,${r.top}px)`;});
+        tray.style.transform="none";tray.style.left="0";}}
+    /* pe telefon, jocul e mai jos: tastatura se închide în jos, ca orice tastatură de telefon, înainte să se deschidă fereastra */
+    if(keyMode==="fall"){const a=dismiss(prog(t,3260,3560));tray.style.transform=`translate(-50%,${(a*(H-keyTrayTop+40)).toFixed(2)}px)`;}
+    keys.forEach((k,i)=>{const r0=keyFrom[i];
+      if(keyMode==="land"){const r1=[...opts.children][i].getBoundingClientRect(),a=cine(prog(t,3400+i*40,END)),
+        x=lerp(r0.left,r1.left,a),y=lerp(r0.top,r1.top,a),w=lerp(r0.width,r1.width,a),h=lerp(r0.height,r1.height,a);
+        k.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`;k.style.width=w.toFixed(2)+"px";k.style.height=h.toFixed(2)+"px";
+        /* textul tastei devine cuvântul din joc, cu un blur scurt la mijlocul zborului */
+        const sw=prog(a,.38,.62),word=[...opts.children][i].textContent;
+        if(sw>=.5&&kw[i].dataset.s!=="g"){kw[i].textContent=word;kw[i].dataset.s="g"}
+        kw[i].style.opacity=(Math.abs(sw-.5)*2).toFixed(3);kw[i].style.filter=sw>0&&sw<1?`blur(${(4*(1-Math.abs(sw-.5)*2)).toFixed(2)}px)`:"none";
+        kx[i].style.opacity="0";
+      }
+    });
+  }
+  if(t>=END)finish();
+};
+
+/* ---------- pornire ---------- */
+const onSkip=()=>{if(!finished)finish()};
+const onKey=e=>{if(e.key==="Tab"||e.key==="Shift")return;onSkip()};
+const onResize=()=>{if(!flightFrom)layout()};
+skip.addEventListener("click",onSkip);
+root.addEventListener("pointerdown",e=>{if(e.target!==skip)onSkip()});
+addEventListener("keydown",onKey,true);
+addEventListener("wheel",onSkip,{capture:true,passive:true});
+addEventListener("touchmove",onSkip,{capture:true,passive:true});
+addEventListener("resize",onResize);
+const go=()=>{if(finished)return;layout();setupGrid();d.classList.add("intro-live");t0=performance.now();
+  const loop=now=>{if(finished)return;try{I.t=now-t0;frame(now-t0)}catch(e){I.end();return}if(!finished)raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)};
+/* așteaptă fontul (maximum 400 ms), ca literele și logo-ul să aibă din primul cadru forma finală */
+const fl=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load("600 15px Inter"),document.fonts.load("600 16px Inter")]),new Promise(r=>setTimeout(r,400))]):Promise.resolve();
+fl.then(go,go);
+}catch(e){I.end()}
 })();
 </script>
 </body>
