@@ -358,6 +358,7 @@ svg text{font:600 14px Inter,sans-serif;fill:var(--ink)}
 <tr><td>Creativitate</td><td data-l="Bun la">imagini, muzică, schițe rapide de idei</td><td data-l="Atenție la">drepturi de autor și conținut care imită oameni reali</td></tr>
 </tbody></table></div>
 <p style="margin-top:1em"><b>Regula de aur:</b> tot ce contează (o notă, o decizie, sănătatea ta) se verifică într-o sursă de încredere.</p>
+<p style="margin-top:20px"><a class="btn fill" href="#ghid-animatii-ai">Pe larg: cum creezi animații și filme cu AI <span class="arr">→</span></a></p>
 </div></div>
 </section>
 
@@ -1225,6 +1226,48 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 @media (prefers-reduced-motion:reduce){#toast.in,#toast.out{animation:none!important;transform:translateX(-50%)!important}#toast.in::after{display:none}#g-probs.think::after{animation:none}.ckd path{stroke-dashoffset:0}}
 </style>
+<style id="ghid-anim">
+/* Ghidul „De la o idee la un film”: stiluri folosite doar în paginile lui */
+.ga-flow{list-style:none;counter-reset:ga;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 0;padding:0}
+.ga-flow li{counter-increment:ga;background:var(--card);border-radius:14px;padding:12px 14px;margin:0}
+.ga-flow b{display:block;font:800 16px/1.2 var(--ui)}
+.ga-flow b::before{content:counter(ga) ". ";color:var(--blu)}
+.ga-flow span{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:var(--mut)}
+.ga-loop{margin:10px 0 0;font:600 15px/1.5 var(--ui);color:var(--mut)}
+.ga-loop::before{content:"↺ ";color:var(--blu);font-weight:800}
+.ga-anim{background:var(--card);border-radius:20px;padding:16px 18px;margin:6px 0 4px}
+.ga-modes{display:flex;flex-wrap:wrap;gap:8px}
+.ga-modes .btn{min-height:40px;font-size:14px}
+.ga-stage{background:#11132b;border-radius:14px;padding:18px 20px;margin:14px 0}
+.ga-track{position:relative;height:44px}
+.ga-track::before{content:"";position:absolute;left:22px;right:22px;top:50%;border-top:1px dashed rgba(255,255,255,.22)}
+.ga-ghosts i{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 18px;border-radius:50%;background:rgba(255,212,59,.42)}
+.ga-obj{position:absolute;top:0;left:calc((100% - 44px)*var(--p,0));width:44px;height:44px;display:grid;place-items:center;border-radius:13px 13px 13px 4px;background:#ffd43b;color:#11132b;font:900 16px var(--disp);font-style:normal}
+.ga-lab{display:block;font:500 15px/1.5 var(--ui)}
+.ga-lab b{font-variant-numeric:tabular-nums}
+.ga-anim input[type=range]{width:100%;margin:8px 0;accent-color:var(--blu)}
+.ga-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ga-ctl .btn{min-height:40px;font-size:14px}
+.ga-speed{display:block;width:100%;height:auto;margin-top:8px}
+.ga-speed line{stroke:var(--line);stroke-width:2}
+.ga-speed polyline{fill:none;stroke:var(--blu);stroke-width:2.5;stroke-linejoin:round}
+.ga-speed circle{fill:#ffd43b;stroke:var(--ink);stroke-width:1.5}
+.ga-msg{margin:10px 0 0;font-size:15px;line-height:1.5}
+.ga-strip{margin:18px 0}
+.ga-frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ga-frames img{display:block;width:100%;height:auto;border-radius:10px;background:#11132b}
+.ga-frames span{display:block;margin-top:6px;font:600 13px/1.35 var(--ui);color:var(--mut)}
+.ga-strip figcaption{margin-top:10px}
+.ga-skill{display:flex;align-items:stretch;gap:10px;margin:16px 0}
+.ga-skill div{flex:1 1 0;background:var(--card);border-radius:14px;padding:12px 14px}
+.ga-skill b{display:block;font:800 16px var(--ui)}
+.ga-skill span{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:var(--mut)}
+.ga-skill i{align-self:center;font:800 22px var(--ui);font-style:normal;color:var(--blu)}
+.ga-take{background:var(--card);border-radius:16px;padding:16px 18px;margin-top:18px}
+.ga-take>b{display:block;margin-bottom:6px;font:800 16px var(--ui)}
+.ga-take p,.ga-take ul{margin:0}
+@media(max-width:600px){.ga-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.ga-frames{grid-template-columns:repeat(2,minmax(0,1fr))}.ga-skill{flex-direction:column}.ga-skill i{align-self:flex-start;padding-left:14px}}
+</style>
 <script>
 {
 const ico={
@@ -1326,6 +1369,142 @@ __</pre><button class="btn cp" type="button">Copiază</button></div>
 <div class="tpl"><b>Explică-mi ca pe două niveluri</b><pre>Explică-mi __ întâi ca pentru cineva de 12 ani, apoi ca pentru un student. La final, dă-mi o comparație din viața de zi cu zi.</pre><button class="btn cp" type="button">Copiază</button></div>
 <div class="tpl"><b>Verifică-te singur</b><pre>Pentru răspunsul tău de mai sus: care sunt afirmațiile de care ești cel mai puțin sigur și cum aș putea să le verific în altă sursă?</pre><button class="btn cp" type="button">Copiază</button></div>`],
 ["Greșeli frecvente",`<ul><li>Prea vag: „fă-mi tema”.</li><li>Prea multe cerințe într-un singur mesaj.</li><li>Încredere oarbă în primul răspuns.</li><li>Date personale lipite în prompt: nume, adrese, poze.</li></ul>`]]},
+
+"ghid-animatii-ai":{p:"inteligent",t:"De la o idee la un film: cum creezi animații cu AI",sh:"Claude, Blender și animația în cod: cum transformi o idee într-un film 2D sau 3D, pas cu pas.",h:"h-blu",
+lead:"Poți crea un film 3D cu ajutorul AI-ului? Da, dar nu apăsând un buton. Nu trebuie să fii expert în animație sau să scrii singur sute de linii de cod: cu un asistent AI precum Claude, un program precum Blender și câteva instrumente potrivite, poți transforma o idee într-o animație sau chiar într-un film complet. Îți trebuie un plan, câteva runde de corecturi și răbdare la randare.",
+facts:[["3 metode","Blender, animație în cod sau amândouă"],["1 previzualizare","înainte de orice randare finală"],["Tu","alegi, verifici și aprobi; AI-ul ajută"]],
+secs:[["Tu ești regizorul",`<p>Un generator video scoate un clip dintr-o propoziție, dar nu poți controla exact ce se întâmplă în fiecare secundă. Ghidul ăsta vorbește despre altceva: un asistent AI te ajută să <b>construiești</b> filmul, iar programe precum Blender sau Remotion îl desenează efectiv, cadru cu cadru.</p>
+<p>Claude te poate ajuta să dezvolți conceptul, să scrii scenariul și storyboard-ul, să proiectezi scenele, să scrii scripturi Python pentru Blender sau cod pentru animații, să găsești greșeli, să verifici cadrele, să îmbunătățești camera și lumina, să organizezi randarea și sunetul și să asamblezi videoclipul final. Unele dintre ele le poate face direct în fișierele proiectului doar dacă lucrează într-un mediu care îi dă acces la ele.</p>
+<p><b>Tu rămâi regizorul:</b> alegi ideea, te uiți la rezultate, spui ce e greșit și aprobi versiunea finală. Drumul arată cam așa:</p>
+<ol class="ga-flow"><li><b>Ideea</b><span>despre ce e și ce simte privitorul</span></li><li><b>Storyboard-ul</b><span>ce se vede, secundă cu secundă</span></li><li><b>Scena</b><span>3D în Blender sau cod în Remotion</span></li><li><b>Previzualizarea</b><span>rezoluție mică, randare rapidă</span></li><li><b>Verificarea</b><span>în mișcare, cadru cu cadru, cu sunet</span></li><li><b>Filmul final</b><span>randat doar după aprobare</span></li></ol>
+<p class="ga-loop">Dacă la verificare găsești o problemă, te întorci la scenă și repari cauza. Nu treci la filmul final cu ea.</p>`],
+["Instrumentele, pe rând",`<p><b>Claude</b> e asistentul AI. Îl folosești ca să dezvolți idei, să scrii scenarii și prompturi, să înțelegi concepte tehnice, să planifici scenele, să verifici rezultate și să scrii cod.</p>
+<p><b>Claude Code</b> e un mediu în care Claude lucrează direct într-un proiect real, pe calculatorul tău: citește fișierele, scrie cod, modifică fișierele proiectului și rulează comenzi, atunci când îi dai permisiunea. Diferența față de o conversație obișnuită: în chat îți dă cod pe care îl copiezi tu; în Claude Code poate porni singur o randare, poate deschide cadrele rezultate și poate corecta scriptul. <b>Nu e obligatoriu.</b> E util când fluxul devine tehnic: multe fișiere, randări, verificări automate.</p>
+<p><b>Blender</b> e un program gratuit și open source de creație 3D. În el faci:</p>
+<ul><li><b>modelarea:</b> formele obiectelor, din puncte, muchii și fețe;</li><li><b>materialele:</b> din ce par făcute (piatră, metal, sticlă, apă);</li><li><b>iluminarea:</b> de unde vine lumina, ce culoare și ce putere are;</li><li><b>camerele:</b> de unde privești și cum te miști prin scenă;</li><li><b>keyframe-urile și animația:</b> fixezi cum arată ceva la un anumit cadru, iar Blender calculează cadrele dintre ele;</li><li><b>randarea:</b> calculul imaginii finale, cadru cu cadru, cu lumini, umbre și reflexii.</li></ul>
+<p>Tot ce faci cu mouse-ul în Blender se poate face și printr-un <b>script Python</b>. De aceea Claude poate construi o scenă întreagă scriind cod: tu rulezi scriptul, iar Blender creează obiectele.</p>
+<p><b>Animația direct în cod</b> folosește alte instrumente:</p>
+<ul><li><b>Remotion:</b> faci videoclipuri cu React. Pentru fiecare cadru, codul tău decide ce se vede, apoi Remotion le transformă în MP4.</li><li><b>React:</b> o bibliotecă JavaScript pentru interfețe, construite din bucăți numite componente.</li><li><b>WebGL:</b> felul în care browserul desenează 3D cu placa video. E foarte „de jos”: desenează doar puncte, linii și triunghiuri.</li><li><b>Three.js:</b> o bibliotecă peste WebGL care îți dă scene, camere, lumini, materiale și obiecte gata făcute.</li></ul>
+<p>Cu ele poți face grafică animată, text animat, scene 2D și 3D și videoclipuri complete, fără Blender.</p>`],
+["Metoda A: Claude + Blender, pentru 3D",`<ol class="tl"><li><b>Descrii ideea</b>Spune-i lui Claude ce vrei să vadă și să simtă privitorul.</li><li><b>Conceptul vizual</b>Cere-i 2–3 direcții diferite și alege una.</li><li><b>Storyboard-ul</b>Fiecare scenă, cu timp, imagine, cameră și sunet.</li><li><b>Scena Blender</b>Îi ceri lui Claude să o construiască.</li><li><b>Scripturile</b>Claude scrie scripturi Python sau le modifică pe cele existente. Le rulezi tu sau, în Claude Code, le poate rula el.</li><li><b>Obiectele 3D</b>Blender le creează, rulând scriptul.</li><li><b>Materialele, lumina, camerele</b>Se configurează tot din script sau de mână.</li><li><b>Animația</b>Keyframe-uri, curbe de viteză și mișcarea camerei.</li><li><b>Previzualizarea</b>O randare rapidă, la rezoluție mică.</li><li><b>Analiza</b>Te uiți la ea în mișcare și cadru cu cadru.</li><li><b>Corecturile</b>Repari cauza fiecărei probleme.</li><li><b>Filmul final</b>Randat la rezoluție completă, după aprobare.</li></ol>
+<p style="margin-top:14px">Atenție la roluri: Claude pregătește și modifică proiectul, dar <b>Blender e programul care creează și randează efectiv scena 3D</b>. Un script mic arată cam așa:</p>
+<div class="code"><div class="ch"><span>far.py</span><button class="btn cp" type="button">Copiază</button></div><pre><code>import bpy
+
+<i class="cm"># turnul farului: un cilindru</i>
+bpy.ops.mesh.primitive_cylinder_add(radius=1, depth=6, location=(0, 0, 3))
+
+<i class="cm"># o lumină în vârf</i>
+date = bpy.data.lights.new("Lanterna", type="POINT")
+lampa = bpy.data.objects.new("Lanterna", date)
+bpy.context.collection.objects.link(lampa)
+lampa.location = (0, 0, 6.5)
+
+<i class="cm"># stinsă la cadrul 318, aprinsă la cadrul 322</i>
+date.energy = 0
+date.keyframe_insert("energy", frame=318)
+date.energy = 1000
+date.keyframe_insert("energy", frame=322)</code></pre></div>
+<p style="margin-top:14px">Între cadrele 318 și 322, Blender calculează singur cât de tare luminează. Scriptul se poate rula și fără fereastră, din linia de comandă: <code>blender -b -P far.py</code>. Exemple de ce poți face așa: un logo 3D care se dezvăluie, o cameră care zboară printr-un oraș, o scenă cinematică cu lumină controlată, un obiect care se transformă în altul.</p>`],
+["Metoda B: totul în cod",`<p>Un film nu are nevoie neapărat de Blender. Un videoclip e doar un șir de imagini: la 30 de cadre pe secundă, 2 secunde înseamnă 60 de imagini. Dacă poți scrie o regulă care spune ce se vede la fiecare cadru, ai o animație. Claude poate scrie codul acesta, iar dacă lucrează într-un mediu care îi permite, îl poate și rula.</p>
+<p>În <b>Remotion</b>, fiecare cadru are un număr. Componentele React citesc numărul cadrului și calculează din el poziția, mărimea sau culoarea fiecărui element. Poți combina text, forme, imagini, sunet și scene 3D. <b>Three.js</b> aduce scenele 3D; în Remotion le folosești prin pachetul <code>@remotion/three</code>.</p>
+<p><b>Încearcă:</b> mută cursorul și vezi cum se calculează poziția la fiecare cadru. Punctele pale arată unde era obiectul la fiecare 5 cadre.</p>
+<div class="ga-anim" id="ga-anim">
+<div class="ga-modes" role="group" aria-label="Tipul mișcării"><button class="btn fill" type="button" data-m="lin" aria-pressed="true">Liniar</button><button class="btn" type="button" data-m="ease" aria-pressed="false">Cu easing</button><button class="btn" type="button" data-m="salt" aria-pressed="false">Cu defect</button></div>
+<div class="ga-stage" aria-hidden="true"><div class="ga-track"><span class="ga-ghosts" id="ga-gh"></span><i class="ga-obj" id="ga-obj">AI</i></div></div>
+<label class="ga-lab" for="ga-f">Cadrul <b id="ga-fv">0</b> din 60, adică <b id="ga-tv">0,00</b> s. Poziția: <b id="ga-xv">0</b> din 100.</label>
+<input type="range" id="ga-f" min="0" max="60" step="1" value="0">
+<div class="ga-ctl"><button class="btn" type="button" id="ga-play">Redă</button><span class="note">Viteza pe fiecare cadru:</span></div>
+<svg class="ga-speed" viewBox="0 0 600 100" role="img" aria-label="Graficul vitezei pe fiecare cadru"><line x1="0" y1="98" x2="600" y2="98"/><polyline id="ga-line" points=""/><circle id="ga-dot" r="6" cx="0" cy="98"/></svg>
+<p class="ga-msg" id="ga-msg" aria-live="polite"></p>
+</div>
+<p style="margin-top:14px">În Remotion, aceeași idee se scrie așa:</p>
+<div class="code"><div class="ch"><span>Bula.tsx</span><button class="btn cp" type="button">Copiază</button></div><pre><code>import {useCurrentFrame, interpolate, Easing} from "remotion";
+
+export const Bula = () =&gt; {
+  const cadru = useCurrentFrame();        <i class="cm">// al câtelea cadru e acum</i>
+  const x = interpolate(cadru, [0, 60], [0, 800], {
+    easing: Easing.inOut(Easing.cubic),   <i class="cm">// pornește și frânează lin</i>
+    extrapolateRight: "clamp",            <i class="cm">// după cadrul 60 rămâne pe loc</i>
+  });
+  return &lt;div style={{transform: "translateX(" + x + "px)"}}&gt;AI&lt;/div&gt;;
+};</code></pre></div>
+<p style="margin-top:14px">Metoda e bună mai ales pentru motion graphics, tipografie animată, videoclipuri explicative, animații de produs, scene 3D abstracte și reels. Avantajul mare: totul e exact. Un text apare la cadrul pe care l-ai ales, nu „cam pe acolo”.</p>`],
+["Metoda C: Blender și codul, împreună",`<p>Cele două metode se pot combina: Blender creează un mediu 3D detaliat, scena se randează ca imagini sau video, iar Remotion adaugă peste ea titlurile, etichetele, tranzițiile și sunetul. La final, totul se asamblează într-un MP4.</p>
+<p>E util când ai nevoie de 3D realist <b>și</b> de text perfect sincronizat: Blender e foarte bun la lumină și materiale, codul e foarte bun la text exact și la potrivirea cu sunetul. Nu orice proiect are nevoie de asta: dacă filmul e doar text animat, Remotion ajunge; dacă e doar o scenă 3D fără text, ajunge Blender.</p>
+<div class="scroll"><table class="tools stack"><thead><tr><th>Criteriu</th><th>Blender</th><th>Doar cod</th><th>Combinat</th></tr></thead><tbody>
+<tr><td>Cât înveți</td><td data-l="Blender">mult: interfața, modelarea, materialele, lumina</td><td data-l="Doar cod">mai puțin dacă știi puțin JavaScript; AI-ul ajută la cod</td><td data-l="Combinat">cel mai mult: două unelte și legătura dintre ele</td></tr>
+<tr><td>Control creativ</td><td data-l="Blender">maxim pentru 3D realist: forme, materiale, umbre</td><td data-l="Doar cod">maxim pentru text, grafice și sincronizare la cadru</td><td data-l="Combinat">ce e mai bun din ambele</td></tr>
+<tr><td>Bun pentru</td><td data-l="Blender">scene cinematice, obiecte detaliate, peisaje</td><td data-l="Doar cod">motion graphics, explicative, reels, tipografie</td><td data-l="Combinat">filme 3D cu titluri, etichete și sunet adăugate după</td></tr>
+<tr><td>Randarea</td><td data-l="Blender">grea: lumina, umbrele și reflexiile se calculează la fiecare cadru</td><td data-l="Doar cod">de obicei mai ușoară; crește cu efectele și 3D-ul</td><td data-l="Combinat">două randări: întâi scena 3D, apoi montajul</td></tr>
+</tbody></table></div>`],
+["Cum construiești un storyboard",`<p>Storyboard-ul e planul filmului: <b>ce se vede, când și de ce</b>. Nu e o listă de idei frumoase, ci un tabel cu timpi exacți. Un concept bun nu devine automat un film bun; storyboard-ul e locul unde vezi dacă ideea chiar încape în 15 secunde.</p>
+<p>Pentru fiecare scenă scrii: timpul (de la, până la), ce se vede, ce face camera, cum treci la scena următoare și ce se aude. Uite patru rânduri din storyboard-ul filmului nostru „Farul”:</p>
+<div class="scroll"><table class="tools stack"><thead><tr><th>Timp</th><th>Imagine</th><th>Cameră</th><th>Sunet</th></tr></thead><tbody>
+<tr><td>0–2,2 s</td><td data-l="Imagine">o bară de text pe apă neagră; se scrie „Un far, în noapte.”</td><td data-l="Cameră">aproape fixă, aproape de apă</td><td data-l="Sunet">liniște, taste</td></tr>
+<tr><td>3,8–5,7 s</td><td data-l="Imagine">o linie urcă în spirală; în urma ei apare plasa 3D a farului</td><td data-l="Cameră">avansează și urcă</td><td data-l="Sunet">ticuri fine</td></tr>
+<tr><td>10,73 s</td><td data-l="Imagine">lanterna se aprinde: singurul moment „wow”</td><td data-l="Cameră">aproape fixă</td><td data-l="Sunet">impact</td></tr>
+<tr><td>16–18,5 s</td><td data-l="Imagine">lumina devine bula galbenă din logo</td><td data-l="Cameră">fixă</td><td data-l="Sunet">notă caldă</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px"><b>Trei sfaturi:</b> alege un singur moment de vârf și fixează-i secunda exactă; scrie și tranzițiile, nu doar scenele; dacă folosești o referință video, notează ce preiei din ea și ce nu.</p>`],
+["Studiu de caz: reels-urile AI, pe bune",`<p>Reels-urile contului nostru de Instagram sunt făcute integral în cod, cu <b>Remotion</b> și <b>React</b>, iar 3D-ul cu <b>Three.js</b> prin <code>@remotion/three</code>. Nu folosim un generator care scoate clipul singur: Claude ne ajută la proiectare și la cod, iar codul și randarea construiesc animația.</p>
+<ul><li>Format vertical 1080 × 1920, 30 de cadre pe secundă, de obicei 14–16 secunde.</li><li>Paleta site-ului: bleumarin, albastru, galben și alb cald.</li><li>Text animat literă cu literă, tranziții controlate, motion blur, bloom și mișcări de cameră.</li><li>O „lume 3D” refolosită: un ocean de bule de chat, bula AI extrudată, o planetă cu grilă luminoasă, o rețea neuronală, un tunel, un ecran 3D.</li></ul>
+<p>Regulile stilului stau într-un singur fișier, <code>CLAUDE.md</code>, pe care Claude Code îl citește la începutul fiecărei sesiuni. Două reguli de acolo nu se negociază: nu iese niciun MP4 fără verificarea cadrelor și nu iese niciun MP4 fără sunet.</p>
+<div class="ga-take"><b>Ce poți lua de aici</b><p>Scrie o singură dată, într-un fișier, cum arată „stilul tău”: format, culori, fonturi, durate, ce e interzis. Altfel explici de la zero la fiecare video și fiecare iese altfel.</p></div>`],
+["Studiu de caz: filmul „Farul”",`<p>„Farul” e un scurt film vertical, realizat cu <b>Claude, Blender și Claude Code</b>. Ideea: cursorul dintr-o bară de chat e singura lumină din film. Se scrie o propoziție, cursorul cade pe apă, o linie urcă și desenează un far, farul se construiește în 3D, lumina urcă prin el, lanterna se aprinde, camera zboară spre ea, iar lumina devine bula galbenă din logo-ul AI, pe bune. De ce un far: lumina care te orientează pe întuneric e chiar ce încearcă să facă site-ul.</p>
+<figure class="ga-strip"><div class="ga-frames"><div><img src="img/farul/farul-1-plasa.webp" width="432" height="768" loading="lazy" decoding="async" alt="O linie luminoasă urcă în spirală în jurul plasei 3D a farului, deasupra apei."><span>Modelarea: plasa 3D</span></div><div><img src="img/farul/farul-2-materiale.webp" width="432" height="768" loading="lazy" decoding="async" alt="Farul cu materiale: zidărie albă cu o bandă albastră, pe o stâncă, noaptea."><span>Materialele</span></div><div><img src="img/farul/farul-3-aprinderea.webp" width="432" height="768" loading="lazy" decoding="async" alt="Lanterna farului se aprinde cu lumină galbenă; un fascicul taie cerul."><span>Aprinderea</span></div><div><img src="img/farul/farul-4-rezultat.webp" width="432" height="768" loading="lazy" decoding="async" alt="Farul aprins, cu fasciculul care mătură marea."><span>Scena completă</span></div></div><figcaption class="note">Cadre randate în etapa de storyboard și previzualizare, nu din versiunea finală a filmului.</figcaption></figure>
+<p><b>Cine a făcut ce.</b> E important să nu amesteci rolurile:</p>
+<ul><li><b>Noi:</b> am ales ideea dintre mai multe direcții, am aprobat storyboard-ul, am dat fișierele originale ale logo-urilor, ne-am uitat la film și am cerut corecturile.</li><li><b>Lemo-Opuscar,</b> un Skill: ne-a ghidat în direcția creativă și cinematografică. Nu a randat nimic și nu e un plugin pentru Remotion.</li><li><b>Claude, prin Claude Code:</b> conceptele, storyboard-ul, scripturile Python ale scenei, codul pentru texte, apoi verificarea și corectarea cadrelor.</li><li><b>Blender (Cycles):</b> a construit și a randat scena 3D: apa, stânca, farul, materialele, lumina.</li><li><b>Remotion:</b> a pus peste imaginea 3D bara de text, mesajul și logo-ul final.</li></ul>
+<p><b>Cum a decurs.</b></p>
+<ol class="tl"><li><b>Direcția și conceptele</b>Mai multe idei inițiale; am ales farul și l-am rafinat.</li><li><b>Storyboard-ul</b>Nouă scene cu timpi, cameră, tranziții și sunet, plus aprinderea fixată la 10,73 s.</li><li><b>Referința</b>Un videoclip de referință, măsurat pe toate cele 360 de cadre: ce preluăm și ce nu.</li><li><b>Scena Blender</b>Construită integral din scripturi Python.</li><li><b>Previzualizarea</b>Imaginea 3D la 540 × 960, cu puține eșantioane, mărită apoi; textele și logo-ul la rezoluție completă.</li><li><b>Verificarea</b>Privită în mișcare, apoi momentele grele cadru cu cadru.</li><li><b>Corecturile</b>Probleme la tranziția din bară și la mișcarea liniei; Claude Code a inspectat cadrele exacte.</li><li><b>Sunetul</b>Măsurat și normalizat. Cifrele nu spun însă cum sună, așa că sunetul se și ascultă.</li><li><b>Randarea finală</b>Doar după ce previzualizarea corectată a fost aprobată.</li></ol>
+<p style="margin-top:14px"><b>Ce a scos la iveală previzualizarea.</b> Fiecare imagine statică arăta bine, dar în mișcare linia avea probleme. Le-am reparat la cauză, în animație, nu ascunzându-le:</p>
+<div class="scroll"><table class="tools stack"><thead><tr><th>Unde</th><th>Ce se vedea</th><th>Cauza</th></tr></thead><tbody>
+<tr><td>cadrele 62–75</td><td data-l="Ce se vedea">trecere stângace de la bară la linie</td><td data-l="Cauza">linia era alt obiect decât cursorul</td></tr>
+<tr><td>cadrele 110–118</td><td data-l="Ce se vedea">capul liniei încetinește, apoi sare</td><td data-l="Cauza">două formule lipite la cadrul 112</td></tr>
+<tr><td>cadrele 129–133</td><td data-l="Ce se vedea">coada liniei se oprește</td><td data-l="Cauza">viteza ajungea la zero la fiecare keyframe</td></tr>
+<tr><td>cadrele 235–237</td><td data-l="Ce se vedea">linia îngheață</td><td data-l="Cauza">capul ajunsese, iar coada era oprită de un keyframe</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">Repararea: linia pornește exact din cursor, iar capul și coada au fiecare o singură curbă de viteză, continuă. Ca să fim siguri, viteza a fost <b>măsurată</b> pe scenă, cu un script: cel mai mare salt de viteză a scăzut de la 0,43 la 0,04 unități pe cadru. Au fost randate din nou doar cadrele 62–269; restul previzualizării a rămas neatins.</p>
+<p><b>Despre timp:</b> randarea unei scene Blender ca aceasta a durat mult mai mult decât un reel făcut în cod, pe același calculator. Nu e o regulă fixă: timpul depinde de complexitatea scenei, de lumini, reflexii și umbre, de setările de randare și de placa video.</p>
+<div class="ga-take"><b>Ce poți lua de aici</b><ul><li>O scenă 3D frumoasă poate avea o animație defectuoasă: verifică mișcarea, nu doar imaginile statice.</li><li>Interpolarea și sincronizarea fac diferența dintre „merge” și „arată profesionist”.</li><li>Previzualizarea e o etapă de control al calității, nu doar o versiune mai mică a filmului.</li><li>Când găsești o problemă, caută cauza. Cadrele individuale te ajută să o localizezi.</li><li>Sunetul se ascultă, nu doar se măsoară.</li><li>Randează versiunea finală abia după ce previzualizarea e verificată.</li></ul></div>`],
+["Studiu de caz: o reclamă 3D construită din scripturi",`<p>Al doilea proiect e o reclamă orizontală de 29 de secunde pentru un canal de YouTube, făcută <b>numai în Blender</b>: 1920 × 1080, 60 de cadre pe secundă, 16 cadre de film (shot-uri), un personaj animat cu un schelet digital (rig). Interesant aici e felul în care a fost organizat proiectul.</p>
+<ul><li><b>Tăieturile pe ritm.</b> Muzica are 120 de bătăi pe minut, deci o bătaie înseamnă 30 de cadre. Fiecare tăietură cade pe o bătaie.</li><li><b>Planul înaintea animației.</b> Lista de shot-uri, lumina fiecărei scene și sunetul pe secunde au fost aprobate înainte să se anime ceva.</li><li><b>O singură sursă pentru timpi.</b> Cadrele exacte ale fiecărei lovituri, fiecărui sunet și fiecărei tăieturi stau într-un singur fișier, citit și de animație, și de sunet. Dacă muți un moment, se mută peste tot.</li><li><b>Scripturi care reconstruiesc scena.</b> Fișierul .blend se reface de la zero din cod; varianta veche e salvată automat (se păstrează ultimele cinci).</li><li><b>Verificări automate.</b> Scripturi care caută obiecte suprapuse, texturi stricate sau pâlpâire în MP4.</li><li><b>Previzualizare ieftină.</b> Animația completă a fost randată întâi la 960 × 540, cu motorul rapid Eevee, ca să fie aprobată înainte de varianta finală.</li><li><b>Hardware cunoscut.</b> Raportul calculatorului a arătat o placă video integrată, mai potrivită pentru Eevee decât pentru Cycles, și memoria RAM ca limită principală.</li></ul>
+<p class="note">Documentația pe care am consultat-o se oprește la previzualizarea care aștepta aprobarea, așa că descriem doar etapele până acolo.</p>
+<div class="ga-take"><b>Ce poți lua de aici</b><p>Când proiectul crește, organizarea contează cât animația: un singur fișier pentru timpi, scripturi care pot reface scena oricând, copii de siguranță automate și verificări pe care nu trebuie să ți le amintești tu.</p></div>`],
+["Ce este un Skill",`<p>Un <b>Skill</b> e un set de instrucțiuni, proceduri, materiale de referință și uneori scripturi ajutătoare, care îl învață pe Claude cum să abordeze un anumit tip de sarcină. Nu e un model AI nou și nu face automat orice rezultat mai bun. Îi dă lui Claude un flux de lucru repetabil și cunoștințe de specialitate.</p>
+<div class="ga-skill" aria-hidden="true"><div><b>Cererea ta</b><span>„fă un reel despre halucinații”</span></div><i>+</i><div><b>SKILL.md</b><span>regulile, pașii și verificările, scrise o singură dată</span></div><i>=</i><div><b>Claude</b><span>urmează aceiași pași de fiecare dată</span></div></div>
+<ul><li><b>SKILL.md</b> e fișierul principal: sus are un nume și o descriere scurtă, dedesubt instrucțiunile. Claude citește la început doar descrierile, iar instrucțiunile complete le încarcă abia când are nevoie de ele.</li><li><b>Fișiere ajutătoare:</b> în același folder pot sta exemple, documentație și scripturi pe care Claude le rulează.</li><li><b>Skill-uri personale</b> (pentru toate proiectele tale), <b>de proiect</b> (într-un folder al proiectului, ca să le aibă toată echipa) și <b>din pluginuri</b>.</li><li><b>Comenzi slash:</b> un Skill se poate porni scriind <code>/numele-lui</code>, de exemplu <code>/reelfactory</code>. Claude îl poate folosi și singur, când descrierea se potrivește cu ce i-ai cerut.</li></ul>
+<p>În loc să explici tot procesul la fiecare film, scrii o dată un Skill care îi spune lui Claude cum să analizeze ideea, cum să facă storyboard-ul, ce identitate vizuală să respecte, cum să construiască scenele, cum să verifice sincronizarea, cum să randeze previzualizări și cum să pregătească exportul final.</p>
+<p><b>Skill-urile pe care le-am folosit noi:</b></p>
+<ul><li><b><code>/reelfactory</code></b>, Skill-ul nostru pentru reels. Păstrează identitatea vizuală, regulile de producție, tehnicile preferate, structura proiectului, verificarea și randarea. Pe scurt: cinci „regizori” propun concepte, un „juriu” le notează din trei perspective, iar cele mai bune sunt produse complet. Are și reguli de economie: cel mult două randări odată și reluare din ce e deja salvat pe disc. E util tocmai pentru că facem același tip de video des.</li><li><b>Lemo-Opuscar</b>, un Skill creat de Lemomo, nu de Anthropic: o bibliotecă de stiluri de film pentru agenți AI. Fiecare stil vine cu instrucțiuni de regie (un fișier <code>STYLE.md</code>) și cu un film demonstrativ făcut integral în cod, pe un set propriu de unelte (Node, three.js, Playwright). E gândit mai ales pentru filme făcute în cod. Nu înlocuiește Blender și nu e un plugin Remotion; îl poți folosi alături de un flux Remotion, dar verifică întâi ce pachete îi trebuie. Noi l-am folosit în „Farul” pentru direcția creativă și cinematografică.</li><li><b>Skill-uri de proiect</b>, pe care le poți scrie singur: pentru animație în Blender, pentru cameră și lumină, pentru storyboard, pentru motion graphics, pentru sunet sau pentru verificarea cadrelor.</li></ul>
+<p><b>Ce să alegi.</b> Nu există un Skill „cel mai bun”; depinde de film și de felul în care lucrezi:</p>
+<ul><li>reels de brand făcute des: un Skill de producție scris de tine;</li><li>filme cinematice făcute în cod: Lemo-Opuscar sau un Skill asemănător, de regie;</li><li>proiecte în Blender: un Skill cu documentația Python, regulile scenei și instrucțiunile proiectului;</li><li>pentru calitate: o procedură separată de verificare a previzualizărilor și a cadrelor.</li></ul>`],
+["Cum scrii un brief bun pentru un film",`<ol><li><b>Ideea:</b> despre ce e filmul?</li><li><b>Scopul:</b> ce trebuie să înțeleagă sau să simtă privitorul?</li><li><b>Formatul:</b> vertical sau orizontal?</li><li><b>Durata:</b> câte secunde?</li><li><b>Identitatea vizuală:</b> culori, fonturi, materiale, stil.</li><li><b>Instrumentele:</b> Blender, Remotion, Three.js sau o combinație.</li><li><b>Storyboard-ul:</b> ce se întâmplă și când.</li><li><b>Animația:</b> camera, obiectele, sincronizarea, tranzițiile.</li><li><b>Sunetul:</b> muzică, efecte, momente de liniște.</li><li><b>Rezultatul:</b> rezoluția, cadrele pe secundă, formatul fișierului.</li><li><b>Verificarea:</b> întâi previzualizarea, apoi randarea finală.</li></ol>
+<p>Un exemplu pe care îl poți adapta:</p>
+<div class="tpl"><b>Brief pentru o animație scurtă</b><pre>Vreau să facem împreună o animație scurtă. Înainte să modifici ceva, analizează proiectul din acest folder și spune-mi ce ai găsit.
+
+Ideea: __
+Ce trebuie să simtă sau să înțeleagă privitorul: __
+Format: vertical 1080×1920 / orizontal 1920×1080, 30 fps, __ secunde
+Identitate vizuală: culori __, fonturi __, stil __
+Instrumente: Blender / Remotion / Three.js (sau propune tu și explică de ce)
+Sunet: __
+Rezultat: MP4
+
+Pașii:
+1. Propune un concept și un storyboard cu timp, imagine, cameră și sunet pentru fiecare scenă.
+2. Explică abordarea tehnică și ce pachete îți trebuie. Folosește ce există deja și nu instala nimic fără să mă întrebi.
+3. Nu șterge și nu suprascrie fișierele existente.
+4. Randează o previzualizare la rezoluție mică și verifică tu cadrele din mișcările cele mai rapide.
+5. Oprește-te și așteaptă feedback-ul meu.
+6. Fă corecturile pe care le aprob.
+7. Randează versiunea finală doar după ce o aprob.</pre><button class="btn cp" type="button">Copiază</button></div>`],
+["La ce să fii atent",`<ul><li>AI-ul poate scrie cod greșit, care rulează fără erori dar face altceva decât ai vrut.</li><li>O scenă poate arăta bine într-o imagine statică și prost în mișcare.</li><li>O mișcare fluidă cere sincronizare și interpolare atente (vezi exemplul „Cu defect” de mai sus).</li><li>Scenele 3D complexe pot avea timpi mari de randare.</li><li>Placa video nu e mereu folosită sau configurată corect pentru randare; verifică.</li><li>Unele instrumente cer pachete suplimentare; întreabă înainte de orice instalare.</li><li>O previzualizare mică poate ascunde probleme care apar abia la rezoluția finală.</li><li>Textele și logo-urile se pot deforma sau își pot schimba culoarea dacă nu sunt tratate cu grijă.</li><li>Nivelul sunetului se verifică ascultând, nu doar din cifre.</li><li>Remotion are reguli de licență diferite pentru persoane și pentru firme; citește-le dacă faci video pentru o companie.</li><li>Verificarea omului rămâne esențială.</li></ul>`],
+["Înainte de randarea finală",`<ul class="now"><li><label><input type="checkbox"><span>Am privit previzualizarea în timp real, nu doar cadre statice</span></label></li><li><label><input type="checkbox"><span>Am verificat cadru cu cadru mișcările rapide și tranzițiile</span></label></li><li><label><input type="checkbox"><span>Textul se citește pe telefon și stă destul pe ecran</span></label></li><li><label><input type="checkbox"><span>Logo-urile și textele nu sunt deformate și au culorile corecte</span></label></li><li><label><input type="checkbox"><span>Nu apar cadre goale, salturi sau obiecte care dispar</span></label></li><li><label><input type="checkbox"><span>Am ascultat sunetul cap-coadă, cu căști și pe difuzorul telefonului</span></label></li><li><label><input type="checkbox"><span>Știu cât durează un cadru și am estimat timpul total de randare</span></label></li><li><label><input type="checkbox"><span>Am salvat o copie a proiectului înainte de randare</span></label></li></ul>`],
+["Resurse utile",`<p><b>Documentație oficială</b></p>
+<ul><li><a href="https://code.claude.com/docs/en/overview">Claude Code: prezentare</a> și <a href="https://code.claude.com/docs/en/skills">Skill-uri în Claude Code</a></li><li><a href="https://docs.blender.org/manual/en/latest/">Manualul Blender</a> și <a href="https://docs.blender.org/api/current/">Blender Python API</a></li><li><a href="https://www.remotion.dev/docs/the-fundamentals">Remotion: noțiunile de bază</a>, <a href="https://www.remotion.dev/docs/interpolate">interpolate()</a> și <a href="https://www.remotion.dev/docs/three">@remotion/three</a></li><li><a href="https://threejs.org/manual/en/fundamentals.html">Three.js: noțiunile de bază</a></li></ul>
+<p><b>Create de alții, nu de Anthropic, Blender sau Remotion</b></p>
+<ul><li><a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar</a>, pe GitHub, cu galeria de stiluri și licența proprie</li></ul>
+<p class="note">Resursele sunt în engleză. Dacă te blochezi, cere-i lui Claude să-ți explice în română pagina pe care o citești.</p>`]]},
 
 "ghid-halucinatii":{p:"siguranta",t:"Halucinații: cum verifici ce-ți spune AI-ul",sh:"De ce inventează și metoda în 4 pași de verificare.",h:"h-red",
 lead:"Un chatbot poate inventa o carte, un citat sau o lege cu aceeași siguranță cu care îți spune cât face 2 + 2. Iată de ce și cum te aperi.",
@@ -1969,6 +2148,44 @@ document.addEventListener("pointermove",e=>{if(!fine.matches||RM.matches)return;
   const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
   s.classList.add("tilt");s.style.transform=`perspective(700px) rotateY(${(x*16).toFixed(2)}deg) rotateX(${(-y*12).toFixed(2)}deg) rotate(-1.5deg) scale(1.03)`},{passive:true});
 document.addEventListener("pointerleave",()=>document.querySelectorAll(".book .spine.tilt").forEach(x=>{x.classList.remove("tilt");x.style.transform=""}));
+})();
+</script>
+<script id="ghid-anim-js">
+/* Ghidul „De la o idee la un film”: exemplul „cadru cu cadru”. Pornește doar când ghidul e pe ecran. */
+(()=>{const det=document.getElementById("p-detaliu");if(!det)return;
+const N=60,FPS=30,VMAX=.028;
+const POS={lin:f=>f/N,
+  ease:f=>{const t=f/N;return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},
+  salt:f=>f<=30?.3*f/30:.3+.7*(f-30)/30};
+const MSG={lin:"Aceeași distanță la fiecare cadru, deci viteză constantă. Pornește și se oprește brusc, ca un robot.",
+  ease:"Pași mici la început și la final, mari la mijloc. Așa pornește și frânează lin un obiect real.",
+  salt:"Până la cadrul 30 merge încet, apoi viteza sare dintr-odată: două formule au fost lipite. Pe o imagine statică nu se vede nimic, în mișcare obiectul „smucește”. Un defect exact ca acesta am găsit în „Farul”."};
+const num=(v,d)=>v.toFixed(d).replace(".",",");
+let timer=0;const stop=()=>{if(timer){clearInterval(timer);timer=0}};
+const init=root=>{if(root.dataset.on)return;root.dataset.on="1";
+  const $=id=>document.getElementById(id),R=$("ga-f"),play=$("ga-play"),obj=$("ga-obj"),gh=$("ga-gh"),line=$("ga-line"),dot=$("ga-dot");
+  let mode="lin";
+  const yOf=v=>94-Math.min(v/VMAX,1)*84,xOf=f=>6+f/N*588;
+  const shape=()=>{const P=POS[mode];
+    gh.innerHTML=Array.from({length:N/5+1},(_,i)=>`<i style="left:calc((100% - 44px)*${P(i*5).toFixed(4)})"></i>`).join("");
+    const pts=[];for(let f=1;f<=N;f++)pts.push(xOf(f).toFixed(1)+","+yOf(P(f)-P(f-1)).toFixed(1));
+    line.setAttribute("points",pts.join(" "));$("ga-msg").textContent=MSG[mode]};
+  const draw=()=>{const f=+R.value,P=POS[mode],p=P(f),v=f?P(f)-P(f-1):P(1)-P(0);
+    obj.style.setProperty("--p",p.toFixed(4));
+    $("ga-fv").textContent=f;$("ga-tv").textContent=num(f/FPS,2);$("ga-xv").textContent=Math.round(p*100);
+    dot.setAttribute("cx",xOf(f).toFixed(1));dot.setAttribute("cy",yOf(v).toFixed(1))};
+  const idle=()=>{stop();play.textContent="Redă"};
+  root.querySelectorAll(".ga-modes .btn").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.m;
+    root.querySelectorAll(".ga-modes .btn").forEach(x=>{const on=x===b;x.classList.toggle("fill",on);x.setAttribute("aria-pressed",on?"true":"false")});
+    shape();draw()}));
+  R.addEventListener("input",()=>{idle();draw()});
+  play.addEventListener("click",()=>{if(timer){idle();return}
+    if(+R.value>=N)R.value=0;play.textContent="Pauză";draw();
+    timer=setInterval(()=>{if(!root.isConnected){stop();return}
+      R.value=Math.min(N,+R.value+1);draw();if(+R.value>=N)idle()},1000/FPS)});
+  shape();draw()};
+const check=()=>{const r=document.getElementById("ga-anim");if(r)init(r);else stop()};
+try{new MutationObserver(check).observe(det,{childList:true});check()}catch(_){}
 })();
 </script>
 <script id="intro-js">
